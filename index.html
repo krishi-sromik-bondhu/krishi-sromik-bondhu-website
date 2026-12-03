@@ -4,95 +4,700 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="বাংলাদেশের কৃষি শ্রমিক, ইলেকট্রিশিয়ান ও মোটর মেকানিকদের জন্য কাজের প্ল্যাটফর্ম।">
 <title>কৃষি শ্রমিক বন্ধু</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f8e9;color:#183b20}
-header{background:#176b35;color:white;text-align:center;padding:25px 12px}
-header h1{margin:0;font-size:28px}
-nav{background:#104d29;padding:13px;text-align:center}
-nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
-.hero{text-align:center;padding:45px 15px;background:linear-gradient(135deg,#d9f99d,#86efac)}
-.hero h2{font-size:27px}
-.hero p{font-size:17px}
-.btn{display:inline-block;background:#176b35;color:white;padding:13px 20px;margin:8px;border-radius:8px;text-decoration:none}
-section{padding:25px 15px;text-align:center}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;max-width:900px;margin:auto}
-.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0002}
-.card h3{color:#176b35}
-.card a{color:#176b35;font-weight:bold}
-footer{background:#104d29;color:white;text-align:center;padding:20px}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, "Noto Sans Bengali", sans-serif;
+  background: #f3f8f2;
+  color: #183b27;
+  line-height: 1.7;
+}
+
+header {
+  background: linear-gradient(135deg, #075c32, #159447);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: bold;
+}
+
+header p {
+  margin-top: 7px;
+}
+
+nav {
+  background: #064526;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  background: #168447;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 18px;
+  background: linear-gradient(135deg, #d9f99d, #bbf7d0);
+}
+
+.hero h1 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+}
+
+.btn {
+  display: inline-block;
+  background: #08743b;
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  margin-top: 18px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #04552b;
+}
+
+section {
+  padding: 35px 15px;
+  max-width: 950px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  color: #08743b;
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px #00000012;
+  text-align: center;
+}
+
+.card h3 {
+  color: #08743b;
+  margin-bottom: 8px;
+}
+
+.card .emoji {
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.form-box {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px #00000012;
+}
+
+.form-heading {
+  color: #08743b;
+  margin: 22px 0 12px;
+  padding-bottom: 7px;
+  border-bottom: 2px solid #d7eddd;
+  font-size: 19px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd8ce;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+  color: #183b27;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #4caf72;
+  border-color: #168447;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.help {
+  color: #68786c;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.check-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #f1f8f2;
+  padding: 10px;
+  border-radius: 7px;
+  font-weight: normal;
+}
+
+.check-item input {
+  width: auto;
+  min-width: 18px;
+  height: 18px;
+}
+
+.photo-preview {
+  display: none;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #168447;
+  margin-top: 12px;
+}
+
+.conditional {
+  display: none;
+  background: #f6fbf6;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+.notice {
+  background: #fff8df;
+  border: 1px solid #ead58c;
+  color: #665014;
+  border-radius: 8px;
+  padding: 13px;
+  margin: 15px 0;
+  font-size: 14px;
+}
+
+.success {
+  display: none;
+  background: #e1f5e6;
+  border: 1px solid #8cc99b;
+  color: #075c32;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 18px;
+}
+
+footer {
+  background: #064526;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 30px;
+}
+
+footer p {
+  margin: 5px;
+}
+
+@media (max-width: 600px) {
+  .logo { font-size: 27px; }
+  .hero h1 { font-size: 24px; }
+  .form-box { padding: 15px; }
+  section { padding: 25px 12px; }
+}
 </style>
 </head>
+
 <body>
 
-<header>
-<h1>🌾 কৃষি শ্রমিক বন্ধু</h1>
-<p>কৃষক ও শ্রমিকের মিলনস্থল</p>
+<header id="home">
+  <div class="logo">🌾 কৃষি শ্রমিক বন্ধু</div>
+  <p>দক্ষ শ্রমিকের পরিচয়, কাজের নতুন সুযোগ</p>
+  <p>বাংলাদেশের শ্রমজীবী মানুষের পাশে</p>
 </header>
 
 <nav>
-<a href="#home">হোম</a>
-<a href="#worker">শ্রমিক</a>
-<a href="#farmer">কৃষক</a>
-<a href="#about">আমাদের সম্পর্কে</a>
+  <a href="#home">হোম</a>
+  <a href="#categories">কাজের বিভাগ</a>
+  <a href="#register">শ্রমিক নিবন্ধন</a>
+  <a href="#about">আমাদের সম্পর্কে</a>
 </nav>
 
-<div class="hero" id="home">
-<h2>কৃষিকাজের জন্য শ্রমিক খুঁজুন সহজেই</h2>
-<p>সারা বাংলাদেশের কৃষক ও কৃষিশ্রমিকদের এক প্ল্যাটফর্মে যুক্ত করার উদ্যোগ।</p>
-<a class="btn" href="#worker">আমি শ্রমিক</a>
-<a class="btn" href="#farmer">আমি কৃষক</a>
+<div class="hero">
+  <h1>আপনার দক্ষতা হোক আপনার পরিচয়</h1>
+  <p>
+    কৃষিশ্রমিক, ইলেকট্রিশিয়ান ও মোটর মেকানিকদের
+    এক প্ল্যাটফর্মে যুক্ত করার উদ্যোগ।
+  </p>
+  <a class="btn" href="#register">শ্রমিক হিসেবে নিবন্ধন করুন</a>
 </div>
 
-<section id="worker">
-<h2>👷 শ্রমিকদের জন্য</h2>
-<div class="cards">
-<div class="card">
-<h3>শ্রমিক হিসেবে যুক্ত হোন</h3>
-<p>নিজের কাজের দক্ষতা ও এলাকার পরিচিতি দিয়ে যুক্ত হওয়ার সুযোগ।</p>
-<a href="#contact">নিবন্ধন সম্পর্কে জানুন</a>
-</div>
-<div class="card">
-<h3>কাজ খুঁজুন</h3>
-<p>নিজের জেলা ও উপজেলা অনুযায়ী কৃষিকাজের সুযোগ খুঁজুন।</p>
-<a href="#contact">বিস্তারিত জানুন</a>
-</div>
-</div>
+<section id="categories">
+  <h2 class="section-title">আমাদের কাজের বিভাগ</h2>
+  <p class="intro">আপনার কাজের দক্ষতা অনুযায়ী বিভাগ নির্বাচন করুন।</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🌾</div>
+      <h3>কৃষিশ্রমিক</h3>
+      <p>ধান রোপণ, ধান কাটা, পাট কাটা, আলু চাষ ও অন্যান্য কৃষিকাজ।</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💡</div>
+      <h3>ইলেকট্রিশিয়ান</h3>
+      <p>বাড়ির ওয়্যারিং, লাইট, ফ্যান, সুইচ ও বৈদ্যুতিক মেরামতের কাজ।</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🔧</div>
+      <h3>মোটর মেকানিক</h3>
+      <p>মোটরসাইকেল, গাড়ি, পাম্প ও বিভিন্ন যন্ত্রপাতির মেরামত।</p>
+    </div>
+  </div>
 </section>
 
-<section id="farmer">
-<h2>👨‍🌾 কৃষকদের জন্য</h2>
-<div class="cards">
-<div class="card">
-<h3>শ্রমিক খুঁজুন</h3>
-<p>আপনার এলাকার কৃষিকাজের জন্য শ্রমিক খোঁজার ব্যবস্থা।</p>
-<a href="#contact">বিস্তারিত জানুন</a>
-</div>
-<div class="card">
-<h3>কাজের বিজ্ঞপ্তি</h3>
-<p>কাজের ধরন, তারিখ ও শ্রমিকের সংখ্যা জানানোর ব্যবস্থা।</p>
-<a href="#contact">বিস্তারিত জানুন</a>
-</div>
-</div>
+<section id="register">
+  <h2 class="section-title">শ্রমিক নিবন্ধন ফরম</h2>
+  <p class="intro">
+    আপনার সঠিক তথ্য দিয়ে ফরমটি পূরণ করুন।
+  </p>
+
+  <div class="form-box">
+    <form id="workerForm">
+
+      <h3 class="form-heading">১. ব্যক্তিগত তথ্য</h3>
+
+      <div class="field">
+        <label for="name">আপনার পূর্ণ নাম *</label>
+        <input id="name" type="text" required maxlength="70"
+          placeholder="আপনার নাম লিখুন">
+      </div>
+
+      <div class="field">
+        <label for="phone">মোবাইল নম্বর *</label>
+        <input id="phone" type="tel" required
+          pattern="01[3-9][0-9]{8}" maxlength="11"
+          placeholder="01XXXXXXXXX">
+        <p class="help">বাংলাদেশের ১১ সংখ্যার মোবাইল নম্বর লিখুন।</p>
+      </div>
+
+      <div class="field">
+        <label for="district">জেলা *</label>
+        <select id="district" required>
+          <option value="">জেলা নির্বাচন করুন</option>
+          <option>ঢাকা</option>
+          <option>গাজীপুর</option>
+          <option>নারায়ণগঞ্জ</option>
+          <option>নরসিংদী</option>
+          <option>মুন্সীগঞ্জ</option>
+          <option>মানিকগঞ্জ</option>
+          <option>টাঙ্গাইল</option>
+          <option>ফরিদপুর</option>
+          <option>রাজবাড়ী</option>
+          <option>গোপালগঞ্জ</option>
+          <option>মাদারীপুর</option>
+          <option>শরীয়তপুর</option>
+          <option>চট্টগ্রাম</option>
+          <option>কক্সবাজার</option>
+          <option>কুমিল্লা</option>
+          <option>ব্রাহ্মণবাড়িয়া</option>
+          <option>চাঁদপুর</option>
+          <option>ফেনী</option>
+          <option>নোয়াখালী</option>
+          <option>লক্ষ্মীপুর</option>
+          <option>খাগড়াছড়ি</option>
+          <option>রাঙ্গামাটি</option>
+          <option>বান্দরবান</option>
+          <option>রাজশাহী</option>
+          <option>নাটোর</option>
+          <option>নওগাঁ</option>
+          <option>চাঁপাইনবাবগঞ্জ</option>
+          <option>পাবনা</option>
+          <option>সিরাজগঞ্জ</option>
+          <option>বগুড়া</option>
+          <option>জয়পুরহাট</option>
+          <option>খুলনা</option>
+          <option>বাগেরহাট</option>
+          <option>সাতক্ষীরা</option>
+          <option>যশোর</option>
+          <option>নড়াইল</option>
+          <option>মাগুরা</option>
+          <option>ঝিনাইদহ</option>
+          <option>কুষ্টিয়া</option>
+          <option>চুয়াডাঙ্গা</option>
+          <option>মেহেরপুর</option>
+          <option>বরিশাল</option>
+          <option>পটুয়াখালী</option>
+          <option>ভোলা</option>
+          <option>পিরোজপুর</option>
+          <option>ঝালকাঠি</option>
+          <option>বরগুনা</option>
+          <option>সিলেট</option>
+          <option>মৌলভীবাজার</option>
+          <option>হবিগঞ্জ</option>
+          <option>সুনামগঞ্জ</option>
+          <option>রংপুর</option>
+          <option>দিনাজপুর</option>
+          <option>গাইবান্ধা</option>
+          <option>কুড়িগ্রাম</option>
+          <option>লালমনিরহাট</option>
+          <option>নীলফামারী</option>
+          <option>পঞ্চগড়</option>
+          <option>ঠাকুরগাঁও</option>
+          <option>ময়মনসিংহ</option>
+          <option>জামালপুর</option>
+          <option>শেরপুর</option>
+          <option>নেত্রকোনা</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="upazila">উপজেলা *</label>
+        <input id="upazila" type="text" required
+          placeholder="আপনার উপজেলার নাম">
+      </div>
+
+      <div class="field">
+        <label for="village">গ্রাম / এলাকা *</label>
+        <input id="village" type="text" required
+          placeholder="আপনার গ্রামের নাম">
+      </div>
+
+      <div class="field">
+        <label for="photo">প্রোফাইল ছবি</label>
+        <input id="photo" type="file" accept="image/*">
+        <p class="help">সর্বোচ্চ ৩ MB ছবি নির্বাচন করুন।</p>
+        <img id="photoPreview" class="photo-preview" alt="ছবির প্রিভিউ">
+      </div>
+
+      <h3 class="form-heading">২. কাজের তথ্য</h3>
+
+      <div class="field">
+        <label for="workType">আপনি কোন কাজ করেন? *</label>
+        <select id="workType" required>
+          <option value="">কাজের বিভাগ নির্বাচন করুন</option>
+          <option value="agri">কৃষিশ্রমিক</option>
+          <option value="electric">ইলেকট্রিশিয়ান</option>
+          <option value="mechanic">মোটর মেকানিক</option>
+        </select>
+      </div>
+
+      <div id="agriPanel" class="conditional">
+        <h3 class="form-heading">কৃষিকাজের দক্ষতা নির্বাচন করুন</h3>
+
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" name="skill" value="ধান রোপণ">ধান রোপণ</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="ধান কাটা">ধান কাটা</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="ধান মাড়াই">ধান মাড়াই</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="পাট কাটা">পাট কাটা</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="ফসল কাটা">ফসল কাটা</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="কলাই চাষ">কলাই চাষ</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="আলু চাষ">আলু চাষ</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="আলু উত্তোলন">আলু উত্তোলন</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="মরিচ চাষ">মরিচ চাষ</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="জমি প্রস্তুত">জমি প্রস্তুত</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="সবজি চাষ">সবজি চাষ</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="অন্যান্য কৃষিকাজ">অন্যান্য কৃষিকাজ</label>
+        </div>
+      </div>
+
+      <div id="electricPanel" class="conditional">
+        <h3 class="form-heading">ইলেকট্রিশিয়ানের বিস্তারিত তথ্য</h3>
+
+        <div class="field">
+          <label for="electricLevel">আপনার দক্ষতার স্তর *</label>
+          <select id="electricLevel">
+            <option value="">নির্বাচন করুন</option>
+            <option>প্রশিক্ষিত ইলেকট্রিশিয়ান</option>
+            <option>অভিজ্ঞ ইলেকট্রিশিয়ান</option>
+            <option>সহকারী ইলেকট্রিশিয়ান</option>
+            <option>শিক্ষানবিশ</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="electricExperience">কত বছরের অভিজ্ঞতা?</label>
+          <select id="electricExperience">
+            <option value="">নির্বাচন করুন</option>
+            <option>নতুন / ১ বছরের কম</option>
+            <option>১–২ বছর</option>
+            <option>৩–৫ বছর</option>
+            <option>৬–১০ বছর</option>
+            <option>১০ বছরের বেশি</option>
+          </select>
+        </div>
+
+        <p><strong>আপনার কাজের দক্ষতা নির্বাচন করুন:</strong></p>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" name="skill" value="বাড়ির ওয়্যারিং">বাড়ির ওয়্যারিং</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="লাইট ও ফ্যান সংযোগ">লাইট ও ফ্যান সংযোগ</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="সুইচ ও সকেট">সুইচ ও সকেট</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="পাম্পের বৈদ্যুতিক সংযোগ">পাম্পের বৈদ্যুতিক সংযোগ</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="বৈদ্যুতিক ত্রুটি শনাক্ত">বৈদ্যুতিক ত্রুটি শনাক্ত</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="অন্যান্য বৈদ্যুতিক কাজ">অন্যান্য বৈদ্যুতিক কাজ</label>
+        </div>
+      </div>
+
+      <div id="mechanicPanel" class="conditional">
+        <h3 class="form-heading">মোটর মেকানিকের বিস্তারিত তথ্য</h3>
+
+        <div class="field">
+          <label for="mechanicType">কোন ধরনের মেকানিক? *</label>
+          <select id="mechanicType">
+            <option value="">নির্বাচন করুন</option>
+            <option>মোটরসাইকেল মেকানিক</option>
+            <option>গাড়ির মেকানিক</option>
+            <option>অটো / ভ্যান মেকানিক</option>
+            <option>পাম্প / মোটর মেকানিক</option>
+            <option>অন্যান্য</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mechanicExperience">কত বছরের অভিজ্ঞতা?</label>
+          <select id="mechanicExperience">
+            <option value="">নির্বাচন করুন</option>
+            <option>নতুন / ১ বছরের কম</option>
+            <option>১–২ বছর</option>
+            <option>৩–৫ বছর</option>
+            <option>৬–১০ বছর</option>
+            <option>১০ বছরের বেশি</option>
+          </select>
+        </div>
+
+        <p><strong>আপনার কাজের দক্ষতা নির্বাচন করুন:</strong></p>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" name="skill" value="ইঞ্জিন মেরামত">ইঞ্জিন মেরামত</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="ব্রেক মেরামত">ব্রেক মেরামত</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="বৈদ্যুতিক সমস্যা">বৈদ্যুতিক সমস্যা</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="পাম্প মেরামত">পাম্প মেরামত</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="সার্ভিসিং">সার্ভিসিং</label>
+          <label class="check-item"><input type="checkbox" name="skill" value="অন্যান্য মেরামত">অন্যান্য মেরামত</label>
+        </div>
+      </div>
+
+      <h3 class="form-heading">৩. মজুরি ও কাজের প্রাপ্যতা</h3>
+
+      <div class="field">
+        <label for="wage">প্রত্যাশিত দৈনিক মজুরি (টাকা) *</label>
+        <input id="wage" type="number" min="1" max="100000"
+          required placeholder="যেমন: ৬০০">
+      </div>
+
+      <div class="field">
+        <label for="availability">আপনি কখন কাজ করতে পারবেন? *</label>
+        <select id="availability" required>
+          <option value="">নির্বাচন করুন</option>
+          <option>এখনই কাজ করতে পারব</option>
+          <option>প্রয়োজন অনুযায়ী</option>
+          <option>শুধু দিনের বেলা</option>
+          <option>নির্দিষ্ট দিনে</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="details">অতিরিক্ত তথ্য (ঐচ্ছিক)</label>
+        <textarea id="details" maxlength="500"
+          placeholder="আপনার কাজ সম্পর্কে কিছু লিখতে পারেন"></textarea>
+      </div>
+
+      <div class="notice">
+        <strong>গুরুত্বপূর্ণ:</strong> এটি বর্তমানে পরীক্ষামূলক নিবন্ধন ফরম।
+        আপনার তথ্য এখনো কোনো অনলাইন ডেটাবেসে সংরক্ষিত বা অন্যদের কাছে প্রকাশিত হবে না।
+      </div>
+
+      <div class="field">
+        <label class="check-item">
+          <input type="checkbox" id="ageConfirm" required>
+          আমি নিশ্চিত করছি যে আমার বয়স ১৮ বছর বা তার বেশি এবং দেওয়া তথ্য সঠিক।
+        </label>
+      </div>
+
+      <div class="field">
+        <label class="check-item">
+          <input type="checkbox" id="consent" required>
+          আমি বুঝেছি যে প্রকৃত অনলাইন নিবন্ধনের আগে তথ্য ব্যবহারের নিয়ম জানানো হবে।
+        </label>
+      </div>
+
+      <button class="btn" type="submit">নিবন্ধন পরীক্ষা করুন</button>
+
+      <div id="successMessage" class="success" role="status" aria-live="polite">
+        <h3>ফরমটি সঠিকভাবে পূরণ হয়েছে!</h3>
+        <p>এটি শুধু পরীক্ষামূলক প্রদর্শন। আপনার তথ্য অনলাইনে সংরক্ষিত হয়নি।</p>
+      </div>
+
+    </form>
+  </div>
 </section>
 
 <section id="about">
-<h2>আমাদের লক্ষ্য</h2>
-<p>বাংলাদেশের কৃষক ও কৃষিশ্রমিকদের মধ্যে সহজ যোগাযোগ তৈরি করা।</p>
-<p>আমরা চাই কৃষক সহজে শ্রমিক পান এবং শ্রমিক সহজে কাজ খুঁজে পান।</p>
-</section>
-
-<section id="contact">
-<h2>যোগাযোগ ও নিবন্ধন</h2>
-<p>শিগগিরই অনলাইন নিবন্ধন ও যোগাযোগের ব্যবস্থা যুক্ত করা হবে।</p>
+  <h2 class="section-title">আমাদের সম্পর্কে</h2>
+  <div class="card">
+    <p>
+      কৃষি শ্রমিক বন্ধু একটি উদ্যোগ, যার লক্ষ্য বাংলাদেশের
+      কৃষিশ্রমিক, ইলেকট্রিশিয়ান ও মোটর মেকানিকদের দক্ষতা
+      পরিচিত করার জন্য একটি সহজ ডিজিটাল প্ল্যাটফর্ম তৈরি করা।
+    </p>
+    <p style="margin-top:10px">
+      ভবিষ্যতে নিরাপদ নিবন্ধন, শ্রমিক খোঁজা এবং কাজের সুযোগ
+      যুক্ত করার পরিকল্পনা রয়েছে।
+    </p>
+  </div>
 </section>
 
 <footer>
-<p>🌾 কৃষি শ্রমিক বন্ধু</p>
-<p>বাংলাদেশের কৃষক ও শ্রমিকদের পাশে</p>
+  <h3>🌾 কৃষি শ্রমিক বন্ধু</h3>
+  <p>দক্ষ শ্রমিক, সুন্দর ভবিষ্যৎ</p>
+  <p>বাংলাদেশ</p>
+  <p>© 2026 কৃষি শ্রমিক বন্ধু</p>
 </footer>
+
+<script>
+const workType = document.getElementById("workType");
+
+const panels = {
+  agri: document.getElementById("agriPanel"),
+  electric: document.getElementById("electricPanel"),
+  mechanic: document.getElementById("mechanicPanel")
+};
+
+function updateWorkPanel() {
+  Object.values(panels).forEach(panel => {
+    panel.style.display = "none";
+  });
+
+  const selected = workType.value;
+
+  if (panels[selected]) {
+    panels[selected].style.display = "block";
+  }
+
+  document.getElementById("electricLevel").required =
+    selected === "electric";
+
+  document.getElementById("mechanicType").required =
+    selected === "mechanic";
+}
+
+workType.addEventListener("change", updateWorkPanel);
+
+const photoInput = document.getElementById("photo");
+const photoPreview = document.getElementById("photoPreview");
+
+photoInput.addEventListener("change", function() {
+  const file = this.files[0];
+
+  photoPreview.style.display = "none";
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("দয়া করে একটি ছবি নির্বাচন করুন।");
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 3 * 1024 * 1024) {
+    alert("ছবির সাইজ ৩ MB-এর বেশি হতে পারবে না।");
+    this.value = "";
+    return;
+  }
+
+  photoPreview.src = URL.createObjectURL(file);
+  photoPreview.style.display = "block";
+});
+
+document.getElementById("workerForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  if (!this.reportValidity()) return;
+
+  const selected = workType.value;
+
+  if (selected === "agri" &&
+      !document.querySelector('#agriPanel input[name="skill"]:checked')) {
+    alert("কমপক্ষে একটি কৃষিকাজের দক্ষতা নির্বাচন করুন।");
+    return;
+  }
+
+  if (selected === "electric" &&
+      !document.querySelector('#electricPanel input[name="skill"]:checked')) {
+    alert("কমপক্ষে একটি বৈদ্যুতিক কাজের দক্ষতা নির্বাচন করুন।");
+    return;
+  }
+
+  if (selected === "mechanic" &&
+      !document.querySelector('#mechanicPanel input[name="skill"]:checked')) {
+    alert("কমপক্ষে একটি মেকানিকের দক্ষতা নির্বাচন করুন।");
+    return;
+  }
+
+  document.getElementById("successMessage").style.display = "block";
+  document.getElementById("successMessage").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+});
+</script>
 
 </body>
 </html>
-

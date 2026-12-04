@@ -1,0 +1,83 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "ycl7PoFe1vWNB4ZcFNAi8kcYj002"
+        && request.auth.token.firebase.sign_in_provider == "password";
+    }
+
+    function isAnonymousUser() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == "anonymous";
+    }
+
+    match /workerRegistrations/{workerId} {
+
+      allow create: if isAnonymousUser()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == "pending"
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasAll([
+          "name", "phone", "district", "upazila",
+          "village", "category", "skills", "wage",
+          "availability", "details", "electricLevel",
+          "electricExperience", "mechanicType",
+          "mechanicExperience", "status", "uid", "createdAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "name", "phone", "district", "upazila",
+          "village", "category", "skills", "wage",
+          "availability", "details", "electricLevel",
+          "electricExperience", "mechanicType",
+          "mechanicExperience", "status", "uid", "createdAt"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.phone is string
+        && request.resource.data.district is string
+        && request.resource.data.upazila is string
+        && request.resource.data.village is string
+        && request.resource.data.category in [
+          "agri", "electric", "mechanic"
+        ]
+        && request.resource.data.skills is list
+        && request.resource.data.skills.size() > 0
+        && request.resource.data.wage is number
+        && request.resource.data.wage > 0
+        && request.resource.data.availability is string
+        && request.resource.data.details is string;
+
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /publicWorkers/{workerId} {
+
+      allow read: if true;
+
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasAll([
+          "name", "district", "upazila", "category",
+          "skills", "wage", "availability", "approvedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "name", "district", "upazila", "category",
+          "skills", "wage", "availability", "approvedAt"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.district is string
+        && request.resource.data.upazila is string
+        && request.resource.data.category in [
+          "agri", "electric", "mechanic"
+        ]
+        && request.resource.data.skills is list
+        && request.resource.data.wage is number
+        && request.resource.data.availability is string
+        && request.resource.data.approvedAt is timestamp;
+
+      allow delete: if isAdmin();
+    }
+  }
+}

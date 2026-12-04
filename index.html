@@ -487,11 +487,25 @@ form.addEventListener("submit", async (event) => {
 
   const selectedCategory = workType.value;
 
-  const skills = Array.from(
-   document.querySelectorAll(
-    `#${selectedCategory}Panel input[name="skill"]:checked`
-   )
+  
+let skills = [];
+
+if (selectedCategory === "agri") {
+  skills = Array.from(
+    panels.agri.querySelectorAll(
+      'input[name="skill"]:checked'
+    )
   ).map(input => input.value);
+}
+
+if (selectedCategory === "electric") {
+  skills = [electricLevel.value];
+}
+
+if (selectedCategory === "mechanic") {
+  skills = [mechanicType.value];
+}
+
 
   const workerData = {
    name: document.getElementById("name").value.trim(),

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>কৃষি শ্রমিক বন্ধু - অ্যাডমিন প্যানেল</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f2f7f3;margin:0;padding:20px;color:#183c2b}
+body{font-family:Arial,sans-serif;background:#f2f7f3;margin:0;padding:16px;color:#183c2b}
 .container{max-width:850px;margin:auto}
 .card{background:white;padding:20px;border-radius:12px;margin:15px 0;box-shadow:0 2px 8px #0001}
 h1,h2{color:#087a45}
@@ -14,9 +14,10 @@ input,button{width:100%;box-sizing:border-box;padding:12px;margin:8px 0;border:1
 button{background:#087a45;color:white;border:0;font-weight:bold;cursor:pointer}
 button.reject{background:#b3261e}
 button.logout{background:#555}
-.worker{border:1px solid #ddd;padding:14px;border-radius:9px;margin:12px 0}
+.worker{border:1px solid #ddd;padding:14px;border-radius:9px;margin:12px 0;background:#fff}
 .hidden{display:none}
 .message{padding:10px;background:#eef6ef;border-radius:7px}
+.small{font-size:14px;color:#555;line-height:1.7}
 </style>
 </head>
 <body>
@@ -43,11 +44,15 @@ button.logout{background:#555}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
 import {
- getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+ getAuth, signInWithEmailAndPassword,
+ onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
 import {
- getFirestore, collection, query, where, getDocs, doc, writeBatch, serverTimestamp
+ getFirestore, collection, query, where, getDocs,
+ doc, writeBatch, serverTimestamp, updateDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -61,6 +66,17 @@ const firebaseConfig = {
 };
 
 const ADMIN_UID = "ycl7PoFe1vWNB4ZcFNAi8kcYj002";
+
+const categoryNames = {
+ agri: "কৃষিশ্রমিক",
+ electric: "ইলেকট্রিশিয়ান",
+ mechanic: "মোটর মেকানিক",
+ carpenter: "কাঠমিস্ত্রি",
+ mason: "রাজমিস্ত্রি",
+ plumber: "প্লাম্বার",
+ painter: "রংমিস্ত্রি"
+};
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -74,22 +90,28 @@ const workerList = document.getElementById("workerList");
 document.getElementById("loginBtn").addEventListener("click", async () => {
  const email = document.getElementById("email").value.trim();
  const password = document.getElementById("password").value;
+
  loginMessage.textContent = "লগইন হচ্ছে...";
+
  try {
-  await signInWithEmailAndPassword(auth, email, password);
+  await signInWithEmailAndPassword(auth,email,password);
  } catch(error) {
   loginMessage.textContent = "লগইন হয়নি। ইমেইল ও পাসওয়ার্ড পরীক্ষা করুন।";
  }
 });
 
 onAuthStateChanged(auth, async user => {
- if(user && user.uid === ADMIN_UID && user.providerData.some(p => p.providerId === "password")) {
+ if(user && user.uid === ADMIN_UID &&
+    user.providerData.some(p => p.providerId === "password")) {
+
   loginBox.classList.add("hidden");
   dashboard.classList.remove("hidden");
   await loadWorkers();
+
  } else {
   dashboard.classList.add("hidden");
   loginBox.classList.remove("hidden");
+
   if(user) await signOut(auth);
  }
 });
@@ -97,90 +119,148 @@ onAuthStateChanged(auth, async user => {
 async function loadWorkers() {
  workerList.replaceChildren();
  statusMessage.textContent = "তথ্য লোড হচ্ছে...";
+
  try {
-  const q = query(collection(db,"workerRegistrations"),where("status","==","pending"));
+  const q = query(
+   collection(db,"workerRegistrations"),
+   where("status","==","pending")
+  );
+
   const result = await getDocs(q);
+
   if(result.empty) {
    statusMessage.textContent = "এখন কোনো অপেক্ষমাণ নিবন্ধন নেই।";
    return;
   }
+
   statusMessage.textContent = "অপেক্ষমাণ নিবন্ধন: " + result.size;
+
   result.forEach(item => {
    const w = item.data();
+
    const card = document.createElement("div");
    card.className = "worker";
+
    const title = document.createElement("h3");
    title.textContent = w.name || "নাম নেই";
    card.appendChild(title);
+
    const details = document.createElement("p");
-   details.textContent = "ফোন: " + (w.phone || "") +
-    " | জেলা: " + (w.district || "") +
-    " | উপজেলা: " + (w.upazila || "") +
-    " | কাজ: " + (w.category || "") +
-    " | দক্ষতা: " + (Array.isArray(w.skills) ? w.skills.join(", ") : "") +
-    " | মজুরি: " + (w.wage || "");
+   details.className = "small";
+
+   const category = categoryNames[w.category] || "অজানা ক্যাটাগরি";
+
+   details.textContent =
+    "ফোন: " + (w.phone || "নেই") +
+    "\nজেলা: " + (w.district || "") +
+    "\nউপজেলা: " + (w.upazila || "") +
+    "\nগ্রাম/এলাকা: " + (w.village || "") +
+    "\nকাজ: " + category +
+    "\nদক্ষতা: " + (Array.isArray(w.skills) ? w.skills.join(", ") : "") +
+    "\nমজুরি: " + (w.wage || "") +
+    "\nকাজের প্রাপ্যতা: " + (w.availability || "");
+
    card.appendChild(details);
+
+   const consent = document.createElement("p");
+   consent.textContent = w.publicConsent === true
+    ? "প্রকাশের সম্মতি: হ্যাঁ"
+    : "প্রকাশের সম্মতি: নেই";
+   card.appendChild(consent);
+
    const approve = document.createElement("button");
    approve.textContent = "অনুমোদন করুন";
    approve.addEventListener("click", () => approveWorker(item.id,w));
    card.appendChild(approve);
+
    const reject = document.createElement("button");
    reject.textContent = "বাতিল করুন";
    reject.className = "reject";
    reject.addEventListener("click", () => rejectWorker(item.id));
    card.appendChild(reject);
+
    workerList.appendChild(card);
   });
+
  } catch(error) {
-  statusMessage.textContent = "তথ্য লোড হয়নি। Firestore Rules পরীক্ষা করতে হবে।";
+  console.error(error);
+  statusMessage.textContent =
+   "তথ্য লোড হয়নি। লগইন ও Firestore Rules পরীক্ষা করুন।";
  }
 }
 
 async function approveWorker(id,w) {
- if(!confirm("এই নিবন্ধন অনুমোদন করবেন?")) return;
+
+ if(w.publicConsent !== true) {
+  alert("এই আবেদনকারীর প্রকাশের সম্মতি নেই। তাই অনুমোদন করে পাবলিক তালিকায় প্রকাশ করা যাবে না।");
+  return;
+ }
+
+ if(!confirm("এই নিবন্ধন অনুমোদন করে ক্যাটাগরির তালিকায় প্রকাশ করবেন?")) {
+  return;
+ }
+
  try {
   const batch = writeBatch(db);
+
   const registrationRef = doc(db,"workerRegistrations",id);
   const publicRef = doc(db,"publicWorkers",id);
+
   batch.set(publicRef,{
-   name:w.name,
-   district:w.district,
-   upazila:w.upazila,
-   category:w.category,
-   skills:w.skills,
-   wage:w.wage,
-   availability:w.availability,
-   approvedAt:serverTimestamp()
+   name: w.name,
+   phone: w.phone,
+   district: w.district,
+   upazila: w.upazila,
+   village: w.village,
+   category: w.category,
+   skills: w.skills,
+   wage: w.wage,
+   availability: w.availability,
+   publicConsent: true,
+   approvedAt: serverTimestamp()
   });
+
   batch.update(registrationRef,{
-   status:"approved",
-   approvedAt:serverTimestamp()
+   status: "approved",
+   approvedAt: serverTimestamp()
   });
+
   await batch.commit();
+
   alert("নিবন্ধন অনুমোদিত হয়েছে।");
   await loadWorkers();
+
  } catch(error) {
-  alert("অনুমোদন হয়নি। Firestore Rules পরীক্ষা করুন।");
+  console.error(error);
+  alert("অনুমোদন হয়নি। Firebase Rules পরীক্ষা করুন।");
  }
 }
 
 async function rejectWorker(id) {
+
  if(!confirm("এই নিবন্ধন বাতিল করবেন?")) return;
+
  try {
-  await (await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"))
-   .updateDoc(doc(db,"workerRegistrations",id),{
-    status:"rejected",
-    rejectedAt:serverTimestamp()
-   });
-  alert("নিবন্ধন বাতিল হয়েছে।");
+  await updateDoc(doc(db,"workerRegistrations",id),{
+   status: "rejected",
+   rejectedAt: serverTimestamp()
+  });
+
+  alert("নিবন্ধন বাতিল করা হয়েছে।");
   await loadWorkers();
+
  } catch(error) {
+  console.error(error);
   alert("বাতিল করা যায়নি।");
  }
 }
 
-document.getElementById("refreshBtn").addEventListener("click",loadWorkers);
-document.getElementById("logoutBtn").addEventListener("click",()=>signOut(auth));
+document.getElementById("refreshBtn")
+ .addEventListener("click",loadWorkers);
+
+document.getElementById("logoutBtn")
+ .addEventListener("click",()=>signOut(auth));
+
 </script>
 </body>
 </html>

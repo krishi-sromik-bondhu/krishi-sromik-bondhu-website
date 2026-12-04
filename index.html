@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="কৃষি শ্রমিক বন্ধু - বাংলাদেশের কৃষিশ্রমিক, ইলেকট্রিশিয়ান, মেকানিকসহ বিভিন্ন পেশার দক্ষ কর্মী খুঁজুন ও নিবন্ধন করুন।">
+<meta name="description" content="কৃষি শ্রমিক বন্ধু - বাংলাদেশের বিভিন্ন পেশার দক্ষ কর্মী খুঁজুন ও নিবন্ধন করুন।">
 <meta name="theme-color" content="#087a45">
 <meta name="google-site-verification" content="vko-eaI5EyLUo09g-H4a62Gk-_y50Ps8alSH1af_Naw">
 <title>কৃষি শ্রমিক বন্ধু | দক্ষ কর্মীর সেবা</title>
@@ -23,8 +23,10 @@ nav a{color:white;text-decoration:none;font-weight:bold}
 .container{width:92%;max-width:1050px;margin:30px auto}
 .section-title{text-align:center;color:#087a45;margin-bottom:20px}
 .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.service-card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 9px #00000012;text-align:center}
+.service-card{display:block;width:100%;background:white;padding:20px;border:0;border-radius:12px;box-shadow:0 2px 9px #00000012;text-align:center;cursor:pointer;color:inherit;font:inherit}
+.service-card:hover{box-shadow:0 4px 14px #087a4530;transform:translateY(-2px)}
 .service-card h3{color:#087a45;margin:5px 0}
+.service-card p{margin-bottom:0}
 form,.info-box{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 10px #00000012}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .field{margin-bottom:15px}
@@ -44,6 +46,11 @@ textarea{min-height:90px;resize:vertical}
 button:disabled{opacity:.6;cursor:not-allowed}
 footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:35px}
 .photo-preview{max-width:150px;max-height:150px;display:none;margin-top:10px;border-radius:8px}
+.worker-card{background:white;padding:16px;border-radius:10px;margin:12px 0;box-shadow:0 2px 9px #00000012}
+.worker-card h3{color:#087a45;margin:0 0 8px}
+.worker-card p{margin:5px 0;overflow-wrap:anywhere}
+.call-btn{display:inline-block;background:#087a45;color:white;padding:9px 18px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:10px}
+.directory-message{background:#fff;padding:15px;border-radius:8px;text-align:center;margin:12px 0}
 @media(max-width:600px){header{justify-content:center;text-align:center}.hero h1{font-size:25px}form{padding:15px}}
 </style>
 </head>
@@ -68,14 +75,24 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
 <main>
 <section class="container" id="services">
   <h2 class="section-title">আমাদের কাজের বিভাগ</h2>
+  <p class="note" style="text-align:center">শ্রমিকদের তালিকা দেখতে যেকোনো একটি বিভাগে চাপ দিন।</p>
+
   <div class="services">
-    <div class="service-card"><h3>🌾 কৃষিশ্রমিক</h3><p>ধান রোপণ, ধান কাটা, জমি প্রস্তুতসহ কৃষিকাজ।</p></div>
-    <div class="service-card"><h3>⚡ ইলেকট্রিশিয়ান</h3><p>বাড়ি ও প্রতিষ্ঠানের বৈদ্যুতিক কাজ।</p></div>
-    <div class="service-card"><h3>🔧 মোটর মেকানিক</h3><p>মোটরসাইকেল, গাড়ি, পাম্প ও মোটর মেরামত।</p></div>
-    <div class="service-card"><h3>🪚 কাঠমিস্ত্রি</h3><p>দরজা, জানালা, আসবাবপত্র ও কাঠের কাজ।</p></div>
-    <div class="service-card"><h3>🧱 রাজমিস্ত্রি</h3><p>ইটের গাঁথুনি, প্লাস্টার ও নির্মাণকাজ।</p></div>
-    <div class="service-card"><h3>🚰 প্লাম্বার</h3><p>পানির লাইন, পাইপ ও স্যানিটারি কাজ।</p></div>
-    <div class="service-card"><h3>🎨 রংমিস্ত্রি</h3><p>বাড়ি, দেয়াল ও বিভিন্ন স্থাপনায় রং করার কাজ।</p></div>
+    <button type="button" class="service-card" data-category="agri"><h3>🌾 কৃষিশ্রমিক</h3><p>ধান রোপণ, ধান কাটা, জমি প্রস্তুতসহ কৃষিকাজ।</p></button>
+    <button type="button" class="service-card" data-category="electric"><h3>⚡ ইলেকট্রিশিয়ান</h3><p>বাড়ি ও প্রতিষ্ঠানের বৈদ্যুতিক কাজ।</p></button>
+    <button type="button" class="service-card" data-category="mechanic"><h3>🔧 মোটর মেকানিক</h3><p>মোটরসাইকেল, গাড়ি, পাম্প ও মোটর মেরামত।</p></button>
+    <button type="button" class="service-card" data-category="carpenter"><h3>🪚 কাঠমিস্ত্রি</h3><p>দরজা, জানালা, আসবাবপত্র ও কাঠের কাজ।</p></button>
+    <button type="button" class="service-card" data-category="mason"><h3>🧱 রাজমিস্ত্রি</h3><p>ইটের গাঁথুনি, প্লাস্টার ও নির্মাণকাজ।</p></button>
+    <button type="button" class="service-card" data-category="plumber"><h3>🚰 প্লাম্বার</h3><p>পানির লাইন, পাইপ ও স্যানিটারি কাজ।</p></button>
+    <button type="button" class="service-card" data-category="painter"><h3>🎨 রংমিস্ত্রি</h3><p>বাড়ি, দেয়াল ও বিভিন্ন স্থাপনায় রং করার কাজ।</p></button>
+  </div>
+</section>
+
+<section class="container" id="workerDirectory" style="display:none">
+  <h2 class="section-title" id="directoryTitle">অনুমোদিত শ্রমিকদের তালিকা</h2>
+  <button type="button" class="btn" id="backToServices">← কাজের বিভাগে ফিরে যান</button>
+  <div id="workerList">
+    <div class="directory-message">তালিকা লোড হচ্ছে...</div>
   </div>
 </section>
 
@@ -318,7 +335,10 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {
+ getFirestore, collection, addDoc, serverTimestamp,
+ getDocs, query, where
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBnbfB0J4wRvLqh7i6QlSsKh8k_GpKjD2M",
@@ -348,15 +368,23 @@ const panels = {
   painter: document.getElementById("painterPanel")
 };
 
+const categoryNames = {
+  agri:"কৃষিশ্রমিক",
+  electric:"ইলেকট্রিশিয়ান",
+  mechanic:"মোটর মেকানিক",
+  carpenter:"কাঠমিস্ত্রি",
+  mason:"রাজমিস্ত্রি",
+  plumber:"প্লাম্বার",
+  painter:"রংমিস্ত্রি"
+};
+
 function updateWorkPanel() {
   Object.values(panels).forEach(panel => {
     panel.style.display = "none";
   });
 
   const selected = workType.value;
-  if (panels[selected]) {
-    panels[selected].style.display = "block";
-  }
+  if (panels[selected]) panels[selected].style.display = "block";
 
   document.getElementById("electricLevel").required = selected === "electric";
   document.getElementById("mechanicType").required = selected === "mechanic";
@@ -378,9 +406,8 @@ function getSelectedSkills(category) {
   const panel = panels[category];
   if (!panel) return [];
 
-  return Array.from(
-    panel.querySelectorAll('input[name="skill"]:checked')
-  ).map(input => input.value);
+  return Array.from(panel.querySelectorAll('input[name="skill"]:checked'))
+    .map(input => input.value);
 }
 
 document.getElementById("photo").addEventListener("change", function() {
@@ -407,6 +434,92 @@ document.getElementById("photo").addEventListener("change", function() {
   preview.style.display = "block";
 });
 
+/* অনুমোদিত শ্রমিকদের তালিকা */
+const directory = document.getElementById("workerDirectory");
+const workerList = document.getElementById("workerList");
+const directoryTitle = document.getElementById("directoryTitle");
+
+document.querySelectorAll(".service-card").forEach(button => {
+  button.addEventListener("click", () => {
+    showWorkers(button.dataset.category);
+  });
+});
+
+document.getElementById("backToServices").addEventListener("click", () => {
+  directory.style.display = "none";
+  document.getElementById("services").scrollIntoView({behavior:"smooth"});
+});
+
+async function showWorkers(category) {
+  directory.style.display = "block";
+  directoryTitle.textContent = categoryNames[category] + " — অনুমোদিত শ্রমিক";
+  workerList.innerHTML = '<div class="directory-message">শ্রমিকদের তালিকা লোড হচ্ছে...</div>';
+  directory.scrollIntoView({behavior:"smooth"});
+
+  try {
+    const workersQuery = query(
+      collection(db, "publicWorkers"),
+      where("publicConsent", "==", true)
+    );
+
+    const snapshot = await getDocs(workersQuery);
+    workerList.innerHTML = "";
+
+    let count = 0;
+
+    snapshot.forEach(item => {
+      const worker = item.data();
+
+      if (worker.category !== category || worker.publicConsent !== true) return;
+
+      count++;
+
+      const card = document.createElement("div");
+      card.className = "worker-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = worker.name || "নাম উল্লেখ নেই";
+      card.appendChild(heading);
+
+      const details = [
+        ["জেলা", worker.district],
+        ["উপজেলা", worker.upazila],
+        ["গ্রাম/এলাকা", worker.village],
+        ["কাজ", categoryNames[worker.category]],
+        ["দক্ষতা", Array.isArray(worker.skills) ? worker.skills.join(", ") : ""],
+        ["মজুরি", worker.wage ? worker.wage + " টাকা" : ""],
+        ["কাজের প্রাপ্যতা", worker.availability]
+      ];
+
+      details.forEach(([label,value]) => {
+        if (!value) return;
+        const p = document.createElement("p");
+        p.textContent = label + ": " + value;
+        card.appendChild(p);
+      });
+
+      if (typeof worker.phone === "string" && /^01[3-9][0-9]{8}$/.test(worker.phone)) {
+        const call = document.createElement("a");
+        call.className = "call-btn";
+        call.href = "tel:" + worker.phone;
+        call.textContent = "📞 ফোন করুন";
+        card.appendChild(call);
+      }
+
+      workerList.appendChild(card);
+    });
+
+    if (count === 0) {
+      workerList.innerHTML = '<div class="directory-message">এই বিভাগে এখনো কোনো অনুমোদিত শ্রমিক পাওয়া যায়নি। পরে আবার দেখুন।</div>';
+    }
+
+  } catch (error) {
+    console.error("Worker list error:", error);
+    workerList.innerHTML = '<div class="directory-message">তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ বা Firebase Rules পরীক্ষা করুন।</div>';
+  }
+}
+
+/* নতুন কর্মী নিবন্ধন */
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 

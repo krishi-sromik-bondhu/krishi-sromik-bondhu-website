@@ -4,254 +4,494 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>কৃষি শ্রমিক বন্ধু - অ্যাডমিন প্যানেল</title>
+<meta name="description" content="কৃষি শ্রমিক বন্ধু - বাংলাদেশের কৃষিশ্রমিক, ইলেকট্রিশিয়ান, মেকানিকসহ বিভিন্ন পেশার দক্ষ কর্মী খুঁজুন ও নিবন্ধন করুন।">
+<meta name="theme-color" content="#087a45">
+<meta name="google-site-verification" content="vko-eaI5EyLUo09g-H4a62Gk-_y50Ps8alSH1af_Naw">
+<title>কৃষি শ্রমিক বন্ধু | দক্ষ কর্মীর সেবা</title>
+
 <style>
-body{font-family:Arial,sans-serif;background:#f2f5f3;margin:0;padding:15px;color:#222}
-.container{max-width:850px;margin:auto}
-h2{color:#087a45}
-.card{background:white;padding:15px;margin:14px 0;border-radius:10px;box-shadow:0 2px 8px #0001}
-input{padding:12px;width:100%;box-sizing:border-box;margin:7px 0;border:1px solid #ccc;border-radius:6px}
-button{padding:10px 15px;border:0;border-radius:6px;background:#087a45;color:white;margin:6px 4px;cursor:pointer}
-.reject{background:#b3261e}
-.publish{background:#1769aa}
-.small{color:#555;font-size:14px}
-.consent{display:block;background:#fff8df;padding:10px;border-radius:6px;margin:10px 0}
-.consent input{width:auto}
-.hidden{display:none}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f4f8f5;color:#24352b;line-height:1.6}
+header{background:#087a45;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:23px;font-weight:bold}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+.hero{background:linear-gradient(135deg,#087a45,#19a568);color:white;text-align:center;padding:55px 18px}
+.hero h1{font-size:32px;margin:0 0 12px}
+.hero p{font-size:18px;margin:0 auto 20px;max-width:700px}
+.btn{display:inline-block;background:#ffcf42;color:#263323;padding:11px 22px;border-radius:7px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.container{width:92%;max-width:1050px;margin:30px auto}
+.section-title{text-align:center;color:#087a45;margin-bottom:20px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.service-card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 9px #00000012;text-align:center}
+.service-card h3{color:#087a45;margin:5px 0}
+form,.info-box{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 10px #00000012}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.field{margin-bottom:15px}
+label{display:block;font-weight:bold;margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd8cf;border-radius:7px;font-size:16px;background:white}
+textarea{min-height:90px;resize:vertical}
+.panel{display:none;background:#f1f8f3;border:1px solid #d5e8da;padding:15px;border-radius:9px;margin:12px 0}
+.panel h3{margin-top:0;color:#087a45}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.check-item{display:flex;align-items:center;gap:8px;background:white;padding:8px;border-radius:6px}
+.check-item input{width:auto}
+.check-item label{margin:0;font-weight:normal}
+.note{font-size:14px;color:#59665d}
+.warning{background:#fff6dc;border-left:4px solid #e5ad22;padding:13px;border-radius:6px;margin:15px 0}
+.success{display:none;background:#e4f6e9;color:#126333;padding:13px;border-radius:7px;margin-top:15px}
+.error{display:none;background:#ffe8e8;color:#a00000;padding:13px;border-radius:7px;margin-top:15px}
+button:disabled{opacity:.6;cursor:not-allowed}
+footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:35px}
+.photo-preview{max-width:150px;max-height:150px;display:none;margin-top:10px;border-radius:8px}
+@media(max-width:600px){header{justify-content:center;text-align:center}.hero h1{font-size:25px}form{padding:15px}}
 </style>
 </head>
+
 <body>
-<div class="container">
-<h2>কৃষি শ্রমিক বন্ধু — অ্যাডমিন প্যানেল</h2>
 
-<div id="loginBox" class="card">
-<h3>অ্যাডমিন লগইন</h3>
-<input id="email" type="email" placeholder="অ্যাডমিন ইমেইল">
-<input id="password" type="password" placeholder="পাসওয়ার্ড">
-<button id="loginBtn">লগইন করুন</button>
-<p id="loginMessage"></p>
-</div>
+<header>
+  <div class="logo">🌾 কৃষি শ্রমিক বন্ধু</div>
+  <nav>
+    <a href="#services">কাজের বিভাগ</a>
+    <a href="#register">নিবন্ধন</a>
+    <a href="#about">আমাদের সম্পর্কে</a>
+  </nav>
+</header>
 
-<div id="panel" class="hidden">
-<button id="logoutBtn">লগআউট</button>
-<h3>নতুন আবেদন</h3>
-<div id="pendingList">লোড হচ্ছে...</div>
+<section class="hero">
+  <h1>আপনার দক্ষতাই হোক আপনার পরিচয়</h1>
+  <p>বাংলাদেশের বিভিন্ন পেশার দক্ষ কর্মীদের নিবন্ধন ও কাজের সুযোগ তৈরির একটি উদ্যোগ।</p>
+  <a class="btn" href="#register">কর্মী নিবন্ধন করুন</a>
+</section>
 
-<h3>আগে অনুমোদিত আবেদন</h3>
-<p class="small">পুরোনো অনুমোদিত আবেদন পাবলিক তালিকায় যুক্ত করতে এখানে সম্মতি নিশ্চিত করুন।</p>
-<div id="approvedList">লোড হচ্ছে...</div>
-</div>
-</div>
+<main>
+<section class="container" id="services">
+  <h2 class="section-title">আমাদের কাজের বিভাগ</h2>
+  <div class="services">
+    <div class="service-card"><h3>🌾 কৃষিশ্রমিক</h3><p>ধান রোপণ, ধান কাটা, জমি প্রস্তুতসহ কৃষিকাজ।</p></div>
+    <div class="service-card"><h3>⚡ ইলেকট্রিশিয়ান</h3><p>বাড়ি ও প্রতিষ্ঠানের বৈদ্যুতিক কাজ।</p></div>
+    <div class="service-card"><h3>🔧 মোটর মেকানিক</h3><p>মোটরসাইকেল, গাড়ি, পাম্প ও মোটর মেরামত।</p></div>
+    <div class="service-card"><h3>🪚 কাঠমিস্ত্রি</h3><p>দরজা, জানালা, আসবাবপত্র ও কাঠের কাজ।</p></div>
+    <div class="service-card"><h3>🧱 রাজমিস্ত্রি</h3><p>ইটের গাঁথুনি, প্লাস্টার ও নির্মাণকাজ।</p></div>
+    <div class="service-card"><h3>🚰 প্লাম্বার</h3><p>পানির লাইন, পাইপ ও স্যানিটারি কাজ।</p></div>
+    <div class="service-card"><h3>🎨 রংমিস্ত্রি</h3><p>বাড়ি, দেয়াল ও বিভিন্ন স্থাপনায় রং করার কাজ।</p></div>
+  </div>
+</section>
+
+<section class="container" id="register">
+  <h2 class="section-title">কর্মী নিবন্ধন ফর্ম</h2>
+  <p class="note">এই ফর্মটি ১৮ বছর বা তার বেশি বয়সী কর্মীদের জন্য। সঠিক তথ্য দিয়ে পূরণ করুন।</p>
+
+  <form id="workerForm">
+    <h3>১. ব্যক্তিগত তথ্য</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label for="name">সম্পূর্ণ নাম *</label>
+        <input id="name" type="text" required maxlength="80" placeholder="আপনার নাম">
+      </div>
+      <div class="field">
+        <label for="phone">মোবাইল নম্বর *</label>
+        <input id="phone" type="tel" required pattern="01[3-9][0-9]{8}" maxlength="11" placeholder="01XXXXXXXXX">
+      </div>
+      <div class="field">
+        <label for="district">জেলা *</label>
+        <select id="district" required>
+          <option value="">জেলা নির্বাচন করুন</option>
+          <option>ঢাকা</option><option>গাজীপুর</option><option>নারায়ণগঞ্জ</option><option>নরসিংদী</option><option>মানিকগঞ্জ</option><option>মুন্সিগঞ্জ</option><option>ফরিদপুর</option><option>গোপালগঞ্জ</option><option>মাদারীপুর</option><option>রাজবাড়ী</option><option>শরীয়তপুর</option><option>কিশোরগঞ্জ</option><option>টাঙ্গাইল</option>
+          <option>চট্টগ্রাম</option><option>কক্সবাজার</option><option>কুমিল্লা</option><option>ব্রাহ্মণবাড়িয়া</option><option>চাঁদপুর</option><option>ফেনী</option><option>লক্ষ্মীপুর</option><option>নোয়াখালী</option><option>রাঙ্গামাটি</option><option>খাগড়াছড়ি</option><option>বান্দরবান</option>
+          <option>রাজশাহী</option><option>নাটোর</option><option>নওগাঁ</option><option>চাঁপাইনবাবগঞ্জ</option><option>পাবনা</option><option>সিরাজগঞ্জ</option><option>বগুড়া</option><option>জয়পুরহাট</option>
+          <option>খুলনা</option><option>বাগেরহাট</option><option>সাতক্ষীরা</option><option>যশোর</option><option>ঝিনাইদহ</option><option>মাগুরা</option><option>নড়াইল</option><option>কুষ্টিয়া</option><option>চুয়াডাঙ্গা</option><option>মেহেরপুর</option>
+          <option>বরিশাল</option><option>ভোলা</option><option>পটুয়াখালী</option><option>পিরোজপুর</option><option>বরগুনা</option><option>ঝালকাঠি</option>
+          <option>সিলেট</option><option>মৌলভীবাজার</option><option>হবিগঞ্জ</option><option>সুনামগঞ্জ</option>
+          <option>রংপুর</option><option>দিনাজপুর</option><option>কুড়িগ্রাম</option><option>গাইবান্ধা</option><option>লালমনিরহাট</option><option>নীলফামারী</option><option>পঞ্চগড়</option><option>ঠাকুরগাঁও</option>
+          <option>ময়মনসিংহ</option><option>জামালপুর</option><option>নেত্রকোনা</option><option>শেরপুর</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="upazila">উপজেলা *</label>
+        <input id="upazila" type="text" required placeholder="আপনার উপজেলা">
+      </div>
+      <div class="field">
+        <label for="village">গ্রাম / এলাকা *</label>
+        <input id="village" type="text" required placeholder="আপনার গ্রাম বা এলাকা">
+      </div>
+    </div>
+
+    <h3>২. কাজের তথ্য</h3>
+    <div class="field">
+      <label for="workType">কাজের বিভাগ নির্বাচন করুন *</label>
+      <select id="workType" required>
+        <option value="">কাজ নির্বাচন করুন</option>
+        <option value="agri">কৃষিশ্রমিক</option>
+        <option value="electric">ইলেকট্রিশিয়ান</option>
+        <option value="mechanic">মোটর মেকানিক</option>
+        <option value="carpenter">কাঠমিস্ত্রি</option>
+        <option value="mason">রাজমিস্ত্রি</option>
+        <option value="plumber">প্লাম্বার (পানির মিস্ত্রি)</option>
+        <option value="painter">রংমিস্ত্রি</option>
+      </select>
+    </div>
+
+    <div class="panel" id="agriPanel">
+      <h3>কৃষিকাজের দক্ষতা নির্বাচন করুন *</h3>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" name="skill" value="ধান রোপণ"><label>ধান রোপণ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ধান কাটা"><label>ধান কাটা</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ধান মাড়াই"><label>ধান মাড়াই</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পাট কাটা"><label>পাট কাটা</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ফসল কাটা"><label>ফসল কাটা</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="কলাই চাষ"><label>কলাই চাষ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="আলু চাষ"><label>আলু চাষ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="আলু উত্তোলন"><label>আলু উত্তোলন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="মরিচ চাষ"><label>মরিচ চাষ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="জমি প্রস্তুত"><label>জমি প্রস্তুত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="সবজি চাষ"><label>সবজি চাষ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="অন্যান্য কৃষিকাজ"><label>অন্যান্য কৃষিকাজ</label></div>
+      </div>
+    </div>
+
+    <div class="panel" id="electricPanel">
+      <h3>ইলেকট্রিশিয়ানের দক্ষতার স্তর *</h3>
+      <div class="field">
+        <label for="electricLevel">দক্ষতার স্তর</label>
+        <select id="electricLevel">
+          <option value="">নির্বাচন করুন</option>
+          <option value="প্রশিক্ষিত">প্রশিক্ষিত</option>
+          <option value="অভিজ্ঞ">অভিজ্ঞ</option>
+          <option value="সহকারী">সহকারী</option>
+          <option value="শিক্ষানবিশ">শিক্ষানবিশ</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="electricExperience">কাজের অভিজ্ঞতা</label>
+        <select id="electricExperience">
+          <option value="">নির্বাচন করুন</option>
+          <option value="নতুন">নতুন</option>
+          <option value="১ বছরের কম">১ বছরের কম</option>
+          <option value="১-৩ বছর">১-৩ বছর</option>
+          <option value="৩-৫ বছর">৩-৫ বছর</option>
+          <option value="৫ বছরের বেশি">৫ বছরের বেশি</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="panel" id="mechanicPanel">
+      <h3>মেকানিকের কাজের ধরন *</h3>
+      <div class="field">
+        <label for="mechanicType">কোন কাজ করেন?</label>
+        <select id="mechanicType">
+          <option value="">নির্বাচন করুন</option>
+          <option value="মোটরসাইকেল">মোটরসাইকেল</option>
+          <option value="গাড়ি">গাড়ি</option>
+          <option value="অটো/ভ্যান">অটো/ভ্যান</option>
+          <option value="কৃষি যন্ত্রপাতি">কৃষি যন্ত্রপাতি</option>
+          <option value="পাম্প ও মোটর">পাম্প ও মোটর</option>
+          <option value="অন্যান্য">অন্যান্য</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="mechanicExperience">কাজের অভিজ্ঞতা</label>
+        <select id="mechanicExperience">
+          <option value="">নির্বাচন করুন</option>
+          <option value="নতুন">নতুন</option>
+          <option value="১ বছরের কম">১ বছরের কম</option>
+          <option value="১-৩ বছর">১-৩ বছর</option>
+          <option value="৩-৫ বছর">৩-৫ বছর</option>
+          <option value="৫ বছরের বেশি">৫ বছরের বেশি</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="panel" id="carpenterPanel">
+      <h3>কাঠমিস্ত্রির দক্ষতা নির্বাচন করুন *</h3>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" name="skill" value="দরজা-জানালা তৈরি"><label>দরজা-জানালা তৈরি</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="আসবাবপত্র তৈরি"><label>আসবাবপত্র তৈরি</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="আসবাবপত্র মেরামত"><label>আসবাবপত্র মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="অন্যান্য কাঠের কাজ"><label>অন্যান্য কাঠের কাজ</label></div>
+      </div>
+    </div>
+
+    <div class="panel" id="masonPanel">
+      <h3>রাজমিস্ত্রির দক্ষতা নির্বাচন করুন *</h3>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" name="skill" value="ইটের গাঁথুনি"><label>ইটের গাঁথুনি</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="প্লাস্টার"><label>প্লাস্টার</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="টাইলস লাগানো"><label>টাইলস লাগানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ছাদ ঢালাইয়ের কাজ"><label>ছাদ ঢালাইয়ের কাজ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="অন্যান্য নির্মাণকাজ"><label>অন্যান্য নির্মাণকাজ</label></div>
+      </div>
+    </div>
+
+    <div class="panel" id="plumberPanel">
+      <h3>প্লাম্বারের দক্ষতা নির্বাচন করুন *</h3>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" name="skill" value="পানির পাইপ লাইন"><label>পানির পাইপ লাইন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পানির কল মেরামত"><label>পানির কল মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="বাথরুমের কাজ"><label>বাথরুমের কাজ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="স্যানিটারি কাজ"><label>স্যানিটারি কাজ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="অন্যান্য প্লাম্বিং কাজ"><label>অন্যান্য প্লাম্বিং কাজ</label></div>
+      </div>
+    </div>
+
+    <div class="panel" id="painterPanel">
+      <h3>রংমিস্ত্রির দক্ষতা নির্বাচন করুন *</h3>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" name="skill" value="বাড়ির ভেতরে রং"><label>বাড়ির ভেতরে রং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="বাড়ির বাইরে রং"><label>বাড়ির বাইরে রং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পুটি ও ঘষামাজা"><label>পুটি ও ঘষামাজা</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="কাঠে রং"><label>কাঠে রং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="অন্যান্য রংয়ের কাজ"><label>অন্যান্য রংয়ের কাজ</label></div>
+      </div>
+    </div>
+
+    <h3>৩. মজুরি ও কাজের প্রাপ্যতা</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label for="wage">প্রত্যাশিত মজুরি (টাকা) *</label>
+        <input id="wage" type="number" min="1" max="1000000" required placeholder="যেমন: ৭০০">
+      </div>
+      <div class="field">
+        <label for="availability">কাজের প্রাপ্যতা *</label>
+        <select id="availability" required>
+          <option value="">নির্বাচন করুন</option>
+          <option value="এখন কাজের জন্য প্রস্তুত">এখন কাজের জন্য প্রস্তুত</option>
+          <option value="কিছুদিন পর">কিছুদিন পর</option>
+          <option value="আলোচনা সাপেক্ষে">আলোচনা সাপেক্ষে</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="details">অতিরিক্ত তথ্য (ঐচ্ছিক)</label>
+      <textarea id="details" maxlength="500" placeholder="আপনার কাজ সম্পর্কে আরও কিছু জানাতে পারেন"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="photo">প্রোফাইল ছবি (ঐচ্ছিক)</label>
+      <input id="photo" type="file" accept="image/*">
+      <p class="note">ছবি ৩ MB-এর মধ্যে রাখুন। আপাতত ছবিটি শুধু প্রিভিউ হবে, অনলাইনে আপলোড হবে না।</p>
+      <img id="photoPreview" class="photo-preview" alt="ছবির প্রিভিউ">
+    </div>
+
+    <div class="warning">
+      <strong>সতর্কতা:</strong> কাজ দেওয়ার নামে আগে কাউকে টাকা দেবেন না। কোনো সন্দেহজনক প্রস্তাব পেলে সতর্ক থাকুন।
+    </div>
+
+    <div class="field">
+      <div class="check-item">
+        <input type="checkbox" id="ageConfirm" required>
+        <label for="ageConfirm">আমি নিশ্চিত করছি, আমার বয়স ১৮ বছর বা তার বেশি। *</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="check-item">
+        <input type="checkbox" id="consent" required>
+        <label for="consent">আমি বুঝেছি, আবেদন অনুমোদন হলে আমার নাম, কাজের তথ্য, এলাকা ও ফোন নম্বর সবাই দেখতে পারবেন এবং আমাকে ফোন করতে পারবেন। *</label>
+      </div>
+    </div>
+
+    <p class="note">আপনার আবেদন প্রথমে যাচাই করা হবে। অনুমোদনের আগে আপনার তথ্যের কোনো পাবলিক কর্মী তালিকা তৈরি হবে না।</p>
+
+    <button class="btn" id="submitBtn" type="submit">নিবন্ধন জমা দিন</button>
+    <div class="success" id="successMessage"></div>
+    <div class="error" id="errorMessage"></div>
+  </form>
+</section>
+
+<section class="container" id="about">
+  <div class="info-box">
+    <h2 class="section-title">কৃষি শ্রমিক বন্ধু সম্পর্কে</h2>
+    <p>কৃষি শ্রমিক বন্ধু বাংলাদেশের বিভিন্ন এলাকার দক্ষ কর্মীদের নিবন্ধন এবং কাজের সুযোগের সঙ্গে যুক্ত করার একটি উদ্যোগ। কৃষিশ্রমিক, ইলেকট্রিশিয়ান, মোটর মেকানিক, কাঠমিস্ত্রি, রাজমিস্ত্রি, প্লাম্বার ও রংমিস্ত্রিরা এখানে আবেদন করতে পারবেন।</p>
+    <p>প্রতিটি আবেদন যাচাইয়ের পর অ্যাডমিন অনুমোদন করবেন।</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© ২০২৬ কৃষি শ্রমিক বন্ধু। সর্বস্বত্ব সংরক্ষিত।</p>
+  <p>দক্ষ শ্রমিকের পরিচয়, কাজের নতুন সুযোগ।</p>
+</footer>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {
- getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {
- getFirestore, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyBnbfB0J4wRvLqh7i6QlSsKh8k_GpKjD2M",
- authDomain: "krishi-sromik-bondhu.firebaseapp.com",
- projectId: "krishi-sromik-bondhu",
- storageBucket: "krishi-sromik-bondhu.firebasestorage.app",
- messagingSenderId: "241843009147",
- appId: "1:241843009147:web:d6dbb70c02fe0ecdbb14de",
- measurementId: "G-MFPJPVYM07"
+  apiKey: "AIzaSyBnbfB0J4wRvLqh7i6QlSsKh8k_GpKjD2M",
+  authDomain: "krishi-sromik-bondhu.firebaseapp.com",
+  projectId: "krishi-sromik-bondhu",
+  storageBucket: "krishi-sromik-bondhu.firebasestorage.app",
+  messagingSenderId: "241843009147",
+  appId: "1:241843009147:web:d6dbb70c02fe0ecdbb14de",
+  measurementId: "G-MFPJPVYM07"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const ADMIN_UID = "ycl7PoFe1vWNB4ZcFNAi8kcYj002";
+const form = document.getElementById("workerForm");
+const workType = document.getElementById("workType");
+const submitBtn = document.getElementById("submitBtn");
 
-const categoryNames = {
- agri:"কৃষিশ্রমিক",
- electric:"ইলেকট্রিশিয়ান",
- mechanic:"মোটর মেকানিক",
- carpenter:"কাঠমিস্ত্রি",
- mason:"রাজমিস্ত্রি",
- plumber:"প্লাম্বার",
- painter:"রংমিস্ত্রি"
+const panels = {
+  agri: document.getElementById("agriPanel"),
+  electric: document.getElementById("electricPanel"),
+  mechanic: document.getElementById("mechanicPanel"),
+  carpenter: document.getElementById("carpenterPanel"),
+  mason: document.getElementById("masonPanel"),
+  plumber: document.getElementById("plumberPanel"),
+  painter: document.getElementById("painterPanel")
 };
 
-const loginBox = document.getElementById("loginBox");
-const panel = document.getElementById("panel");
-const loginMessage = document.getElementById("loginMessage");
-
-function safe(value){
- return String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-document.getElementById("loginBtn").addEventListener("click", async ()=>{
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
- loginMessage.textContent = "লগইন হচ্ছে...";
- try{
-  await signInWithEmailAndPassword(auth,email,password);
- }catch(error){
-  loginMessage.textContent = "লগইন হয়নি। ইমেইল ও পাসওয়ার্ড যাচাই করুন।";
- }
-});
-
-document.getElementById("logoutBtn").addEventListener("click",()=>signOut(auth));
-
-onAuthStateChanged(auth, async user=>{
- if(!user){
-  loginBox.classList.remove("hidden");
-  panel.classList.add("hidden");
-  return;
- }
-
- if(user.uid !== ADMIN_UID || user.providerData[0]?.providerId !== "password"){
-  await signOut(auth);
-  loginMessage.textContent = "এই অ্যাকাউন্টের অ্যাডমিন অনুমতি নেই।";
-  return;
- }
-
- loginBox.classList.add("hidden");
- panel.classList.remove("hidden");
- await loadApplications();
-});
-
-async function loadApplications(){
- const pendingList = document.getElementById("pendingList");
- const approvedList = document.getElementById("approvedList");
-
- pendingList.textContent = "লোড হচ্ছে...";
- approvedList.textContent = "লোড হচ্ছে...";
-
- try{
-  const snapshot = await getDocs(collection(db,"workerRegistrations"));
-  pendingList.innerHTML = "";
-  approvedList.innerHTML = "";
-
-  let pendingCount = 0;
-  let approvedCount = 0;
-
-  snapshot.forEach(item=>{
-   const w = item.data();
-   const id = item.id;
-
-   if(w.status === "pending"){
-    pendingCount++;
-    pendingList.appendChild(makeCard(id,w,"pending"));
-   }
-
-   if(w.status === "approved"){
-    approvedCount++;
-    approvedList.appendChild(makeCard(id,w,"approved"));
-   }
+function updateWorkPanel() {
+  Object.values(panels).forEach(panel => {
+    panel.style.display = "none";
   });
 
-  if(!pendingCount) pendingList.textContent = "নতুন কোনো আবেদন নেই।";
-  if(!approvedCount) approvedList.textContent = "আগে অনুমোদিত আবেদন পাওয়া যায়নি।";
+  const selected = workType.value;
+  if (panels[selected]) {
+    panels[selected].style.display = "block";
+  }
 
- }catch(error){
-  pendingList.textContent = "তালিকা লোড হয়নি। Firebase Rules পরীক্ষা করুন।";
-  approvedList.textContent = "তালিকা লোড হয়নি।";
- }
+  document.getElementById("electricLevel").required = selected === "electric";
+  document.getElementById("mechanicType").required = selected === "mechanic";
 }
 
-function makeCard(id,w,type){
- const card = document.createElement("div");
- card.className = "card";
+workType.addEventListener("change", updateWorkPanel);
 
- const skills = Array.isArray(w.skills) ? w.skills.join(", ") : "";
- const phone = safe(w.phone);
- const category = categoryNames[w.category] || w.category || "উল্লেখ নেই";
-
- card.innerHTML = `
-  <h3>${safe(w.name || "নাম নেই")}</h3>
-  <p>ফোন: ${phone}</p>
-  <p>জেলা: ${safe(w.district)}</p>
-  <p>উপজেলা: ${safe(w.upazila)}</p>
-  <p>গ্রাম/এলাকা: ${safe(w.village)}</p>
-  <p>কাজ: ${safe(category)}</p>
-  <p>দক্ষতা: ${safe(skills)}</p>
-  <p>মজুরি: ${safe(w.wage)} টাকা</p>
-  <p>কাজের প্রাপ্যতা: ${safe(w.availability)}</p>
-  <label class="consent">
-   <input type="checkbox" class="consentCheck">
-   আমি নিশ্চিত করেছি, আবেদনকারী জানেন যে তাঁর নাম, এলাকা ও ফোন নম্বর সবার সামনে প্রকাশ হবে এবং তাঁকে ফোন করা যাবে।
-  </label>
-  <button class="publish">${type === "pending" ? "অনুমোদন করে প্রকাশ করুন" : "পাবলিক তালিকায় যুক্ত করুন"}</button>
-  ${type === "pending" ? '<button class="reject">আবেদন বাতিল</button>' : ''}
-  <p class="small result"></p>
- `;
-
- const checkbox = card.querySelector(".consentCheck");
- const result = card.querySelector(".result");
- const publishBtn = card.querySelector(".publish");
-
- publishBtn.addEventListener("click",async ()=>{
-  if(!checkbox.checked){
-   result.textContent = "আগে আবেদনকারীর সম্মতি নিশ্চিত করে বক্সে টিক দিন।";
-   return;
+function getSelectedSkills(category) {
+  if (category === "electric") {
+    const value = document.getElementById("electricLevel").value;
+    return value ? [value] : [];
   }
 
-  if(!/^01[3-9][0-9]{8}$/.test(String(w.phone || ""))){
-   result.textContent = "এই আবেদনে সঠিক ফোন নম্বর নেই। আগে তথ্য যাচাই করুন।";
-   return;
+  if (category === "mechanic") {
+    const value = document.getElementById("mechanicType").value;
+    return value ? [value] : [];
   }
 
-  if(!confirm("নিশ্চিত তো? আবেদনকারীর সম্মতি নিয়ে তাঁর ফোন নম্বরসহ তথ্য প্রকাশ করা হবে।")) return;
+  const panel = panels[category];
+  if (!panel) return [];
 
-  publishBtn.disabled = true;
-  result.textContent = "কাজ হচ্ছে...";
-
-  try{
-   await setDoc(doc(db,"publicWorkers",id),{
-    name:w.name || "",
-    phone:w.phone,
-    district:w.district || "",
-    upazila:w.upazila || "",
-    village:w.village || "",
-    category:w.category || "",
-    skills:Array.isArray(w.skills) ? w.skills : [],
-    wage:w.wage || 0,
-    availability:w.availability || "",
-    publicConsent:true,
-    approvedAt:serverTimestamp()
-   });
-
-   await updateDoc(doc(db,"workerRegistrations",id),{
-    publicConsent:true,
-    publicConsentConfirmedAt:serverTimestamp(),
-    status:"approved"
-   });
-
-   result.textContent = "সফল হয়েছে! পাবলিক তালিকায় যুক্ত হয়েছে।";
-   await loadApplications();
-
-  }catch(error){
-   result.textContent = "কাজটি সম্পন্ন হয়নি। Firebase Rules বা তথ্য পরীক্ষা করুন।";
-   publishBtn.disabled = false;
-  }
- });
-
- const rejectBtn = card.querySelector(".reject");
- if(rejectBtn){
-  rejectBtn.addEventListener("click",async ()=>{
-   if(!confirm("এই আবেদন বাতিল করবেন?")) return;
-   try{
-    await updateDoc(doc(db,"workerRegistrations",id),{
-     status:"rejected"
-    });
-    await loadApplications();
-   }catch(error){
-    result.textContent = "আবেদন বাতিল করা যায়নি।";
-   }
-  });
- }
-
- return card;
+  return Array.from(
+    panel.querySelectorAll('input[name="skill"]:checked')
+  ).map(input => input.value);
 }
+
+document.getElementById("photo").addEventListener("change", function() {
+  const file = this.files[0];
+  const preview = document.getElementById("photoPreview");
+  preview.style.display = "none";
+  preview.removeAttribute("src");
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("অনুগ্রহ করে একটি ছবি নির্বাচন করুন।");
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 3 * 1024 * 1024) {
+    alert("ছবির আকার ৩ MB-এর বেশি। ছোট ছবি নির্বাচন করুন।");
+    this.value = "";
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+});
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const successMessage = document.getElementById("successMessage");
+  const errorMessage = document.getElementById("errorMessage");
+
+  successMessage.style.display = "none";
+  errorMessage.style.display = "none";
+
+  const category = workType.value;
+  const skills = getSelectedSkills(category);
+
+  if (!category || !panels[category]) {
+    errorMessage.textContent = "অনুগ্রহ করে কাজের বিভাগ নির্বাচন করুন।";
+    errorMessage.style.display = "block";
+    return;
+  }
+
+  if (skills.length === 0) {
+    errorMessage.textContent = "অনুগ্রহ করে আপনার কাজের দক্ষতা নির্বাচন করুন।";
+    errorMessage.style.display = "block";
+    return;
+  }
+
+  if (!document.getElementById("ageConfirm").checked ||
+      !document.getElementById("consent").checked) {
+    errorMessage.textContent = "বয়স ও তথ্য প্রকাশের সম্মতিতে টিক দিন।";
+    errorMessage.style.display = "block";
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "জমা হচ্ছে...";
+
+  try {
+    const userCredential = await signInAnonymously(auth);
+    const user = userCredential.user;
+
+    const workerData = {
+      name: document.getElementById("name").value.trim(),
+      phone: document.getElementById("phone").value.trim(),
+      district: document.getElementById("district").value,
+      upazila: document.getElementById("upazila").value.trim(),
+      village: document.getElementById("village").value.trim(),
+      category: category,
+      skills: skills,
+      wage: Number(document.getElementById("wage").value),
+      availability: document.getElementById("availability").value,
+      details: document.getElementById("details").value.trim(),
+      electricLevel: document.getElementById("electricLevel").value,
+      electricExperience: document.getElementById("electricExperience").value,
+      publicConsent: document.getElementById("consent").checked,
+      mechanicType: document.getElementById("mechanicType").value,
+      mechanicExperience: document.getElementById("mechanicExperience").value,
+      status: "pending",
+      uid: user.uid,
+      createdAt: serverTimestamp()
+    };
+
+    await addDoc(collection(db, "workerRegistrations"), workerData);
+
+    form.reset();
+    updateWorkPanel();
+
+    const preview = document.getElementById("photoPreview");
+    preview.style.display = "none";
+    preview.removeAttribute("src");
+
+    successMessage.textContent =
+      "আপনার আবেদন জমা হয়েছে। অ্যাডমিন যাচাই করে অনুমোদন দিলে পরবর্তী ব্যবস্থা নেওয়া হবে। ধন্যবাদ।";
+    successMessage.style.display = "block";
+
+  } catch (error) {
+    console.error("Registration error:", error);
+    errorMessage.textContent =
+      "আবেদন জমা হয়নি। ইন্টারনেট সংযোগ ও Firebase Rules পরীক্ষা করে আবার চেষ্টা করুন।";
+    errorMessage.style.display = "block";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "নিবন্ধন জমা দিন";
+  }
+});
+
+updateWorkPanel();
 </script>
+
 </body>
 </html>

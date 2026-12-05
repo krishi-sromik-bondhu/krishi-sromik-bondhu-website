@@ -644,11 +644,18 @@ function filterWorkers(){
   results.forEach(showWorker);
 }
 
-document.getElementById("searchForm").addEventListener("submit", event => {
-  event.preventDefault();
+function runSearch(){
   searchText = searchInput.value.trim();
   filterWorkers();
+}
+
+document.getElementById("searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+  runSearch();
 });
+
+searchInput.addEventListener("input", runSearch);
+
 
 districtSelect.addEventListener("change", () => {
   updateUpazilaOptions();

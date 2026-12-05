@@ -5,1253 +5,622 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>কৃষি শ্রমিক বন্ধু - অ্যাডমিন প্যানেল</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- font-family:Arial,sans-serif;
- background:#f2f7f3;
- margin:0;padding:14px;color:#183c2b
-}
-.container{max-width:1000px;margin:auto}
-header{
- background:#087a45;color:white;padding:20px;
- border-radius:13px;margin-bottom:15px
-}
-header h1{margin:0 0 6px}
-header p{margin:0}
-.card{
- background:white;padding:17px;border-radius:12px;
- margin:14px 0;box-shadow:0 2px 8px #0001
-}
-h2,h3{color:#087a45}
-input,select,textarea,button{
- width:100%;padding:12px;margin:7px 0;
- border:1px solid #ccc;border-radius:7px;font:inherit
-}
-textarea{min-height:90px;resize:vertical}
-button{
- background:#087a45;color:white;border:0;
- font-weight:bold;cursor:pointer
-}
-button:disabled{opacity:.5}
-button.reject{background:#b3261e}
-button.secondary{background:#555}
-button.info{background:#1769aa}
-button.warning{background:#9a6500}
-button.light{
- background:#e8f3eb;color:#087a45;
- border:1px solid #b9d8c3
-}
+body{margin:0;background:#f1f6f2;color:#183b29;font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1100px;margin:auto;min-height:100vh;padding:14px}
+.top{background:#176b3a;color:white;padding:18px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h2{margin:0 0 5px;font-size:21px}
+.top small{color:#d9f2df}
+.panel{background:white;border-radius:15px;padding:16px;margin-top:14px;box-shadow:0 2px 10px #153b2910}
+h3{margin:0 0 12px}
+.muted{color:#718078;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.menu{background:white;border:1px solid #dce9df;border-radius:13px;padding:17px;text-align:left;color:#183b29;width:100%;min-height:88px}
+.menu strong{display:block;font-size:16px;margin-bottom:7px}
+.menu span{font-size:12px;color:#718078}
+.menu:active{background:#e8f5eb}
+.menu .ico{font-size:23px;margin-bottom:8px}
+.btn{border:0;border-radius:9px;padding:11px 15px;background:#176b3a;color:white;font-weight:bold}
+.btn.secondary{background:#e7f1e9;color:#176b3a}
+.btn.danger{background:#b42318}
+.btn.warning{background:#a66a00}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.back{background:none;border:0;color:#176b3a;font-weight:bold;padding:5px 0;margin-bottom:12px}
+.item{border:1px solid #e1eae3;border-radius:12px;padding:13px;margin:10px 0;background:#fff}
+.item h4{margin:0 0 7px}
+.item p{margin:5px 0;font-size:14px;line-height:1.5}
+.tag{display:inline-block;border-radius:20px;padding:4px 9px;font-size:12px;background:#edf3ef;color:#31543c}
+.tag.pending{background:#fff3d6;color:#805800}
+.tag.approved,.tag.completed{background:#e2f5e7;color:#176b3a}
+.tag.rejected,.tag.cancelled{background:#fde8e7;color:#a32119}
+.tag.working{background:#e5efff;color:#2455a0}
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #ccd9cf;border-radius:9px;background:white}
+.field textarea{min-height:90px;resize:vertical}
 .hidden{display:none!important}
-.small{
- font-size:13px;color:#555;line-height:1.7;
- white-space:pre-line
-}
-.message{
- padding:11px;background:#eef6ef;
- border-radius:7px;line-height:1.6
-}
-.nav{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:8px;margin:12px 0
-}
-.nav button{margin:0;min-height:48px}
-.categories{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:7px;margin:10px 0
-}
-.categories button{
- margin:0;background:#e8f3eb;color:#087a45
-}
-.categories button.active{background:#087a45;color:white}
-.worker,.item{
- border:1px solid #ddd;padding:13px;
- border-radius:9px;margin:12px 0;background:#fff
-}
-.worker h3,.item h3{margin-top:4px}
-.photo{
- width:100px;height:100px;object-fit:cover;
- border-radius:10px;margin:8px 0
-}
-.tag{
- display:inline-block;padding:5px 9px;
- border-radius:20px;background:#eee;
- font-size:12px;margin:3px
-}
-.green{background:#e2f5e8;color:#087a45}
-.orange{background:#fff0d5;color:#8a5900}
-.blue{background:#e1efff;color:#155b9c}
-.red{background:#ffe7e5;color:#a3221b}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row button{flex:1;min-width:120px}
-hr{border:0;border-top:1px solid #eee;margin:14px 0}
-label{font-weight:bold;font-size:14px}
-@media(max-width:480px){
- body{padding:9px}
- .card{padding:13px}
- .nav{grid-template-columns:1fr 1fr}
-}
+.empty{text-align:center;color:#78877d;padding:25px 10px}
+.detail-line{padding:8px 0;border-bottom:1px solid #edf1ed;font-size:14px;line-height:1.5}
+.detail-line b{display:inline-block;min-width:115px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.login{max-width:420px;margin:45px auto}
+.login h2{text-align:center}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#183b29;color:white;padding:12px 18px;border-radius:10px;display:none;z-index:99;max-width:90%}
+.logout-wrap{margin:25px 0 10px;text-align:center}
+.logout-wrap button{width:100%;max-width:400px}
+@media(min-width:700px){.app{padding:22px}.top h2{font-size:25px}}
 </style>
 </head>
-
 <body>
-<div class="container">
+<div class="app">
 
-<header>
- <h1>কৃষি শ্রমিক বন্ধু</h1>
- <p>অ্যাডমিন নিয়ন্ত্রণ প্যানেল</p>
-</header>
-
-<div class="card" id="loginBox">
- <h3>অ্যাডমিন লগইন</h3>
- <input id="email" type="email" placeholder="অ্যাডমিন ইমেইল">
- <input id="password" type="password" placeholder="পাসওয়ার্ড">
- <button id="loginBtn">লগইন করুন</button>
- <p id="loginMessage" class="small"></p>
-</div>
-
-<div id="dashboard" class="hidden">
-
- <div class="card">
-  <h3>অ্যাডমিন মেনু</h3>
-  <div class="nav">
-   <button data-page="applications">শ্রমিক আবেদন</button>
-   <button data-page="complaints">অভিযোগ কেন্দ্র</button>
-   <button data-page="jobs">নিয়োগ ব্যবস্থাপনা</button>
-   <button data-page="history">কাজের ইতিহাস</button>
+<div id="loginBox" class="panel login">
+  <h2>🔐 অ্যাডমিন লগইন</h2>
+  <p class="muted" style="text-align:center">কৃষি শ্রমিক বন্ধু অ্যাডমিন প্যানেল</p>
+  <div class="field">
+    <label>ইমেইল</label>
+    <input id="email" type="email" autocomplete="username" placeholder="অ্যাডমিন ইমেইল">
   </div>
-  <button class="secondary" id="logoutBtn">লগআউট</button>
- </div>
+  <div class="field">
+    <label>পাসওয়ার্ড</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
+  </div>
+  <button class="btn" style="width:100%" id="loginBtn">লগইন করুন</button>
+  <p id="loginError" class="muted"></p>
+</div>
 
- <section id="page-applications" class="page card">
-  <h2>সাতটি পেশার আবেদন</h2>
-  <p id="applicationMessage" class="message">আবেদন লোড হচ্ছে...</p>
-  <div class="categories" id="categoryButtons"></div>
-  <button class="light" id="refreshApplications">আবেদন আবার দেখুন</button>
-  <div id="workerList"></div>
- </section>
+<div id="adminApp" class="hidden">
+  <header class="top">
+    <div>
+      <h2>কৃষি শ্রমিক বন্ধু</h2>
+      <small>অ্যাডমিন কন্ট্রোল প্যানেল</small>
+    </div>
+    <span>🛡️ অ্যাডমিন</span>
+  </header>
 
- <section id="page-complaints" class="page card hidden">
-  <h2>শ্রমিক অধিকার ও অভিযোগ সহায়তা কেন্দ্র</h2>
-  <p class="small">
-   অভিযোগগুলো শুধু অনুমোদিত অ্যাডমিন দেখতে পারবেন।
-   গোপন পরিচয়ের অনুরোধ করা অভিযোগের পরিচয় এখানে প্রকাশ করা হবে না।
-  </p>
-  <p id="complaintMessage" class="message">অভিযোগ লোড হচ্ছে...</p>
-  <button class="light" id="refreshComplaints">অভিযোগ আবার দেখুন</button>
-  <div id="complaintList"></div>
- </section>
+  <!-- মূল ড্যাশবোর্ড -->
+  <section id="dashboardPage" class="page">
+    <div class="panel">
+      <h3>স্বাগতম, অ্যাডমিন</h3>
+      <p class="muted">নিচের বিভাগে প্রবেশ করে আলাদাভাবে কাজ পরিচালনা করুন।</p>
+      <div class="grid">
+        <button class="menu" onclick="showPage('applicationsPage')">
+          <div class="ico">📋</div><strong>আবেদন কেন্দ্র</strong>
+          <span>সাতটি পেশার আবেদন আলাদা পেজে</span>
+        </button>
+        <button class="menu" onclick="openComplaints()">
+          <div class="ico">📢</div><strong>অভিযোগ কেন্দ্র</strong>
+          <span>অভিযোগ দেখা ও উত্তর দেওয়া</span>
+        </button>
+        <button class="menu" onclick="openJobs()">
+          <div class="ico">🧰</div><strong>কাজ পরিচালনা</strong>
+          <span>কাজ তৈরি, শুরু ও সম্পন্ন করা</span>
+        </button>
+        <button class="menu" onclick="openHistory()">
+          <div class="ico">🕘</div><strong>কাজের ইতিহাস</strong>
+          <span>সম্পন্ন ও বাতিল কাজের তালিকা</span>
+        </button>
+      </div>
+    </div>
+  </section>
 
- <section id="page-jobs" class="page card hidden">
-  <h2>শ্রমিক নিয়োগ ব্যবস্থাপনা</h2>
-  <p class="small">
-   শ্রমিক ও নিয়োগকর্তা দুজনের সম্মতি নিশ্চিত হওয়ার পর নিয়োগের তথ্য সংরক্ষণ করুন।
-   নিয়োগকর্তার ব্যক্তিগত তথ্য পাবলিক প্রোফাইলে প্রকাশ করা হবে না।
-  </p>
+  <!-- আবেদন কেন্দ্র: সাত ক্যাটাগরি -->
+  <section id="applicationsPage" class="page hidden">
+    <div class="panel">
+      <button class="back" onclick="showPage('dashboardPage')">← ড্যাশবোর্ডে ফিরে যান</button>
+      <h3>📋 আবেদন কেন্দ্র</h3>
+      <p class="muted">যে পেশায় ক্লিক করবেন, শুধু সেই পেশার আবেদন দেখা যাবে।</p>
+      <div class="grid" id="categoryGrid"></div>
+    </div>
+  </section>
 
-  <h3>নতুন নিয়োগের রেকর্ড</h3>
+  <!-- একটি ক্যাটাগরির আবেদন তালিকা -->
+  <section id="categoryPage" class="page hidden">
+    <div class="panel">
+      <button class="back" onclick="showPage('applicationsPage')">← আবেদন কেন্দ্র</button>
+      <h3 id="categoryTitle">ক্যাটাগরির আবেদন</h3>
+      <div class="field">
+        <input id="applicationSearch" placeholder="নাম, ফোন বা এলাকা দিয়ে খুঁজুন" oninput="renderApplications()">
+      </div>
+      <div id="applicationList"></div>
+    </div>
+  </section>
 
-  <form id="jobForm">
-   <label>শ্রমিক নির্বাচন</label>
-   <select id="jobWorker" required>
-    <option value="">শ্রমিক নির্বাচন করুন</option>
-   </select>
+  <!-- আবেদন বিস্তারিত -->
+  <section id="applicationDetailPage" class="page hidden">
+    <div class="panel">
+      <button class="back" onclick="showPage('categoryPage')">← আবেদন তালিকায় ফিরে যান</button>
+      <h3>আবেদনের বিস্তারিত</h3>
+      <div id="applicationDetail"></div>
+    </div>
+  </section>
 
-   <label>নিয়োগকর্তার নাম</label>
-   <input id="employerName" required placeholder="নাম">
+  <!-- অভিযোগ কেন্দ্র -->
+  <section id="complaintsPage" class="page hidden">
+    <div class="panel">
+      <button class="back" onclick="showPage('dashboardPage')">← ড্যাশবোর্ডে ফিরে যান</button>
+      <h3>📢 অভিযোগ কেন্দ্র</h3>
+      <div class="row">
+        <button class="btn secondary" onclick="loadComplaints()">রিফ্রেশ</button>
+      </div>
+      <div id="complaintList"></div>
+    </div>
+  </section>
 
-   <label>নিয়োগকর্তার ফোন</label>
-   <input id="employerPhone" required
-    pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX">
+  <!-- অভিযোগ বিস্তারিত -->
+  <section id="complaintDetailPage" class="page hidden">
+    <div class="panel">
+      <button class="back" onclick="showPage('complaintsPage')">← অভিযোগ তালিকায় ফিরে যান</button>
+      <h3>অভিযোগের বিস্তারিত</h3>
+      <div id="complaintDetail"></div>
+      <div class="field">
+        <label>অ্যাডমিনের উত্তর</label>
+        <textarea id="complaintReply" placeholder="অভিযোগের উত্তর লিখুন"></textarea>
+      </div>
+      <div class="field">
+        <label>অভিযোগের অবস্থা</label>
+        <select id="complaintStatus">
+          <option value="pending">নতুন</option>
+          <option value="in_review">পর্যালোচনায়</option>
+          <option value="answered">উত্তর দেওয়া হয়েছে</option>
+          <option value="resolved">সমাধান হয়েছে</option>
+        </select>
+      </div>
+      <button class="btn" onclick="saveComplaintReply()">উত্তর সংরক্ষণ করুন</button>
+    </div>
+  </section>
 
-   <label>কাজের স্থান</label>
-   <input id="workPlace" required placeholder="এলাকা, উপজেলা, জেলা">
+  <!-- কাজ পরিচালনা -->
+  <section id="jobsPage" class="page hidden">
+    <div class="panel">
+      <button class="back" onclick="showPage('dashboardPage')">← ড্যাশবোর্ডে ফিরে যান</button>
+      <h3>🧰 কাজ পরিচালনা</h3>
+      <h4>নতুন কাজ তৈরি করুন</h4>
+      <div class="field">
+        <label>অনুমোদিত শ্রমিক নির্বাচন</label>
+        <select id="jobWorker"><option value="">শ্রমিক নির্বাচন করুন</option></select>
+      </div>
+      <div class="field">
+        <label>কাজের বিবরণ</label>
+        <textarea id="jobDetails" placeholder="কী কাজ করতে হবে লিখুন"></textarea>
+      </div>
+      <div class="field">
+        <label>কাজ শুরুর তারিখ</label>
+        <input id="jobStartDate" type="date">
+      </div>
+      <div class="field">
+        <label>মজুরি (টাকা)</label>
+        <input id="jobWage" type="number" min="0" placeholder="মজুরি লিখুন">
+      </div>
+      <div class="field">
+        <label>কাজের অবস্থা</label>
+        <select id="jobInitialStatus">
+          <option value="active">এখনই কাজ শুরু</option>
+          <option value="scheduled">পরবর্তী তারিখে কাজ</option>
+        </select>
+      </div>
+      <button class="btn" onclick="createJob()">কাজ তৈরি করুন</button>
+    </div>
+    <div class="panel">
+      <div class="between">
+        <h3>চলমান ও নির্ধারিত কাজ</h3>
+        <button class="btn secondary" onclick="loadJobs()">রিফ্রেশ</button>
+      </div>
+      <div id="jobList"></div>
+    </div>
+  </section>
 
-   <label>কাজের বিবরণ</label>
-   <textarea id="jobDetails" required placeholder="কী কাজ করবেন"></textarea>
+  <!-- কাজের ইতিহাস -->
+  <section id="historyPage" class="page hidden">
+    <div class="panel">
+      <button class="back" onclick="showPage('dashboardPage')">← ড্যাশবোর্ডে ফিরে যান</button>
+      <div class="between">
+        <h3>🕘 কাজের ইতিহাস</h3>
+        <button class="btn secondary" onclick="loadHistory()">রিফ্রেশ</button>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </section>
 
-   <label>সম্মত মজুরি (টাকা)</label>
-   <input id="jobWage" type="number" min="1" required>
-
-   <label>কাজ শুরুর তারিখ</label>
-   <input id="jobStartDate" type="date" required>
-
-   <label>নিয়োগের ধরন</label>
-   <select id="jobMode" required>
-    <option value="active">এখন কাজ শুরু করবেন</option>
-    <option value="scheduled">বর্তমান কাজ শেষে যোগ দেবেন</option>
-   </select>
-
-   <label>
-    <input id="bothAgreed" type="checkbox"
-     style="width:auto" required>
-    শ্রমিক ও নিয়োগকর্তা দুজনেই সম্মতি দিয়েছেন
-   </label>
-
-   <button type="submit">নিয়োগের তথ্য সংরক্ষণ করুন</button>
-  </form>
-
-  <p id="jobMessage" class="message">নিয়োগের তথ্য এখানে দেখা যাবে।</p>
-  <hr>
-  <h3>বর্তমান নিয়োগ</h3>
-  <div id="activeJobs"></div>
- </section>
-
- <section id="page-history" class="page card hidden">
-  <h2>শ্রমিকদের কাজের ইতিহাস</h2>
-  <p class="small">সম্পন্ন ও বাতিল হওয়া নিয়োগের রেকর্ড এখানে থাকবে।</p>
-  <button class="light" id="refreshHistory">ইতিহাস আবার দেখুন</button>
-  <p id="historyMessage" class="message">ইতিহাস লোড হচ্ছে...</p>
-  <div id="historyList"></div>
- </section>
-
+  <!-- লগ আউট সর্বশেষে -->
+  <div class="logout-wrap">
+    <button class="btn danger" onclick="logout()">↪ লগ আউট</button>
+  </div>
 </div>
 </div>
+
+<div id="toast"></div>
 
 <script type="module">
-
-import { initializeApp } from
- "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
- getAuth,signInWithEmailAndPassword,
- onAuthStateChanged,signOut
-} from
- "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
+  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
- getFirestore,collection,query,where,getDocs,
- doc,writeBatch,serverTimestamp,updateDoc,
- deleteField,arrayUnion,getDoc
-} from
- "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
+  getFirestore, collection, query, where, getDocs, doc, getDoc,
+  writeBatch, serverTimestamp, updateDoc, arrayUnion
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey:"AIzaSyBnbfB0J4wRvLqh7i6QlSsKh8k_GpKjD2M",
- authDomain:"krishi-sromik-bondhu.firebaseapp.com",
- projectId:"krishi-sromik-bondhu",
- storageBucket:"krishi-sromik-bondhu.firebasestorage.app",
- messagingSenderId:"241843009147",
- appId:"1:241843009147:web:d6dbb70c02fe0ecdbb14de",
- measurementId:"G-MFPJPVYM07"
+ apiKey: "AIzaSyBnbfB0J4wRvLqh7i6QlSsKh8k_GpKjD2M",
+ authDomain: "krishi-sromik-bondhu.firebaseapp.com",
+ projectId: "krishi-sromik-bondhu",
+ storageBucket: "krishi-sromik-bondhu.firebasestorage.app",
+ messagingSenderId: "241843009147",
+ appId: "1:241843009147:web:d6dbb70c02fe0ecdbb14de",
+ measurementId: "G-MFPJPVYM07"
 };
 
 const ADMIN_UID = "ycl7PoFe1vWNB4ZcFNAi8kcYj002";
-
-const categoryNames = {
- agri:"কৃষিশ্রমিক",
- electric:"ইলেকট্রিশিয়ান",
- mechanic:"মোটর মেকানিক",
- carpenter:"কাঠমিস্ত্রি",
- mason:"রাজমিস্ত্রি",
- plumber:"প্লাম্বার",
- painter:"রংমিস্ত্রি"
-};
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const $ = id => document.getElementById(id);
+const categories = [
+ {id:"agri",name:"কৃষি শ্রমিক",icon:"🌾"},
+ {id:"electric",name:"ইলেকট্রিশিয়ান",icon:"⚡"},
+ {id:"mechanic",name:"মোটর মেকানিক",icon:"🔧"},
+ {id:"carpenter",name:"কাঠমিস্ত্রি",icon:"🪚"},
+ {id:"mason",name:"রাজমিস্ত্রি",icon:"🧱"},
+ {id:"plumber",name:"প্লাম্বার",icon:"🚰"},
+ {id:"painter",name:"রংমিস্ত্রি",icon:"🎨"}
+];
 
-let selectedCategory = "agri";
+let currentCategory = "";
+let currentApplication = null;
+let currentComplaint = null;
+let cachedApplications = [];
 let cachedWorkers = [];
 let cachedJobs = [];
 
-
-function safeText(value){
- return value == null ? "" : String(value);
+const $ = id => document.getElementById(id);
+const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+}[ch]));
+const dateText = value => {
+ if(!value) return "উল্লেখ নেই";
+ if(typeof value === "string") return safe(value);
+ if(value.toDate) return value.toDate().toLocaleString("bn-BD");
+ return safe(value);
+};
+const categoryName = id => categories.find(c=>c.id===id)?.name || id || "উল্লেখ নেই";
+function toast(message){
+ $("toast").textContent=message;
+ $("toast").style.display="block";
+ setTimeout(()=>{$("toast").style.display="none"},3000);
 }
-
-function makeElement(tag,text,className){
- const el = document.createElement(tag);
- if(text !== undefined) el.textContent = text;
- if(className) el.className = className;
- return el;
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ window.scrollTo(0,0);
 }
-
-function addButton(parent,text,className,action){
- const b = makeElement("button",text,className || "");
- b.type = "button";
- b.addEventListener("click",action);
- parent.appendChild(b);
- return b;
+function statusName(status){
+ return ({
+ pending:"নতুন আবেদন",approved:"অনুমোদিত",rejected:"বাতিল",
+ active:"চলমান",working:"কাজ করছেন",scheduled:"নির্ধারিত",
+ completed:"সম্পন্ন",cancelled:"বাতিল",in_review:"পর্যালোচনায়",
+ answered:"উত্তর দেওয়া হয়েছে",resolved:"সমাধান হয়েছে"
+ })[status] || status || "উল্লেখ নেই";
 }
-
-function getDateValue(){
- return new Date().toISOString().slice(0,10);
+function statusClass(status){
+ if(["approved","completed","answered","resolved"].includes(status)) return "approved";
+ if(["rejected","cancelled"].includes(status)) return "rejected";
+ if(["active","working"].includes(status)) return "working";
+ return "pending";
 }
-
-function showPage(name){
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.add("hidden");
- });
-
- $("page-"+name).classList.remove("hidden");
-
- if(name==="complaints") loadComplaints();
- if(name==="jobs") loadJobs();
- if(name==="history") loadHistory();
- if(name==="applications") loadWorkers();
-}
-
-
-/* PAGE MENU */
-
-document.querySelectorAll("[data-page]").forEach(button=>{
- button.addEventListener("click",()=>{
-  showPage(button.dataset.page);
- });
-});
-
-
-/* LOGIN */
-
-$("loginBtn").addEventListener("click",async()=>{
- const email = $("email").value.trim();
- const password = $("password").value;
-
- if(!email || !password){
-  $("loginMessage").textContent =
-   "ইমেইল ও পাসওয়ার্ড লিখুন।";
-  return;
+function requireAdmin(user){
+ if(!user || user.uid!==ADMIN_UID){
+   $("adminApp").classList.add("hidden");
+   $("loginBox").classList.remove("hidden");
+   if(user) signOut(auth);
+   return false;
  }
+ $("loginBox").classList.add("hidden");
+ $("adminApp").classList.remove("hidden");
+ return true;
+}
 
- $("loginMessage").textContent = "লগইন হচ্ছে...";
-
+$("loginBtn").addEventListener("click", async()=>{
+ $("loginError").textContent="";
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!email || !password){$("loginError").textContent="ইমেইল ও পাসওয়ার্ড দিন।";return;}
+ $("loginBtn").disabled=true;
  try{
-  await signInWithEmailAndPassword(auth,email,password);
- }catch(error){
-  console.error(error);
-  $("loginMessage").textContent =
-   "লগইন হয়নি। ইমেইল ও পাসওয়ার্ড পরীক্ষা করুন।";
- }
-});
-
-
-onAuthStateChanged(auth,async user=>{
- if(user &&
-    user.uid===ADMIN_UID &&
-    user.providerData.some(p=>p.providerId==="password")){
-
-  $("loginBox").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-
-  buildCategoryButtons();
-  await loadWorkers();
-
- }else{
-  $("dashboard").classList.add("hidden");
-  $("loginBox").classList.remove("hidden");
-
-  if(user){
+  const result=await signInWithEmailAndPassword(auth,email,password);
+  if(result.user.uid!==ADMIN_UID){
    await signOut(auth);
-   $("loginMessage").textContent =
-    "এই অ্যাকাউন্টের অ্যাডমিন অনুমতি নেই।";
+   $("loginError").textContent="এই অ্যাকাউন্টের অ্যাডমিন অনুমতি নেই।";
   }
- }
+ }catch(error){
+  $("loginError").textContent="লগইন হয়নি: "+error.message;
+ }finally{$("loginBtn").disabled=false;}
+});
+window.logout=async()=>{await signOut(auth);};
+onAuthStateChanged(auth,async user=>{
+ if(!user){$("adminApp").classList.add("hidden");$("loginBox").classList.remove("hidden");return;}
+ if(!requireAdmin(user)) return;
+ buildCategoryCards();
+ showPage("dashboardPage");
 });
 
-$("logoutBtn").addEventListener("click",()=>{
- signOut(auth);
-});
-
-
-/* CATEGORY BUTTONS */
-
-function buildCategoryButtons(){
- const box = $("categoryButtons");
- box.replaceChildren();
-
- Object.entries(categoryNames).forEach(([key,name])=>{
-  const b = makeElement("button",name);
-
-  if(key===selectedCategory){
-   b.classList.add("active");
-  }
-
-  b.type = "button";
-
-  b.addEventListener("click",()=>{
-   selectedCategory = key;
-   buildCategoryButtons();
-   loadWorkers();
-  });
-
-  box.appendChild(b);
- });
+function buildCategoryCards(){
+ $("categoryGrid").innerHTML=categories.map(c=>`
+ <button class="menu" onclick="openCategory('${c.id}')">
+  <div class="ico">${c.icon}</div>
+  <strong>${safe(c.name)}</strong>
+  <span>শুধু এই পেশার আবেদন দেখুন →</span>
+ </button>`).join("");
 }
+window.openCategory=async id=>{
+ currentCategory=id;
+ $("categoryTitle").textContent=categoryName(id)+" - আবেদন";
+ $("applicationSearch").value="";
+ showPage("categoryPage");
+ await loadApplications();
+};
+async function loadApplications(){
+ $("applicationList").innerHTML='<div class="empty">আবেদন লোড হচ্ছে...</div>';
+ try{
+  const q=query(collection(db,"workerRegistrations"),where("category","==",currentCategory));
+  const snap=await getDocs(q);
+  cachedApplications=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderApplications();
+ }catch(error){
+  $("applicationList").innerHTML='<div class="empty">আবেদন লোড করা যায়নি: '+safe(error.message)+'</div>';
+ }
+}
+window.renderApplications=()=>{
+ const term=$("applicationSearch").value.trim().toLowerCase();
+ const rows=cachedApplications.filter(a=>
+  [a.name,a.phone,a.district,a.upazila,a.village].join(" ").toLowerCase().includes(term)
+ );
+ if(!rows.length){$("applicationList").innerHTML='<div class="empty">এই ক্যাটাগরিতে কোনো আবেদন পাওয়া যায়নি।</div>';return;}
+ $("applicationList").innerHTML=rows.map(a=>`
+ <div class="item">
+  <div class="between">
+   <h4>${safe(a.name||"নাম নেই")}</h4>
+   <span class="tag ${statusClass(a.status)}">${statusName(a.status)}</span>
+  </div>
+  <p>📞 ${safe(a.phone||"ফোন নেই")}</p>
+  <p>📍 ${safe([a.village,a.upazila,a.district].filter(Boolean).join(", ")||"ঠিকানা নেই")}</p>
+  <button class="btn secondary" onclick="openApplication('${a.id}')">আবেদন দেখুন</button>
+ </div>`).join("");
+};
+window.openApplication=id=>{
+ currentApplication=cachedApplications.find(a=>a.id===id);
+ if(!currentApplication)return;
+ const a=currentApplication;
+ const fields=[
+ ["নাম",a.name],["মোবাইল",a.phone],["জেলা",a.district],["উপজেলা",a.upazila],
+ ["গ্রাম/এলাকা",a.village],["পেশা",categoryName(a.category)],["দক্ষতা",a.skills],
+ ["মজুরি",a.wage],["কাজের প্রাপ্যতা",a.availability],["বিস্তারিত",a.details],
+ ["ইলেকট্রিক কাজের স্তর",a.electricLevel],["ইলেকট্রিক অভিজ্ঞতা",a.electricExperience],
+ ["মেকানিকের ধরন",a.mechanicType],["মেকানিক অভিজ্ঞতা",a.mechanicExperience],
+ ["আবেদনের তারিখ",dateText(a.createdAt)],["অবস্থা",statusName(a.status)]
+ ];
+ $("applicationDetail").innerHTML=fields.filter(x=>x[1]!==undefined && x[1]!==null && x[1]!=="")
+ .map(x=>`<div class="detail-line"><b>${safe(x[0])}:</b> ${safe(x[1])}</div>`).join("");
+ if(a.photoURL){
+  $("applicationDetail").innerHTML=`<div style="margin:12px 0"><img src="${safe(a.photoURL)}" alt="প্রোফাইল ছবি" style="width:110px;height:110px;object-fit:cover;border-radius:12px"></div>`+$("applicationDetail").innerHTML;
+ }
+ $("applicationDetail").innerHTML+=`
+ <div class="actions">
+  <button class="btn" onclick="approveApplication()">অনুমোদন</button>
+  <button class="btn danger" onclick="rejectApplication()">বাতিল</button>
+ </div>`;
+ showPage("applicationDetailPage");
+};
+async function changeApplicationStatus(status){
+ if(!currentApplication)return;
+ try{
+  const a=currentApplication;
+  const batch=writeBatch(db);
+  const regRef=doc(db,"workerRegistrations",a.id);
+  batch.update(regRef,{status, ...(status==="approved"?{approvedAt:serverTimestamp()}:{rejectedAt:serverTimestamp()})});
+  if(status==="approved"){
+   const publicRef=doc(db,"publicWorkers",a.id);
+   const publicData={
+    name:a.name||"",district:a.district||"",upazila:a.upazila||"",
+    category:a.category||"",skills:a.skills||"",wage:a.wage||"",
+    availability:a.availability||"",approvedAt:serverTimestamp(),
+    publicConsent:a.publicConsent===true,currentStatus:"available",
+    nextAvailableDate:""
+   };
+   if(a.photoURL)publicData.photoURL=a.photoURL;
+   batch.set(publicRef,publicData,{merge:true});
+  }
+  await batch.commit();
+  toast(status==="approved"?"আবেদন অনুমোদন হয়েছে।":"আবেদন বাতিল হয়েছে।");
+  showPage("categoryPage");
+  await loadApplications();
+ }catch(error){toast("কাজটি করা যায়নি: "+error.message);}
+}
+window.approveApplication=()=>changeApplicationStatus("approved");
+window.rejectApplication=()=>changeApplicationStatus("rejected");
 
+/* অভিযোগ কেন্দ্র */
+window.openComplaints=async()=>{showPage("complaintsPage");await loadComplaints();};
+window.loadComplaints=async()=>{
+ $("complaintList").innerHTML='<div class="empty">অভিযোগ লোড হচ্ছে...</div>';
+ try{
+  const snap=await getDocs(collection(db,"workerComplaints"));
+  const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+  rows.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  if(!rows.length){$("complaintList").innerHTML='<div class="empty">এখনো কোনো অভিযোগ জমা হয়নি।</div>';return;}
+  $("complaintList").innerHTML=rows.map(c=>`
+   <div class="item">
+    <div class="between"><h4>অভিযোগ #${safe(c.id.slice(0,7))}</h4>
+    <span class="tag ${statusClass(c.status)}">${statusName(c.status)}</span></div>
+    <p>${safe(c.subject||c.title||c.message||c.complaint||"অভিযোগের বিবরণ দেখুন")}</p>
+    <p class="muted">${dateText(c.createdAt)}</p>
+    <button class="btn secondary" onclick="openComplaint('${c.id}')">বিস্তারিত দেখুন</button>
+   </div>`).join("");
+ }catch(error){$("complaintList").innerHTML='<div class="empty">অভিযোগ লোড করা যায়নি: '+safe(error.message)+'</div>';}
+};
+window.openComplaint=async id=>{
+ try{
+  const snap=await getDoc(doc(db,"workerComplaints",id));
+  if(!snap.exists()){toast("অভিযোগ পাওয়া যায়নি");return;}
+  currentComplaint={id,...snap.data()};
+  const c=currentComplaint;
+  const privateMode=c.identityMode==="private"||c.identityMode==="anonymous"||c.isPrivate===true;
+  const info=[
+   ["অভিযোগের বিষয়",c.subject||c.title],
+   ["বিস্তারিত",c.message||c.complaint||c.details],
+   ["নাম",privateMode?"গোপন":c.name],
+   ["মোবাইল",privateMode?"গোপন":c.phone],
+   ["তারিখ",dateText(c.createdAt)],
+   ["অবস্থা",statusName(c.status)],
+   ["আগের উত্তর",c.adminReply]
+  ];
+  $("complaintDetail").innerHTML=info.filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=="")
+   .map(x=>`<div class="detail-line"><b>${safe(x[0])}:</b> ${safe(x[1])}</div>`).join("");
+  $("complaintReply").value=c.adminReply||"";
+  $("complaintStatus").value=c.status||"pending";
+  showPage("complaintDetailPage");
+ }catch(error){toast("অভিযোগ খোলা যায়নি: "+error.message);}
+};
+window.saveComplaintReply=async()=>{
+ if(!currentComplaint)return;
+ try{
+  await updateDoc(doc(db,"workerComplaints",currentComplaint.id),{
+   adminReply:$("complaintReply").value.trim(),
+   status:$("complaintStatus").value,
+   repliedAt:serverTimestamp()
+  });
+  toast("অভিযোগের উত্তর সংরক্ষণ হয়েছে।");
+  showPage("complaintsPage");
+  await loadComplaints();
+ }catch(error){toast("উত্তর সংরক্ষণ হয়নি: "+error.message);}
+};
 
-/* WORKER APPLICATIONS */
-
+/* কাজ পরিচালনা */
+window.openJobs=async()=>{showPage("jobsPage");await loadWorkers();await loadJobs();};
 async function loadWorkers(){
- $("workerList").replaceChildren();
- $("applicationMessage").textContent =
-  "আবেদন লোড হচ্ছে...";
-
  try{
-  const q = query(
-   collection(db,"workerRegistrations"),
-   where("status","==","pending")
-  );
-
-  const result = await getDocs(q);
-  cachedWorkers = [];
-
-  result.forEach(item=>{
-   const w = item.data();
-
-   if(w.category===selectedCategory){
-    cachedWorkers.push({
-     id:item.id,
-     data:w
-    });
-   }
-  });
-
-  $("applicationMessage").textContent =
-   categoryNames[selectedCategory]+
-   " - অপেক্ষমাণ আবেদন: "+cachedWorkers.length;
-
-  if(!cachedWorkers.length){
-   $("workerList").appendChild(
-    makeElement("p","এই পেশায় কোনো অপেক্ষমাণ আবেদন নেই।","small")
-   );
-   return;
-  }
-
-  cachedWorkers.forEach(({id,data:w})=>{
-   const card = makeElement("div",undefined,"worker");
-
-   card.appendChild(
-    makeElement("h3",w.name || "নাম নেই")
-   );
-
-   if(w.photoURL){
-    const img = makeElement("img");
-    img.src = w.photoURL;
-    img.alt = "শ্রমিকের প্রোফাইল ছবি";
-    img.className = "photo";
-    img.referrerPolicy = "no-referrer";
-    card.appendChild(img);
-   }
-
-   const details =
-    "ফোন: "+safeText(w.phone)+
-    "\nজেলা: "+safeText(w.district)+
-    "\nউপজেলা: "+safeText(w.upazila)+
-    "\nগ্রাম: "+safeText(w.village)+
-    "\nপেশা: "+(categoryNames[w.category] || "")+
-    "\nদক্ষতা: "+
-      (Array.isArray(w.skills)?w.skills.join(", "):"")+
-    "\nমজুরি: "+safeText(w.wage)+
-    "\nপ্রাপ্যতা: "+safeText(w.availability)+
-    "\nবিবরণ: "+safeText(w.details);
-
-   card.appendChild(
-    makeElement("p",details,"small")
-   );
-
-   card.appendChild(
-    makeElement("span",
-     w.publicConsent===true
-      ? "প্রকাশের সম্মতি আছে"
-      : "প্রকাশের সম্মতি নেই",
-     "tag "+(w.publicConsent===true?"green":"red")
-    )
-   );
-
-   const actions = makeElement("div",undefined,"row");
-
-   addButton(actions,"অনুমোদন করুন","",()=>{
-    approveWorker(id,w);
-   });
-
-   addButton(actions,"বাতিল করুন","reject",()=>{
-    rejectWorker(id);
-   });
-
-   card.appendChild(actions);
-   $("workerList").appendChild(card);
-  });
-
- }catch(error){
-  console.error(error);
-  $("applicationMessage").textContent =
-   "আবেদন লোড হয়নি। Firestore Rules পরীক্ষা করুন।";
- }
+  const snap=await getDocs(query(collection(db,"publicWorkers"),where("publicConsent","==",true)));
+  cachedWorkers=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $("jobWorker").innerHTML='<option value="">শ্রমিক নির্বাচন করুন</option>'+
+   cachedWorkers.map(w=>`<option value="${w.id}">${safe(w.name)} - ${safe(categoryName(w.category))} (${safe(w.district||"")})</option>`).join("");
+ }catch(error){toast("শ্রমিক তালিকা লোড হয়নি: "+error.message);}
 }
-
-
-async function approveWorker(id,w){
- if(w.publicConsent!==true){
-  alert("প্রকাশের সম্মতি নেই। প্রকাশ করা যাবে না।");
-  return;
- }
-
- if(!confirm("এই আবেদন অনুমোদন করে প্রকাশ করবেন?")) return;
-
+window.createJob=async()=>{
+ const workerId=$("jobWorker").value;
+ const details=$("jobDetails").value.trim();
+ const startDate=$("jobStartDate").value;
+ const wage=Number($("jobWage").value);
+ const initialStatus=$("jobInitialStatus").value;
+ const worker=cachedWorkers.find(w=>w.id===workerId);
+ if(!worker||!details||!startDate||!Number.isFinite(wage)||wage<0){toast("সব তথ্য সঠিকভাবে পূরণ করুন।");return;}
+ if(initialStatus==="active" && worker.currentStatus && worker.currentStatus!=="available"){toast("এই শ্রমিক বর্তমানে কাজের জন্য উপলব্ধ নন।");return;}
  try{
-  const batch = writeBatch(db);
-
-  const registrationRef =
-   doc(db,"workerRegistrations",id);
-
-  const publicRef =
-   doc(db,"publicWorkers",id);
-
-  const publicData = {
-   name:w.name || "",
-   phone:w.phone || "",
-   district:w.district || "",
-   upazila:w.upazila || "",
-   village:w.village || "",
-   category:w.category || "",
-   skills:w.skills || [],
-   wage:w.wage || "",
-   availability:w.availability || "",
-   publicConsent:true,
-   currentStatus:"available",
-   nextAvailableDate:"",
-   approvedAt:serverTimestamp()
-  };
-
-  if(w.photoURL){
-   publicData.photoURL = w.photoURL;
-  }
-
-  batch.set(publicRef,publicData,{merge:true});
-
-  batch.update(registrationRef,{
-   status:"approved",
-   approvedAt:serverTimestamp()
+  const batch=writeBatch(db);
+  const jobRef=doc(collection(db,"workerJobs"));
+  batch.set(jobRef,{
+   workerId,workerName:worker.name||"",category:worker.category||"",
+   jobDetails:details,startDate,wage,status:initialStatus,
+   createdAt:serverTimestamp()
   });
-
-  await batch.commit();
-
-  alert("নিবন্ধন অনুমোদিত হয়েছে।");
-  loadWorkers();
-
- }catch(error){
-  console.error(error);
-  alert("অনুমোদন হয়নি। Firestore Rules পরীক্ষা করুন।");
- }
-}
-
-
-async function rejectWorker(id){
- if(!confirm("এই আবেদন বাতিল করবেন?")) return;
-
- try{
-  await updateDoc(
-   doc(db,"workerRegistrations",id),
-   {
-    status:"rejected",
-    rejectedAt:serverTimestamp()
-   }
-  );
-
-  alert("আবেদন বাতিল হয়েছে।");
-  loadWorkers();
-
- }catch(error){
-  console.error(error);
-  alert("বাতিল করা যায়নি।");
- }
-}
-
-$("refreshApplications").addEventListener("click",loadWorkers);
-
-
-/* COMPLAINTS */
-
-async function loadComplaints(){
- $("complaintList").replaceChildren();
- $("complaintMessage").textContent =
-  "অভিযোগ লোড হচ্ছে...";
-
- try{
-  const result = await getDocs(
-   collection(db,"workerComplaints")
-  );
-
-  const complaints = [];
-
-  result.forEach(item=>{
-   complaints.push({
-    id:item.id,
-    data:item.data()
-   });
-  });
-
-  complaints.sort((a,b)=>{
-   const ta = a.data.createdAt?.toMillis?.() || 0;
-   const tb = b.data.createdAt?.toMillis?.() || 0;
-   return tb-ta;
-  });
-
-  $("complaintMessage").textContent =
-   "মোট অভিযোগ: "+complaints.length;
-
-  if(!complaints.length){
-   $("complaintList").appendChild(
-    makeElement("p","এখনো কোনো অভিযোগ জমা হয়নি।","small")
-   );
-   return;
-  }
-
-  complaints.forEach(({id,data:c})=>{
-   const card = makeElement("div",undefined,"item");
-
-   card.appendChild(
-    makeElement("h3",c.type || "অভিযোগ")
-   );
-
-   const isPrivate = c.identityMode==="private";
-
-   card.appendChild(
-    makeElement("span",
-     isPrivate
-      ? "পরিচয় গোপন রাখার অনুরোধ"
-      : "পরিচয়সহ অভিযোগ",
-     "tag "+(isPrivate?"orange":"blue")
-    )
-   );
-
-   const details =
-    "অভিযোগকারী: "+
-     (isPrivate?"গোপন":(c.name || "নেই"))+
-    "\nফোন: "+
-     (isPrivate?"গোপন":(c.phone || "দেওয়া হয়নি"))+
-    "\nসংশ্লিষ্ট শ্রমিক: "+(c.workerName || "উল্লেখ নেই")+
-    "\nঅভিযোগ: "+safeText(c.description)+
-    "\nঅবস্থা: "+safeText(c.status);
-
-   card.appendChild(
-    makeElement("p",details,"small")
-   );
-
-   if(c.adminReply){
-    card.appendChild(
-     makeElement("p",
-      "এডমিনের উত্তর: "+c.adminReply,
-      "message"
-     )
-    );
-   }
-
-   const actions = makeElement("div",undefined,"row");
-
-   addButton(actions,"যাচাই চলছে","warning",async()=>{
-    try{
-     await updateDoc(
-      doc(db,"workerComplaints",id),
-      {
-       status:"in_review",
-       reviewedAt:serverTimestamp()
-      }
-     );
-     loadComplaints();
-    }catch(error){
-     console.error(error);
-     alert("অবস্থা পরিবর্তন হয়নি।");
-    }
-   });
-
-   addButton(actions,"উত্তর দিন","info",async()=>{
-    const reply = prompt("অভিযোগকারীর জন্য উত্তর লিখুন:");
-
-    if(!reply || !reply.trim()) return;
-
-    try{
-     await updateDoc(
-      doc(db,"workerComplaints",id),
-      {
-       adminReply:reply.trim(),
-       status:"answered",
-       repliedAt:serverTimestamp()
-      }
-     );
-
-     alert("উত্তর সংরক্ষণ হয়েছে।");
-     loadComplaints();
-
-    }catch(error){
-     console.error(error);
-     alert("উত্তর সংরক্ষণ হয়নি।");
-    }
-   });
-
-   card.appendChild(actions);
-   $("complaintList").appendChild(card);
-  });
-
- }catch(error){
-  console.error(error);
-  $("complaintMessage").textContent =
-   "অভিযোগ লোড হয়নি। Rules পরীক্ষা করুন।";
- }
-}
-
-$("refreshComplaints").addEventListener("click",loadComplaints);
-
-
-/* JOB MANAGEMENT */
-
-async function loadWorkerOptions(){
- const select = $("jobWorker");
- select.replaceChildren();
-
- const first = makeElement("option","শ্রমিক নির্বাচন করুন");
- first.value = "";
- select.appendChild(first);
-
- try{
-  const result = await getDocs(
-   collection(db,"publicWorkers")
-  );
-
-  const workers = [];
-
-  result.forEach(item=>{
-   const w = item.data();
-
-   if(w.publicConsent===true){
-    workers.push({
-     id:item.id,
-     data:w
-    });
-   }
-  });
-
-  workers.sort((a,b)=>
-   safeText(a.data.name).localeCompare(
-    safeText(b.data.name),"bn"
-   )
-  );
-
-  workers.forEach(({id,data:w})=>{
-   const status = w.currentStatus || "available";
-
-   const statusText =
-    status==="working" ? " - বর্তমানে কাজে আছেন" :
-    status==="scheduled" ? " - পরবর্তী কাজ নির্ধারিত" :
-    " - কাজের জন্য উপলব্ধ";
-
-   const option = makeElement(
-    "option",
-    (w.name || "নাম নেই")+
-    " - "+(categoryNames[w.category] || "")+
-    " - "+(w.district || "")+
-    statusText
-   );
-
-   option.value = id;
-   option.dataset.status = status;
-
-   select.appendChild(option);
-  });
-
- }catch(error){
-  console.error(error);
- }
-}
-
-
-async function loadJobs(){
- await loadWorkerOptions();
-
- $("activeJobs").replaceChildren();
- $("jobMessage").textContent =
-  "নিয়োগের তথ্য লোড হচ্ছে...";
-
- try{
-  const result = await getDocs(
-   collection(db,"workerJobs")
-  );
-
-  cachedJobs = [];
-
-  result.forEach(item=>{
-   cachedJobs.push({
-    id:item.id,
-    data:item.data()
-   });
-  });
-
-  cachedJobs.sort((a,b)=>{
-   const ta = a.data.createdAt?.toMillis?.() || 0;
-   const tb = b.data.createdAt?.toMillis?.() || 0;
-   return tb-ta;
-  });
-
-  const active = cachedJobs.filter(x=>
-   x.data.status==="active" ||
-   x.data.status==="scheduled"
-  );
-
-  $("jobMessage").textContent =
-   "মোট নিয়োগের রেকর্ড: "+cachedJobs.length;
-
-  if(!active.length){
-   $("activeJobs").appendChild(
-    makeElement("p","এখন কোনো সক্রিয় নিয়োগ নেই।","small")
-   );
-   return;
-  }
-
-  active.forEach(({id,data:j})=>{
-   const card = makeElement("div",undefined,"item");
-
-   card.appendChild(
-    makeElement("h3",j.workerName || "শ্রমিক")
-   );
-
-   card.appendChild(
-    makeElement("span",
-     j.status==="scheduled"
-      ? "বর্তমান কাজ শেষে যোগ দেবেন"
-      : "বর্তমানে কাজে নিয়োজিত",
-     "tag "+(j.status==="scheduled"?"orange":"green")
-    )
-   );
-
-   const details =
-    "পেশা: "+(categoryNames[j.category] || "")+
-    "\nনিয়োগকর্তা: "+safeText(j.employerName)+
-    "\nফোন: "+safeText(j.employerPhone)+
-    "\nকর্মস্থল: "+safeText(j.workPlace)+
-    "\nকাজ: "+safeText(j.jobDetails)+
-    "\nমজুরি: "+safeText(j.wage)+
-    "\nশুরুর তারিখ: "+safeText(j.startDate);
-
-   card.appendChild(
-    makeElement("p",details,"small")
-   );
-
-   if(j.status==="active"){
-    addButton(
-     card,
-     "কাজ সম্পন্ন হিসেবে চিহ্নিত করুন",
-     "",
-     ()=>completeJob(id,j)
-    );
-   }else{
-    addButton(
-     card,
-     "নির্ধারিত কাজ শুরু করুন",
-     "info",
-     ()=>startScheduledJob(id,j)
-    );
-
-    addButton(
-     card,
-     "নিয়োগ বাতিল করুন",
-     "reject",
-     ()=>cancelJob(id,j)
-    );
-   }
-
-   $("activeJobs").appendChild(card);
-  });
-
- }catch(error){
-  console.error(error);
-  $("jobMessage").textContent =
-   "নিয়োগের তথ্য লোড হয়নি।";
- }
-}
-
-
-/* CREATE NEW JOB */
-
-$("jobForm").addEventListener("submit",async event=>{
- event.preventDefault();
-
- const workerId = $("jobWorker").value;
- const option = $("jobWorker").selectedOptions[0];
-
- if(!workerId || !option){
-  alert("শ্রমিক নির্বাচন করুন।");
-  return;
- }
-
- if(!$("bothAgreed").checked){
-  alert("দুই পক্ষের সম্মতি নিশ্চিত করুন।");
-  return;
- }
-
- const mode = $("jobMode").value;
- const existingStatus = option.dataset.status || "available";
-
- if(mode==="active" && existingStatus!=="available"){
-  alert("এই শ্রমিক বর্তমানে কাজে নিয়োজিত অথবা তার পরবর্তী কাজ নির্ধারিত আছে।");
-  return;
- }
-
- if(mode==="scheduled" && existingStatus!=="working"){
-  alert("বর্তমানে কাজে নিয়োজিত শ্রমিকের জন্যই পরবর্তী নিয়োগ নির্ধারণ করা যাবে।");
-  return;
- }
-
- if(!$("jobForm").reportValidity()) return;
-
- try{
-  const workerRef = doc(db,"publicWorkers",workerId);
-  const workerSnap = await getDoc(workerRef);
-
-  if(!workerSnap.exists()){
-   alert("শ্রমিকের প্রোফাইল পাওয়া যায়নি।");
-   return;
-  }
-
-  const w = workerSnap.data();
-
-  if(w.publicConsent!==true){
-   alert("এই শ্রমিকের পাবলিক প্রোফাইলের সম্মতি নেই।");
-   return;
-  }
-
-  const latestStatus = w.currentStatus || "available";
-
-  if(latestStatus!==existingStatus){
-   alert("শ্রমিকের বর্তমান অবস্থা পরিবর্তিত হয়েছে। তালিকা আবার লোড করে চেষ্টা করুন।");
-   await loadJobs();
-   return;
-  }
-
-  const jobData = {
-   workerId:workerId,
-   workerName:w.name || "",
-   category:w.category || "",
-   employerName:$("employerName").value.trim(),
-   employerPhone:$("employerPhone").value.trim(),
-   workPlace:$("workPlace").value.trim(),
-   jobDetails:$("jobDetails").value.trim(),
-   wage:Number($("jobWage").value),
-   startDate:$("jobStartDate").value,
-   status:mode==="scheduled"?"scheduled":"active",
-   createdAt:serverTimestamp(),
-   createdBy:auth.currentUser.uid
-  };
-
-  const batch = writeBatch(db);
-
-  const jobRef = doc(collection(db,"workerJobs"));
-
-  batch.set(jobRef,jobData);
-
-  const publicUpdate = {
-   nextAvailableDate:
-    mode==="scheduled" ? jobData.startDate : ""
-  };
-
-  if(mode==="active"){
-   publicUpdate.currentStatus = "working";
-   publicUpdate.currentJobId = jobRef.id;
-  }
-
-  batch.update(workerRef,publicUpdate);
-
-  await batch.commit();
-
-  $("jobForm").reset();
-  $("jobMessage").textContent =
-   "নিয়োগের রেকর্ড সফলভাবে সংরক্ষণ হয়েছে।";
-
-  alert("নিয়োগের তথ্য সংরক্ষিত হয়েছে।");
-
-  await loadJobs();
-
- }catch(error){
-  console.error(error);
-  alert("নিয়োগের তথ্য সংরক্ষণ হয়নি। Firestore Rules পরীক্ষা করুন।");
- }
-});
-
-
-/* START SCHEDULED JOB */
-
-async function startScheduledJob(id,j){
- if(!confirm("এই নির্ধারিত কাজটি এখন শুরু করবেন?")) return;
-
- try{
-  const workerRef = doc(db,"publicWorkers",j.workerId);
-  const workerSnap = await getDoc(workerRef);
-
-  if(!workerSnap.exists()){
-   alert("শ্রমিকের প্রোফাইল পাওয়া যায়নি।");
-   return;
-  }
-
-  const w = workerSnap.data();
-
-  if(w.currentStatus==="working"){
-   alert("শ্রমিক বর্তমানে অন্য কাজে নিয়োজিত।");
-   return;
-  }
-
-  const batch = writeBatch(db);
-
-  batch.update(doc(db,"workerJobs",id),{
-   status:"active",
-   startedAt:serverTimestamp()
-  });
-
+  const workerRef=doc(db,"publicWorkers",workerId);
   batch.update(workerRef,{
-   currentStatus:"working",
-   currentJobId:id,
-   nextAvailableDate:""
+   currentStatus:initialStatus==="active"?"working":"scheduled",
+   currentJobId:jobRef.id,
+   nextAvailableDate:initialStatus==="scheduled"?startDate:""
   });
-
   await batch.commit();
-
-  alert("নির্ধারিত কাজ শুরু হয়েছে।");
-  await loadJobs();
-
- }catch(error){
-  console.error(error);
-  alert("কাজ শুরু করা যায়নি।");
- }
-}
-
-
-/* FIND NEXT SCHEDULED JOB */
-
-async function findNextScheduledJob(workerId,excludeId){
- const result = await getDocs(
-  collection(db,"workerJobs")
- );
-
- const jobs = [];
-
- result.forEach(item=>{
-  if(item.id===excludeId) return;
-
-  const j = item.data();
-
-  if(j.workerId===workerId && j.status==="scheduled"){
-   jobs.push({
-    id:item.id,
-    data:j
-   });
-  }
- });
-
- jobs.sort((a,b)=>
-  safeText(a.data.startDate).localeCompare(
-   safeText(b.data.startDate)
-  )
- );
-
- return jobs.length ? jobs[0] : null;
-}
-
-
-/* COMPLETE JOB */
-
-async function completeJob(id,j){
- if(!confirm("এই কাজ সম্পন্ন হয়েছে—নিশ্চিত করছেন?")) return;
-
+  $("jobDetails").value="";$("jobWage").value="";
+  toast("নতুন কাজ তৈরি হয়েছে।");
+  await loadJobs();await loadWorkers();
+ }catch(error){toast("কাজ তৈরি হয়নি: "+error.message);}
+};
+window.loadJobs=async()=>{
+ $("jobList").innerHTML='<div class="empty">কাজ লোড হচ্ছে...</div>';
  try{
-  const workerRef = doc(db,"publicWorkers",j.workerId);
-  const workerSnap = await getDoc(workerRef);
-
-  if(!workerSnap.exists()){
-   alert("শ্রমিকের পাবলিক প্রোফাইল পাওয়া যায়নি।");
-   return;
-  }
-
-  const nextScheduled =
-   await findNextScheduledJob(j.workerId,id);
-
-  const batch = writeBatch(db);
-
-  batch.update(doc(db,"workerJobs",id),{
-   status:"completed",
-   completedAt:serverTimestamp()
-  });
-
-  const historyItem = {
-   jobDetails:safeText(j.jobDetails),
-   category:safeText(j.category),
-   startDate:safeText(j.startDate),
-   completedDate:getDateValue(),
-   wage:Number(j.wage) || 0
+  const snap=await getDocs(collection(db,"workerJobs"));
+  cachedJobs=snap.docs.map(d=>({id:d.id,...d.data()}));
+  cachedJobs=cachedJobs.filter(j=>["active","scheduled","working"].includes(j.status));
+  cachedJobs.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  if(!cachedJobs.length){$("jobList").innerHTML='<div class="empty">কোনো চলমান বা নির্ধারিত কাজ নেই।</div>';return;}
+  $("jobList").innerHTML=cachedJobs.map(j=>`
+   <div class="item">
+    <div class="between"><h4>${safe(j.workerName||"শ্রমিক")}</h4><span class="tag ${statusClass(j.status)}">${statusName(j.status)}</span></div>
+    <p>পেশা: ${safe(categoryName(j.category))}</p>
+    <p>কাজ: ${safe(j.jobDetails)}</p>
+    <p>শুরুর তারিখ: ${safe(j.startDate||"")}</p>
+    <p>মজুরি: ${safe(j.wage||0)} টাকা</p>
+    <div class="actions">
+     ${j.status==="scheduled"?`<button class="btn" onclick="startScheduledJob('${j.id}')">কাজ শুরু</button>`:""}
+     ${j.status==="active"||j.status==="working"?`<button class="btn" onclick="completeJob('${j.id}')">কাজ সম্পন্ন</button>`:""}
+     <button class="btn danger" onclick="cancelJob('${j.id}')">বাতিল</button>
+    </div>
+   </div>`).join("");
+ }catch(error){$("jobList").innerHTML='<div class="empty">কাজ লোড করা যায়নি: '+safe(error.message)+'</div>';}
+};
+window.startScheduledJob=async id=>{
+ const j=cachedJobs.find(x=>x.id===id);if(!j)return;
+ try{
+  const batch=writeBatch(db);
+  batch.update(doc(db,"workerJobs",id),{status:"active",startedAt:serverTimestamp()});
+  batch.update(doc(db,"publicWorkers",j.workerId),{currentStatus:"working",currentJobId:id,nextAvailableDate:""});
+  await batch.commit();toast("কাজ শুরু হয়েছে।");await loadJobs();
+ }catch(error){toast("কাজ শুরু করা যায়নি: "+error.message);}
+};
+window.completeJob=async id=>{
+ const j=cachedJobs.find(x=>x.id===id);if(!j)return;
+ try{
+  const batch=writeBatch(db);
+  batch.update(doc(db,"workerJobs",id),{status:"completed",completedAt:serverTimestamp(),completedDate:new Date().toISOString().slice(0,10)});
+  const workerRef=doc(db,"publicWorkers",j.workerId);
+  const workerSnap=await getDoc(workerRef);
+  const worker=workerSnap.data()||{};
+  const historyItem={
+   jobDetails:j.jobDetails||"",category:j.category||"",
+   startDate:j.startDate||"",completedDate:new Date().toISOString().slice(0,10),
+   wage:Number(j.wage)||0
   };
-
-  const publicUpdate = {
-   currentStatus:nextScheduled?"scheduled":"available",
-   currentJobId:deleteField(),
-   nextAvailableDate:
-    nextScheduled ? safeText(nextScheduled.data.startDate) : "",
-   publicWorkHistory:arrayUnion(historyItem)
-  };
-
-  batch.update(workerRef,publicUpdate);
-
+  batch.update(workerRef,{publicWorkHistory:arrayUnion(historyItem),currentStatus:"available",currentJobId:"",nextAvailableDate:""});
   await batch.commit();
-
-  alert("কাজ সম্পন্ন হয়েছে এবং শ্রমিকের কাজের ইতিহাসে যোগ হয়েছে।");
-
-  await loadJobs();
-
- }catch(error){
-  console.error(error);
-  alert("কাজ সম্পন্ন করা যায়নি।");
- }
-}
-
-
-/* CANCEL SCHEDULED JOB */
-
-async function cancelJob(id,j){
- if(!confirm("এই পরবর্তী নিয়োগ বাতিল করবেন?")) return;
-
+  toast("কাজ সম্পন্ন হয়েছে।");await loadJobs();await loadWorkers();
+ }catch(error){toast("কাজ সম্পন্ন করা যায়নি: "+error.message);}
+};
+window.cancelJob=async id=>{
+ const j=cachedJobs.find(x=>x.id===id);if(!j)return;
+ if(!confirm("এই কাজটি বাতিল করবেন?"))return;
  try{
-  const workerRef = doc(db,"publicWorkers",j.workerId);
-  const workerSnap = await getDoc(workerRef);
+  const batch=writeBatch(db);
+  batch.update(doc(db,"workerJobs",id),{status:"cancelled",cancelledAt:serverTimestamp()});
+  batch.update(doc(db,"publicWorkers",j.workerId),{currentStatus:"available",currentJobId:"",nextAvailableDate:""});
+  await batch.commit();toast("কাজ বাতিল হয়েছে।");await loadJobs();await loadWorkers();
+ }catch(error){toast("কাজ বাতিল করা যায়নি: "+error.message);}
+};
 
-  if(!workerSnap.exists()){
-   alert("শ্রমিকের প্রোফাইল পাওয়া যায়নি।");
-   return;
-  }
-
-  const worker = workerSnap.data();
-
-  const nextScheduled =
-   await findNextScheduledJob(j.workerId,id);
-
-  const batch = writeBatch(db);
-
-  batch.update(doc(db,"workerJobs",id),{
-   status:"cancelled",
-   cancelledAt:serverTimestamp()
-  });
-
-  const publicUpdate = {};
-
-  if(worker.currentStatus==="working"){
-   publicUpdate.currentStatus = "working";
-  }else{
-   publicUpdate.currentStatus =
-    nextScheduled ? "scheduled" : "available";
-
-   publicUpdate.currentJobId = deleteField();
-  }
-
-  publicUpdate.nextAvailableDate =
-   nextScheduled ? safeText(nextScheduled.data.startDate) : "";
-
-  batch.update(workerRef,publicUpdate);
-
-  await batch.commit();
-
-  alert("নিয়োগ বাতিল হয়েছে।");
-
-  await loadJobs();
-
- }catch(error){
-  console.error(error);
-  alert("নিয়োগ বাতিল করা যায়নি।");
- }
-}
-
-
-/* JOB HISTORY */
-
-async function loadHistory(){
- $("historyList").replaceChildren();
- $("historyMessage").textContent =
-  "ইতিহাস লোড হচ্ছে...";
-
+/* কাজের ইতিহাস */
+window.openHistory=async()=>{showPage("historyPage");await loadHistory();};
+window.loadHistory=async()=>{
+ $("historyList").innerHTML='<div class="empty">ইতিহাস লোড হচ্ছে...</div>';
  try{
-  const result = await getDocs(
-   collection(db,"workerJobs")
-  );
-
-  const history = [];
-
-  result.forEach(item=>{
-   const j = item.data();
-
-   if(j.status==="completed" || j.status==="cancelled"){
-    history.push({
-     id:item.id,
-     data:j
-    });
-   }
-  });
-
-  history.sort((a,b)=>{
-   const ta =
-    a.data.completedAt?.toMillis?.() ||
-    a.data.cancelledAt?.toMillis?.() || 0;
-
-   const tb =
-    b.data.completedAt?.toMillis?.() ||
-    b.data.cancelledAt?.toMillis?.() || 0;
-
-   return tb-ta;
-  });
-
-  $("historyMessage").textContent =
-   "ইতিহাসে সংরক্ষিত রেকর্ড: "+history.length;
-
-  if(!history.length){
-   $("historyList").appendChild(
-    makeElement("p",
-     "এখনো কোনো সম্পন্ন বা বাতিল কাজের ইতিহাস নেই।",
-     "small"
-    )
-   );
-   return;
-  }
-
-  history.forEach(({data:j})=>{
-   const card = makeElement("div",undefined,"item");
-
-   card.appendChild(
-    makeElement("h3",j.workerName || "শ্রমিক")
-   );
-
-   card.appendChild(
-    makeElement("span",
-     j.status==="completed"?"কাজ সম্পন্ন":"নিয়োগ বাতিল",
-     "tag "+(j.status==="completed"?"green":"red")
-    )
-   );
-
-   const details =
-    "পেশা: "+(categoryNames[j.category] || "")+
-    "\nনিয়োগকর্তা: "+safeText(j.employerName)+
-    "\nফোন: "+safeText(j.employerPhone)+
-    "\nকর্মস্থল: "+safeText(j.workPlace)+
-    "\nকাজ: "+safeText(j.jobDetails)+
-    "\nমজুরি: "+safeText(j.wage)+
-    "\nশুরুর তারিখ: "+safeText(j.startDate)+
-    "\nসম্পন্নের তারিখ: "+
-     (j.completedAt?.toDate?.().toLocaleDateString("bn-BD") || "প্রযোজ্য নয়");
-
-   card.appendChild(
-    makeElement("p",details,"small")
-   );
-
-   $("historyList").appendChild(card);
-  });
-
- }catch(error){
-  console.error(error);
-  $("historyMessage").textContent =
-   "ইতিহাস লোড হয়নি। Firestore Rules পরীক্ষা করুন।";
- }
-}
-
-$("refreshHistory").addEventListener("click",loadHistory);
-
+  const snap=await getDocs(collection(db,"workerJobs"));
+  const rows=snap.docs.map(d=>({id:d.id,...d.data()}))
+   .filter(j=>["completed","cancelled"].includes(j.status))
+   .sort((a,b)=>(b.completedAt?.seconds||b.cancelledAt?.seconds||0)-(a.completedAt?.seconds||a.cancelledAt?.seconds||0));
+  if(!rows.length){$("historyList").innerHTML='<div class="empty">এখনো কোনো কাজের ইতিহাস নেই।</div>';return;}
+  $("historyList").innerHTML=rows.map(j=>`
+   <div class="item">
+    <div class="between"><h4>${safe(j.workerName||"শ্রমিক")}</h4><span class="tag ${statusClass(j.status)}">${statusName(j.status)}</span></div>
+    <p>পেশা: ${safe(categoryName(j.category))}</p>
+    <p>কাজ: ${safe(j.jobDetails)}</p>
+    <p>শুরুর তারিখ: ${safe(j.startDate||"")}</p>
+    <p>মজুরি: ${safe(j.wage||0)} টাকা</p>
+    <p class="muted">সম্পন্ন/বাতিল: ${dateText(j.completedAt||j.cancelledAt||j.completedDate)}</p>
+   </div>`).join("");
+ }catch(error){$("historyList").innerHTML='<div class="empty">ইতিহাস লোড করা যায়নি: '+safe(error.message)+'</div>';}
+};
 </script>
 </body>
 </html>

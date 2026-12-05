@@ -441,7 +441,9 @@ const directoryTitle = document.getElementById("directoryTitle");
 
 document.querySelectorAll(".service-card").forEach(button => {
   button.addEventListener("click", () => {
-    showWorkers(button.dataset.category);
+    window.location.href =
+      "workers.html?category=" +
+      encodeURIComponent(button.dataset.category);
   });
 });
 

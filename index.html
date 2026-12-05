@@ -585,7 +585,11 @@ form.addEventListener("submit", async function(event) {
     const userCredential = await signInAnonymously(auth);
     const user = userCredential.user;
 
+const photoFile = document.getElementById("photo").files[0];
+const photoURL = await uploadProfilePhoto(photoFile);
+
     const workerData = {
+      photoURL: photoURL,
       name: document.getElementById("name").value.trim(),
       phone: document.getElementById("phone").value.trim(),
       district: document.getElementById("district").value,

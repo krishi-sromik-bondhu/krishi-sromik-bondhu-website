@@ -9,713 +9,501 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  font-family:Arial,"Noto Sans Bengali",sans-serif;
-  background:#f1f6f2;
-  color:#222;
+ margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:#f1f6f2;color:#222
 }
-
 header{
-  background:#087a45;
-  color:white;
-  text-align:center;
-  padding:20px 12px;
+ background:#087a45;color:white;text-align:center;
+ padding:20px 12px
 }
-
 header h1{margin:0;font-size:25px}
 header p{margin:7px 0 0}
-
-.container{
-  max-width:680px;
-  margin:20px auto;
-  padding:0 13px;
-}
-
+.container{max-width:680px;margin:20px auto;padding:0 13px}
 .back{
-  display:inline-block;
-  background:#087a45;
-  color:white;
-  padding:10px 16px;
-  border-radius:8px;
-  text-decoration:none;
-  margin-bottom:17px;
+ display:inline-block;background:#087a45;color:white;
+ padding:10px 16px;border-radius:8px;
+ text-decoration:none;margin-bottom:17px
 }
-
-#pageTitle{
-  text-align:center;
-  color:#087a45;
-  margin:5px 0 18px;
-}
-
-/* সার্চ বক্স */
+#pageTitle{text-align:center;color:#087a45;margin:5px 0 18px}
 .search-box{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  background:white;
-  border:1px solid #dce6de;
-  border-radius:35px;
-  padding:6px 7px 6px 17px;
-  box-shadow:0 3px 12px #0000000c;
+ display:flex;align-items:center;gap:8px;background:white;
+ border:1px solid #dce6de;border-radius:35px;padding:6px 7px 6px 17px;
+ box-shadow:0 3px 12px #0000000c
 }
-
 .search-box input{
-  flex:1;
-  min-width:0;
-  border:0;
-  outline:0;
-  font-size:15px;
-  background:transparent;
-  padding:10px 0;
+ flex:1;min-width:0;border:0;outline:0;
+ font-size:15px;background:transparent;padding:10px 0
 }
-
 .search-button{
-  width:44px;
-  height:44px;
-  border:0;
-  border-radius:50%;
-  background:#087a45;
-  color:white;
-  font-size:22px;
-  cursor:pointer;
+ width:44px;height:44px;border:0;border-radius:50%;
+ background:#087a45;color:white;font-size:22px;cursor:pointer
 }
-
-.search-button:active{background:#055d34}
-
-/* এলাকার নির্বাচন */
 .location-box{
-  background:white;
-  border-radius:15px;
-  padding:15px 12px;
-  margin:16px 0 20px;
-  box-shadow:0 3px 12px #0000000c;
+ background:white;border-radius:15px;padding:15px 12px;
+ margin:16px 0 20px;box-shadow:0 3px 12px #0000000c
 }
-
-.location-title{
-  color:#087a45;
-  font-size:18px;
-  font-weight:bold;
-  margin:0 0 13px;
-}
-
-.location-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;
-}
-
+.location-title{color:#087a45;font-size:18px;font-weight:bold;margin:0 0 13px}
+.location-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .location-field label{
-  display:block;
-  font-size:14px;
-  font-weight:bold;
-  text-align:center;
-  margin-bottom:7px;
+ display:block;font-size:14px;font-weight:bold;
+ text-align:center;margin-bottom:7px
 }
-
 .location-field select{
-  width:100%;
-  min-width:0;
-  padding:10px 4px;
-  border:1px solid #d8e2da;
-  border-radius:9px;
-  background:#fff;
-  font-size:13px;
-  color:#333;
-  outline-color:#087a45;
+ width:100%;min-width:0;padding:10px 4px;
+ border:1px solid #d8e2da;border-radius:9px;
+ background:#fff;font-size:13px;color:#333
 }
-
-.section-title{
-  color:#087a45;
-  font-size:19px;
-  margin:20px 0 12px;
-}
-
-/* শ্রমিকের প্রোফাইল */
+.section-title{color:#087a45;font-size:19px;margin:20px 0 12px}
 .worker{
-  background:#087a45;
-  padding:18px;
-  margin:17px 0;
-  border-radius:20px;
-  box-shadow:0 5px 18px #00000020;
-  color:white;
+ background:#087a45;padding:18px;margin:17px 0;
+ border-radius:20px;box-shadow:0 5px 18px #00000020;color:white
 }
-
-.profile-top{
-  text-align:center;
-  padding:10px 5px 19px;
-}
-
+.profile-top{text-align:center;padding:10px 5px 19px}
 .avatar{
-  width:105px;
-  height:105px;
-  margin:0 auto 12px;
-  border-radius:50%;
-  background:#e8f5ec;
-  border:4px solid white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#087a45;
-  font-size:43px;
-  font-weight:bold;
-  overflow:hidden;
+ width:105px;height:105px;margin:0 auto 12px;
+ border-radius:50%;background:#e8f5ec;border:4px solid white;
+ display:flex;align-items:center;justify-content:center;
+ color:#087a45;font-size:43px;font-weight:bold;overflow:hidden
 }
-
-.avatar img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.worker h3{
-  margin:5px 0;
-  font-size:23px;
-  color:white;
-}
-
-.profession{
-  font-size:17px;
-  font-weight:bold;
-  color:#e0f5e7;
-  margin:7px 0;
-}
-
+.avatar img{width:100%;height:100%;object-fit:cover}
+.worker h3{margin:5px 0;font-size:23px;color:white}
+.profession{font-size:17px;font-weight:bold;color:#e0f5e7;margin:7px 0}
 .approved{
-  display:inline-block;
-  background:#d9f5e3;
-  color:#087a45;
-  padding:5px 13px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:bold;
-  margin-top:7px;
+ display:inline-block;background:#d9f5e3;color:#087a45;
+ padding:5px 13px;border-radius:20px;font-size:12px;
+ font-weight:bold;margin-top:7px
 }
-
 .worker-info{
-  background:white;
-  color:#222;
-  border-radius:15px;
-  padding:17px;
-  line-height:1.9;
+ background:white;color:#222;border-radius:15px;
+ padding:17px;line-height:1.9
 }
-
-.info-title{
-  color:#087a45;
-  font-weight:bold;
-  margin-bottom:7px;
-}
-
-.divider{
-  border:0;
-  border-top:1px solid #e4e9e5;
-  margin:12px 0;
-}
-
-.wage{
-  font-weight:bold;
-  color:#087a45;
-}
-
+.info-title{color:#087a45;font-weight:bold;margin-bottom:7px}
+.divider{border:0;border-top:1px solid #e4e9e5;margin:12px 0}
+.wage{font-weight:bold;color:#087a45}
 .call{
-  display:block;
-  background:#087a45;
-  color:white;
-  text-align:center;
-  padding:12px;
-  border-radius:9px;
-  text-decoration:none;
-  font-weight:bold;
-  margin-top:14px;
+ display:block;background:#087a45;color:white;text-align:center;
+ padding:12px;border-radius:9px;text-decoration:none;
+ font-weight:bold;margin-top:14px
 }
-
 .message{
-  background:white;
-  padding:20px;
-  border-radius:12px;
-  text-align:center;
-  line-height:1.7;
+ background:white;padding:20px;border-radius:12px;
+ text-align:center;line-height:1.7
 }
-
+.status-box{
+ background:#f1f7f2;border:1px solid #d8e9dc;
+ border-radius:11px;padding:12px;margin:12px 0
+}
+.status-item{
+ padding:9px 10px;margin:7px 0;border-radius:8px;
+ background:white;border-left:4px solid #087a45;
+ font-size:14px;line-height:1.7
+}
+.status-available{border-left-color:#168447}
+.status-working{border-left-color:#d18a00}
+.status-scheduled{border-left-color:#1769aa}
+.status-history{border-left-color:#7952a0}
+.status-heading{font-weight:bold;color:#087a45;margin-bottom:8px}
+.history-entry{
+ background:white;border-radius:8px;padding:9px;
+ margin:7px 0;font-size:13px;line-height:1.7
+}
 @media(max-width:370px){
-  .location-grid{gap:5px}
-  .location-field select{font-size:11px}
-  .location-field label{font-size:12px}
+ .location-grid{gap:5px}
+ .location-field select{font-size:11px}
+ .location-field label{font-size:12px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <h1>কৃষি শ্রমিক বন্ধু</h1>
-  <p id="pageSubtitle">অনুমোদিত শ্রমিকদের তালিকা</p>
+ <h1>কৃষি শ্রমিক বন্ধু</h1>
+ <p id="pageSubtitle">অনুমোদিত শ্রমিকদের তালিকা</p>
 </header>
 
 <main class="container">
+ <a class="back" href="index.html#services">← মূল পাতায় ফিরুন</a>
+ <h2 id="pageTitle">শ্রমিকদের তালিকা</h2>
 
-  <a class="back" href="index.html#services">
-    ← মূল পাতায় ফিরুন
-  </a>
+ <form id="searchForm" class="search-box">
+  <input type="search" id="searchInput"
+   placeholder="নাম লিখুন, কাজের ধরন লিখুন" autocomplete="off">
+  <button class="search-button" type="submit" aria-label="সার্চ করুন">🔍</button>
+ </form>
 
-  <h2 id="pageTitle">শ্রমিকদের তালিকা</h2>
-
-  <!-- সার্চ বক্স -->
-  <form id="searchForm" class="search-box">
-    <input
-      type="search"
-      id="searchInput"
-      placeholder="নাম লিখুন, কাজের ধরন লিখুন"
-      autocomplete="off"
-    >
-    <button class="search-button" type="submit" aria-label="সার্চ করুন">
-      🔍
-    </button>
-  </form>
-
-  <!-- জেলা, থানা, গ্রাম -->
-  <section class="location-box">
-
-    <h3 class="location-title">
-      আপনার এলাকার শ্রমিক খুঁজুন
-    </h3>
-
-    <div class="location-grid">
-
-      <div class="location-field">
-        <label for="districtSelect">জেলা</label>
-        <select id="districtSelect">
-          <option value="">সব জেলা</option>
-        </select>
-      </div>
-
-      <div class="location-field">
-        <label for="upazilaSelect">থানা</label>
-        <select id="upazilaSelect">
-          <option value="">সব থানা</option>
-        </select>
-      </div>
-
-      <div class="location-field">
-        <label for="villageSelect">গ্রাম</label>
-        <select id="villageSelect">
-          <option value="">সব গ্রাম</option>
-        </select>
-      </div>
-
-    </div>
-  </section>
-
-  <h3 class="section-title" id="listTitle">
-    শ্রমিকদের তালিকা
-  </h3>
-
-  <div id="workerList" class="message">
-    শ্রমিকদের তালিকা লোড হচ্ছে...
+ <section class="location-box">
+  <h3 class="location-title">আপনার এলাকার শ্রমিক খুঁজুন</h3>
+  <div class="location-grid">
+   <div class="location-field">
+    <label for="districtSelect">জেলা</label>
+    <select id="districtSelect"><option value="">সব জেলা</option></select>
+   </div>
+   <div class="location-field">
+    <label for="upazilaSelect">থানা</label>
+    <select id="upazilaSelect"><option value="">সব থানা</option></select>
+   </div>
+   <div class="location-field">
+    <label for="villageSelect">গ্রাম</label>
+    <select id="villageSelect"><option value="">সব গ্রাম</option></select>
+   </div>
   </div>
+ </section>
 
+ <h3 class="section-title" id="listTitle">শ্রমিকদের তালিকা</h3>
+ <div id="workerList" class="message">শ্রমিকদের তালিকা লোড হচ্ছে...</div>
 </main>
 
 <script type="module">
-
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
-  getFirestore,
-  collection,
-  getDocs,
-  query,
-  where
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+ getFirestore,collection,getDocs,query,where
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBnbbB0J4wRvLqh7i6QlSsKh8k_GpKjD2M",
-  authDomain: "krishi-sromik-bondhu.firebaseapp.com",
-  projectId: "krishi-sromik-bondhu",
-  storageBucket: "krishi-sromik-bondhu.firebasestorage.app",
-  messagingSenderId: "241843009147",
-  appId: "1:241843009147:web:d6dbb70c02fe0ecdbb14de",
-  measurementId: "G-MFPJPVYM07"
+const firebaseConfig={
+ apiKey:"AIzaSyBnbfB0J4wRvLqh7i6QlSsKh8k_GpKjD2M",
+ authDomain:"krishi-sromik-bondhu.firebaseapp.com",
+ projectId:"krishi-sromik-bondhu",
+ storageBucket:"krishi-sromik-bondhu.firebasestorage.app",
+ messagingSenderId:"241843009147",
+ appId:"1:241843009147:web:d6dbb70c02fe0ecdbb14de",
+ measurementId:"G-MFPJPVYM07"
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
 
-const categories = {
-  agri: "কৃষিশ্রমিক",
-  electric: "ইলেকট্রিশিয়ান",
-  mechanic: "মোটর মেকানিক",
-  carpenter: "কাঠমিস্ত্রি",
-  mason: "রাজমিস্ত্রি",
-  plumber: "প্লাম্বার",
-  painter: "রংমিস্ত্রি"
+const categories={
+ agri:"কৃষিশ্রমিক",
+ electric:"ইলেকট্রিশিয়ান",
+ mechanic:"মোটর মেকানিক",
+ carpenter:"কাঠমিস্ত্রি",
+ mason:"রাজমিস্ত্রি",
+ plumber:"প্লাম্বার",
+ painter:"রংমিস্ত্রি"
 };
 
-const params = new URLSearchParams(location.search);
-const currentCategory = params.get("category");
-const currentCategoryName = categories[currentCategory];
+const params=new URLSearchParams(location.search);
+const currentCategory=params.get("category");
+const currentCategoryName=categories[currentCategory];
 
-const list = document.getElementById("workerList");
-const pageTitle = document.getElementById("pageTitle");
-const listTitle = document.getElementById("listTitle");
-const searchInput = document.getElementById("searchInput");
+const list=document.getElementById("workerList");
+const pageTitle=document.getElementById("pageTitle");
+const listTitle=document.getElementById("listTitle");
+const searchInput=document.getElementById("searchInput");
+const districtSelect=document.getElementById("districtSelect");
+const upazilaSelect=document.getElementById("upazilaSelect");
+const villageSelect=document.getElementById("villageSelect");
 
-const districtSelect = document.getElementById("districtSelect");
-const upazilaSelect = document.getElementById("upazilaSelect");
-const villageSelect = document.getElementById("villageSelect");
+let allWorkers=[];
+let searchText="";
 
-let allWorkers = [];
-let searchText = "";
-
-function showMessage(message){
-  list.className = "message";
-  list.textContent = message;
-}
-
-function uniqueValues(workers, field){
-  return [...new Set(
-    workers
-      .map(worker => (worker[field] || "").trim())
-      .filter(Boolean)
-  )].sort((a,b) => a.localeCompare(b,"bn"));
-}
-
-function setOptions(select, firstText, values){
-  const oldValue = select.value;
-
-  select.replaceChildren();
-
-  const first = document.createElement("option");
-  first.value = "";
-  first.textContent = firstText;
-  select.appendChild(first);
-
-  values.forEach(value => {
-    const option = document.createElement("option");
-    option.value = value;
-    option.textContent = value;
-    select.appendChild(option);
-  });
-
-  if(values.includes(oldValue)){
-    select.value = oldValue;
-  }
-}
-
-
-const allDistricts = [
-  "ঢাকা", "ফরিদপুর", "গাজীপুর", "গোপালগঞ্জ",
-  "কিশোরগঞ্জ", "মাদারীপুর", "মানিকগঞ্জ", "মুন্সীগঞ্জ",
-  "নারায়ণগঞ্জ", "নরসিংদী", "রাজবাড়ী", "শরীয়তপুর",
-  "টাঙ্গাইল", "বাগেরহাট", "চুয়াডাঙ্গা", "যশোর",
-  "ঝিনাইদহ", "খুলনা", "কুষ্টিয়া", "মাগুরা",
-  "মেহেরপুর", "নড়াইল", "সাতক্ষীরা", "জামালপুর",
-  "ময়মনসিংহ", "নেত্রকোণা", "শেরপুর", "বগুড়া",
-  "জয়পুরহাট", "নওগাঁ", "নাটোর", "চাঁপাইনবাবগঞ্জ",
-  "পাবনা", "রাজশাহী", "সিরাজগঞ্জ", "দিনাজপুর",
-  "গাইবান্ধা", "কুড়িগ্রাম", "লালমনিরহাট", "নীলফামারী",
-  "পঞ্চগড়", "রংপুর", "ঠাকুরগাঁও", "হবিগঞ্জ",
-  "মৌলভীবাজার", "সুনামগঞ্জ", "সিলেট", "বান্দরবান",
-  "ব্রাহ্মণবাড়িয়া", "চাঁদপুর", "চট্টগ্রাম", "কক্সবাজার",
-  "কুমিল্লা", "ফেনী", "খাগড়াছড়ি", "লক্ষ্মীপুর",
-  "নোয়াখালী", "রাঙ্গামাটি", "বরগুনা", "বরিশাল",
-  "ভোলা", "ঝালকাঠি", "পটুয়াখালী", "পিরোজপুর"
+const allDistricts=[
+"ঢাকা","ফরিদপুর","গাজীপুর","গোপালগঞ্জ","কিশোরগঞ্জ",
+"মাদারীপুর","মানিকগঞ্জ","মুন্সীগঞ্জ","নারায়ণগঞ্জ","নরসিংদী",
+"রাজবাড়ী","শরীয়তপুর","টাঙ্গাইল","বাগেরহাট","চুয়াডাঙ্গা",
+"যশোর","ঝিনাইদহ","খুলনা","কুষ্টিয়া","মাগুরা","মেহেরপুর",
+"নড়াইল","সাতক্ষীরা","জামালপুর","ময়মনসিংহ","নেত্রকোণা",
+"শেরপুর","বগুড়া","জয়পুরহাট","নওগাঁ","নাটোর",
+"চাঁপাইনবাবগঞ্জ","পাবনা","রাজশাহী","সিরাজগঞ্জ","দিনাজপুর",
+"গাইবান্ধা","কুড়িগ্রাম","লালমনিরহাট","নীলফামারী","পঞ্চগড়",
+"রংপুর","ঠাকুরগাঁও","হবিগঞ্জ","মৌলভীবাজার","সুনামগঞ্জ",
+"সিলেট","বান্দরবান","ব্রাহ্মণবাড়িয়া","চাঁদপুর","চট্টগ্রাম",
+"কক্সবাজার","কুমিল্লা","ফেনী","খাগড়াছড়ি","লক্ষ্মীপুর",
+"নোয়াখালী","রাঙ্গামাটি","বরগুনা","বরিশাল","ভোলা",
+"ঝালকাঠি","পটুয়াখালী","পিরোজপুর"
 ];
 
-function updateDistrictOptions() {
-  setOptions(districtSelect, "সব জেলা", allDistricts);
+function showMessage(message){
+ list.className="message";
+ list.textContent=message;
 }
 
+function uniqueValues(workers,field){
+ return [...new Set(workers.map(w=>
+  (w[field]||"").trim()).filter(Boolean))]
+  .sort((a,b)=>a.localeCompare(b,"bn"));
+}
+
+function setOptions(select,firstText,values){
+ const oldValue=select.value;
+ select.replaceChildren();
+ const first=document.createElement("option");
+ first.value="";
+ first.textContent=firstText;
+ select.appendChild(first);
+ values.forEach(value=>{
+  const option=document.createElement("option");
+  option.value=value;
+  option.textContent=value;
+  select.appendChild(option);
+ });
+ if(values.includes(oldValue)) select.value=oldValue;
+}
+
+function updateDistrictOptions(){
+ setOptions(districtSelect,"সব জেলা",allDistricts);
+}
 
 function updateUpazilaOptions(){
-  const district = districtSelect.value;
-
-  const workers = district
-    ? allWorkers.filter(w => w.district === district)
-    : allWorkers;
-
-  setOptions(
-    upazilaSelect,
-    "সব থানা",
-    uniqueValues(workers,"upazila")
-  );
-
-  updateVillageOptions();
+ const district=districtSelect.value;
+ const workers=district
+  ? allWorkers.filter(w=>w.district===district)
+  : allWorkers;
+ setOptions(upazilaSelect,"সব থানা",uniqueValues(workers,"upazila"));
+ updateVillageOptions();
 }
 
 function updateVillageOptions(){
-  const district = districtSelect.value;
-  const upazila = upazilaSelect.value;
-
-  let workers = allWorkers;
-
-  if(district){
-    workers = workers.filter(w => w.district === district);
-  }
-
-  if(upazila){
-    workers = workers.filter(w => w.upazila === upazila);
-  }
-
-  setOptions(
-    villageSelect,
-    "সব গ্রাম",
-    uniqueValues(workers,"village")
-  );
+ const district=districtSelect.value;
+ const upazila=upazilaSelect.value;
+ let workers=allWorkers;
+ if(district) workers=workers.filter(w=>w.district===district);
+ if(upazila) workers=workers.filter(w=>w.upazila===upazila);
+ setOptions(villageSelect,"সব গ্রাম",uniqueValues(workers,"village"));
 }
 
 function findCategoryFromSearch(text){
-
-  const value = text.toLowerCase().trim();
-
-  if(!value) return null;
-
-  for(const [key,name] of Object.entries(categories)){
-    if(
-      name.toLowerCase().includes(value) ||
-      value.includes(name.toLowerCase())
-    ){
-      return key;
-    }
+ const value=text.toLowerCase().trim();
+ if(!value) return null;
+ for(const [key,name] of Object.entries(categories)){
+  if(name.toLowerCase().includes(value)||value.includes(name.toLowerCase())){
+   return key;
   }
+ }
+ return null;
+}
 
-  return null;
+function addLine(parent,text,className){
+ const div=document.createElement("div");
+ div.className=className||"";
+ div.textContent=text;
+ parent.appendChild(div);
+ return div;
 }
 
 function showWorker(worker){
+ const card=document.createElement("article");
+ card.className="worker";
 
-  const card = document.createElement("article");
-  card.className = "worker";
+ const top=document.createElement("div");
+ top.className="profile-top";
 
-  const top = document.createElement("div");
-  top.className = "profile-top";
+ const avatar=document.createElement("div");
+ avatar.className="avatar";
+ const photoURL=worker.photoURL;
 
-  const avatar = document.createElement("div");
-  avatar.className = "avatar";
+ if(typeof photoURL==="string" &&
+    /^https:\/\/res[.]cloudinary[.]com\/xjexasqq\/image\/upload\//i.test(photoURL)){
+  const img=document.createElement("img");
+  img.src=photoURL;
+  img.alt="শ্রমিকের প্রোফাইল ছবি";
+  img.onerror=()=>{
+   avatar.replaceChildren();
+   avatar.textContent=(worker.name||"শ").trim().charAt(0);
+  };
+  avatar.appendChild(img);
+ }else{
+  avatar.textContent=(worker.name||"শ").trim().charAt(0);
+ }
+ top.appendChild(avatar);
 
-  const photoURL = worker.photoURL;
+ const name=document.createElement("h3");
+ name.textContent=worker.name||"নাম দেওয়া হয়নি";
+ top.appendChild(name);
 
-  if(
-    typeof photoURL === "string" &&
-    /^https?:\/\//i.test(photoURL)
-  ){
-    const img = document.createElement("img");
-    img.src = photoURL;
-    img.alt = "শ্রমিকের প্রোফাইল ছবি";
+ const profession=document.createElement("div");
+ profession.className="profession";
+ profession.textContent=categories[worker.category]||"শ্রমিক";
+ top.appendChild(profession);
 
-    img.onerror = () => {
-      avatar.textContent =
-        (worker.name || "শ").trim().charAt(0);
-    };
+ const approved=document.createElement("span");
+ approved.className="approved";
+ approved.textContent="✓ অনুমোদিত শ্রমিক";
+ top.appendChild(approved);
+ card.appendChild(top);
 
-    avatar.appendChild(img);
-  }else{
-    avatar.textContent =
-      (worker.name || "শ").trim().charAt(0);
-  }
+ const info=document.createElement("div");
+ info.className="worker-info";
 
-  top.appendChild(avatar);
+ addLine(info,"ঠিকানা","info-title");
+ addLine(info,"গ্রাম: "+(worker.village||"তথ্য দেওয়া হয়নি"));
+ addLine(info,"থানা: "+(worker.upazila||"তথ্য দেওয়া হয়নি"));
+ addLine(info,"জেলা: "+(worker.district||"তথ্য দেওয়া হয়নি"));
 
-  const name = document.createElement("h3");
-  name.textContent = worker.name || "নাম দেওয়া হয়নি";
-  top.appendChild(name);
+ const divider=document.createElement("hr");
+ divider.className="divider";
+ info.appendChild(divider);
 
-  const profession = document.createElement("div");
-  profession.className = "profession";
-  profession.textContent =
-    categories[worker.category] || "শ্রমিক";
-  top.appendChild(profession);
+ const wage=document.createElement("div");
+ wage.className="wage";
+ wage.textContent="মজুরি: "+(worker.wage?worker.wage+" টাকা":"আলোচনা সাপেক্ষে");
+ info.appendChild(wage);
 
-  const approved = document.createElement("span");
-  approved.className = "approved";
-  approved.textContent = "✓ অনুমোদিত শ্রমিক";
-  top.appendChild(approved);
+ const statusBox=document.createElement("section");
+ statusBox.className="status-box";
+ addLine(statusBox,"কাজের অবস্থা","status-heading");
 
-  card.appendChild(top);
+ const status=worker.currentStatus||"available";
+ const nextDate=worker.nextAvailableDate||"";
 
-  const info = document.createElement("div");
-  info.className = "worker-info";
+ if(status==="working"){
+  addLine(statusBox,"🟠 বর্তমানে কাজে নিয়োজিত","status-item status-working");
+ }else if(status==="scheduled"){
+  addLine(statusBox,"🔵 নতুন কাজ নিশ্চিত হয়েছে","status-item status-scheduled");
+ }else{
+  addLine(statusBox,"🟢 কাজের জন্য উপলব্ধ","status-item status-available");
+ }
 
-  const addressTitle = document.createElement("div");
-  addressTitle.className = "info-title";
-  addressTitle.textContent = "ঠিকানা";
-  info.appendChild(addressTitle);
+ if(status==="working" && nextDate){
+  addLine(statusBox,"🔵 পরবর্তী কাজ নিশ্চিত — যোগদানের তারিখ: "+nextDate,
+   "status-item status-scheduled");
+ }
 
-  const address = document.createElement("div");
+ if(status==="scheduled" && nextDate){
+  addLine(statusBox,"যোগদানের তারিখ: "+nextDate,"status-item status-scheduled");
+ }
 
-  const village = document.createElement("div");
-  village.textContent =
-    "গ্রাম: " + (worker.village || "তথ্য দেওয়া হয়নি");
+ const historyTitle=document.createElement("div");
+ historyTitle.className="status-heading";
+ historyTitle.textContent="কাজ সম্পন্ন ও কাজের ইতিহাস";
+ statusBox.appendChild(historyTitle);
 
-  const upazila = document.createElement("div");
-  upazila.textContent =
-    "থানা: " + (worker.upazila || "তথ্য দেওয়া হয়নি");
+ const history=Array.isArray(worker.publicWorkHistory)
+  ? worker.publicWorkHistory : [];
 
-  const district = document.createElement("div");
-  district.textContent =
-    "জেলা: " + (worker.district || "তথ্য দেওয়া হয়নি");
+ if(history.length){
+  history.slice().reverse().forEach(job=>{
+   const entry=document.createElement("div");
+   entry.className="history-entry";
+   const parts=[
+    "✓ কাজ সম্পন্ন",
+    job.jobDetails?"কাজ: "+job.jobDetails:"",
+    job.category?"পেশা: "+(categories[job.category]||job.category):"",
+    job.startDate?"শুরুর তারিখ: "+job.startDate:"",
+    job.completedDate?"সম্পন্নের তারিখ: "+job.completedDate:"",
+    job.wage?"মজুরি: "+job.wage+" টাকা":""
+   ].filter(Boolean);
+   entry.textContent=parts.join("\n");
+   statusBox.appendChild(entry);
+  });
+ }else{
+  addLine(statusBox,"এখনো কোনো কাজের ইতিহাস প্রকাশ করা হয়নি।","history-entry");
+ }
 
-  address.appendChild(village);
-  address.appendChild(upazila);
-  address.appendChild(district);
-  info.appendChild(address);
+ info.appendChild(statusBox);
 
-  const divider = document.createElement("hr");
-  divider.className = "divider";
-  info.appendChild(divider);
+ if(worker.publicConsent===true &&
+    typeof worker.phone==="string" &&
+    /^01[3-9][0-9]{8}$/.test(worker.phone)){
+  const call=document.createElement("a");
+  call.className="call";
+  call.href="tel:"+worker.phone;
+  call.textContent="☎ ফোন করুন";
+  info.appendChild(call);
+ }
 
-  const wage = document.createElement("div");
-  wage.className = "wage";
-  wage.textContent = "মজুরি: " +
-    (worker.wage ? worker.wage + " টাকা" : "আলোচনা সাপেক্ষে");
-
-  info.appendChild(wage);
-
-  if(
-    worker.publicConsent === true &&
-    typeof worker.phone === "string" &&
-    /^01[3-9][0-9]{8}$/.test(worker.phone)
-  ){
-    const call = document.createElement("a");
-    call.className = "call";
-    call.href = "tel:" + worker.phone;
-    call.textContent = "☎ ফোন করুন";
-    info.appendChild(call);
-  }
-
-  card.appendChild(info);
-  list.appendChild(card);
+ card.appendChild(info);
+ list.appendChild(card);
 }
 
 function filterWorkers(){
+ const typedCategory=findCategoryFromSearch(searchText);
+ const district=districtSelect.value;
+ const upazila=upazilaSelect.value;
+ const village=villageSelect.value;
 
-  const typedCategory = findCategoryFromSearch(searchText);
+ const results=allWorkers.filter(worker=>{
+  if(worker.publicConsent!==true) return false;
 
-  const district = districtSelect.value;
-  const upazila = upazilaSelect.value;
-  const village = villageSelect.value;
-
-  let results = allWorkers.filter(worker => {
-
-    if(worker.publicConsent !== true) return false;
-
-    // সার্চে পেশার নাম থাকলে সেই পেশা খুঁজবে
-    if(typedCategory){
-      if(worker.category !== typedCategory) return false;
-    }
-    // নাম লিখলে সব বিভাগের মধ্যে নাম খুঁজবে
-    else if(searchText){
-      const name = (worker.name || "").toLowerCase();
-
-      if(!name.includes(searchText.toLowerCase())){
-        return false;
-      }
-    }
-    // সার্চ খালি থাকলে বর্তমান বিভাগের শ্রমিক দেখাবে
-    else if(worker.category !== currentCategory){
-      return false;
-    }
-
-    if(district && worker.district !== district) return false;
-    if(upazila && worker.upazila !== upazila) return false;
-    if(village && worker.village !== village) return false;
-
-    return true;
-  });
-
-  list.className = "";
-  list.replaceChildren();
-
-  if(searchText){
-    listTitle.textContent = "সার্চের ফলাফল";
-  }else{
-    listTitle.textContent =
-      (currentCategoryName || "শ্রমিক") + " শ্রমিকদের তালিকা";
+  if(typedCategory){
+   if(worker.category!==typedCategory) return false;
+  }else if(searchText){
+   const name=(worker.name||"").toLowerCase();
+   if(!name.includes(searchText.toLowerCase())) return false;
+  }else if(worker.category!==currentCategory){
+   return false;
   }
 
-  if(results.length === 0){
-    showMessage("দুঃখিত, আপনার খোঁজা অনুযায়ী কোনো অনুমোদিত শ্রমিক পাওয়া যায়নি।");
-    return;
-  }
+  if(district && worker.district!==district) return false;
+  if(upazila && worker.upazila!==upazila) return false;
+  if(village && worker.village!==village) return false;
 
-  results.forEach(showWorker);
+  return true;
+ });
+
+ list.className="";
+ list.replaceChildren();
+
+ listTitle.textContent=searchText
+  ?"সার্চের ফলাফল"
+  :(currentCategoryName||"শ্রমিক")+" শ্রমিকদের তালিকা";
+
+ if(results.length===0){
+  showMessage("দুঃখিত, আপনার খোঁজা অনুযায়ী কোনো অনুমোদিত শ্রমিক পাওয়া যায়নি।");
+  return;
+ }
+ results.forEach(showWorker);
 }
 
 function runSearch(){
-  searchText = searchInput.value.trim();
-  filterWorkers();
+ searchText=searchInput.value.trim();
+ filterWorkers();
 }
 
-document.getElementById("searchForm").addEventListener("submit", event => {
-  event.preventDefault();
-  runSearch();
+document.getElementById("searchForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ runSearch();
 });
+searchInput.addEventListener("input",runSearch);
 
-searchInput.addEventListener("input", runSearch);
-
-
-districtSelect.addEventListener("change", () => {
-  updateUpazilaOptions();
-  filterWorkers();
+districtSelect.addEventListener("change",()=>{
+ updateUpazilaOptions();
+ filterWorkers();
 });
-
-upazilaSelect.addEventListener("change", () => {
-  updateVillageOptions();
-  filterWorkers();
+upazilaSelect.addEventListener("change",()=>{
+ updateVillageOptions();
+ filterWorkers();
 });
-
-villageSelect.addEventListener("change", filterWorkers);
+villageSelect.addEventListener("change",filterWorkers);
 
 async function loadWorkers(){
+ if(!currentCategoryName){
+  pageTitle.textContent="বিভাগ পাওয়া যায়নি";
+  showMessage("মূল পাতা থেকে সঠিক বিভাগ নির্বাচন করুন।");
+  return;
+ }
 
-  if(!currentCategoryName){
-    pageTitle.textContent = "বিভাগ পাওয়া যায়নি";
-    showMessage("মূল পাতা থেকে সঠিক বিভাগ নির্বাচন করুন।");
-    return;
-  }
+ pageTitle.textContent=currentCategoryName+" - শ্রমিক তালিকা";
+ document.getElementById("pageSubtitle").textContent=
+  currentCategoryName+" বিভাগের শ্রমিক";
 
-  pageTitle.textContent = currentCategoryName + " - শ্রমিক তালিকা";
-  document.getElementById("pageSubtitle").textContent =
-    currentCategoryName + " বিভাগের শ্রমিক";
+ try{
+  const workersQuery=query(
+   collection(db,"publicWorkers"),
+   where("publicConsent","==",true)
+  );
+  const snapshot=await getDocs(workersQuery);
+  allWorkers=[];
 
-  try{
+  snapshot.forEach(doc=>{
+   allWorkers.push(doc.data());
+  });
 
-    const workersQuery = query(
-      collection(db,"publicWorkers"),
-      where("publicConsent","==",true)
-    );
+  updateDistrictOptions();
+  updateUpazilaOptions();
+  updateVillageOptions();
+  filterWorkers();
 
-    const snapshot = await getDocs(workersQuery);
-
-    allWorkers = [];
-
-    snapshot.forEach(doc => {
-      allWorkers.push(doc.data());
-    });
-
-    updateDistrictOptions();
-    updateUpazilaOptions();
-    updateVillageOptions();
-
-    filterWorkers();
-
-  }catch(error){
-
-    console.error(error);
-
-    showMessage(
-      "শ্রমিকদের তালিকা লোড করা যাচ্ছে না। পরে আবার চেষ্টা করুন।"
-    );
-
-  }
+ }catch(error){
+  console.error("Worker loading error:",error);
+  showMessage("শ্রমিকদের তালিকা লোড করা যাচ্ছে না। পরে আবার চেষ্টা করুন।");
+ }
 }
 
 loadWorkers();
-
 </script>
-
 </body>
 </html>

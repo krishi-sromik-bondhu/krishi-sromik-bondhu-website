@@ -522,6 +522,31 @@ async function showWorkers(category) {
 }
 
 /* নতুন কর্মী নিবন্ধন */
+  async function uploadProfilePhoto(file) {
+  if (!file) return "";
+
+  const uploadData = new FormData();
+  uploadData.append("file", file);
+  uploadData.append("upload_preset", "worker_profile_upload");
+  uploadData.append("folder", "worker-profiles");
+
+  const response = await fetch(
+    "https://api.cloudinary.com/v1_1/xjexasqq/image/upload",
+    {
+      method: "POST",
+      body: uploadData
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok || !result.secure_url) {
+    console.error("Cloudinary upload error:", result);
+    throw new Error("ছবি আপলোড করা যায়নি। আবার চেষ্টা করুন।");
+  }
+
+  return result.secure_url;
+}
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 

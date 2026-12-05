@@ -294,12 +294,44 @@ function toast(message){
  $("toast").style.display="block";
  setTimeout(()=>{$("toast").style.display="none"},3000);
 }
-function showPage(id){
-  window.showPage = showPage;
- document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
- $(id).classList.remove("hidden");
+let pageNavigationReady = false;
+
+function displayPage(id){
+ const page = document.getElementById(id);
+ if(!page) return;
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.add("hidden");
+ });
+
+ page.classList.remove("hidden");
  window.scrollTo(0,0);
 }
+
+function showPage(id){
+ if(!document.getElementById(id)) return;
+
+ if(pageNavigationReady){
+  history.pushState({adminPage:id},"","#"+id);
+ }else{
+  history.replaceState({adminPage:id},"","#"+id);
+  pageNavigationReady = true;
+ }
+
+ displayPage(id);
+}
+
+window.showPage = showPage;
+
+window.addEventListener("popstate",function(event){
+ const previousPage = event.state?.adminPage;
+
+ if(previousPage && document.getElementById(previousPage)){
+  displayPage(previousPage);
+ }else{
+  displayPage("dashboardPage");
+ }
+});
 function statusName(status){
  return ({
  pending:"নতুন আবেদন",approved:"অনুমোদিত",rejected:"বাতিল",

@@ -9,60 +9,155 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,"Noto Sans Bengali",sans-serif;
-  background:#f3f7f4;
+  background:#f1f6f2;
   color:#222;
 }
+
 header{
   background:#087a45;
   color:white;
   text-align:center;
   padding:22px 12px;
 }
+
 header h1{margin:0;font-size:25px}
 header p{margin:8px 0 0}
+
 .container{
-  max-width:850px;
+  max-width:650px;
   margin:22px auto;
   padding:0 14px;
 }
+
 .back{
   display:inline-block;
   background:#087a45;
   color:white;
   padding:11px 18px;
-  border-radius:7px;
+  border-radius:8px;
   text-decoration:none;
   margin-bottom:18px;
 }
-.worker{
-  background:white;
-  padding:17px;
-  margin:14px 0;
-  border-radius:10px;
-  box-shadow:0 2px 9px #00000012;
-  border-left:4px solid #087a45;
+
+#pageTitle{
+  text-align:center;
+  color:#087a45;
 }
-.worker h3{margin:0 0 12px;color:#087a45}
-.worker p{margin:7px 0;line-height:1.6}
-.call{
+
+.worker{
+  background:#087a45;
+  padding:18px;
+  margin:20px 0;
+  border-radius:20px;
+  box-shadow:0 5px 18px #00000020;
+  color:white;
+}
+
+.profile-top{
+  text-align:center;
+  padding:12px 5px 20px;
+}
+
+.avatar{
+  width:105px;
+  height:105px;
+  margin:0 auto 12px;
+  border-radius:50%;
+  background:#e8f5ec;
+  border:4px solid white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#087a45;
+  font-size:43px;
+  font-weight:bold;
+  overflow:hidden;
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.worker h3{
+  margin:5px 0;
+  font-size:23px;
+  color:white;
+}
+
+.profession{
+  font-size:17px;
+  font-weight:bold;
+  color:#e0f5e7;
+  margin:7px 0;
+}
+
+.approved{
   display:inline-block;
+  background:#d9f5e3;
+  color:#087a45;
+  padding:5px 13px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  margin-top:7px;
+}
+
+.worker-info{
+  background:white;
+  color:#222;
+  border-radius:15px;
+  padding:17px;
+  line-height:1.9;
+}
+
+.info-title{
+  color:#087a45;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+.address{
+  margin:0;
+  line-height:1.9;
+}
+
+.divider{
+  border:0;
+  border-top:1px solid #e4e9e5;
+  margin:12px 0;
+}
+
+.wage{
+  font-weight:bold;
+  color:#087a45;
+}
+
+.call{
+  display:block;
   background:#087a45;
   color:white;
-  padding:10px 17px;
-  border-radius:6px;
+  text-align:center;
+  padding:12px;
+  border-radius:9px;
   text-decoration:none;
-  margin-top:10px;
+  font-weight:bold;
+  margin-top:14px;
 }
+
 .message{
   background:white;
   padding:20px;
-  border-radius:9px;
+  border-radius:12px;
   text-align:center;
   line-height:1.7;
 }
+
 </style>
 </head>
 
@@ -74,20 +169,32 @@ header p{margin:8px 0 0}
 </header>
 
 <main class="container">
-  <a class="back" href="index.html#services">← মূল পাতায় ফিরুন</a>
+
+  <a class="back" href="index.html#services">
+    ← মূল পাতায় ফিরুন
+  </a>
+
   <h2 id="pageTitle">শ্রমিকদের তালিকা</h2>
-  <div id="workerList" class="message">তালিকা লোড হচ্ছে...</div>
+
+  <div id="workerList" class="message">
+    তালিকা লোড হচ্ছে...
+  </div>
+
 </main>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
 import {
   getFirestore,
   collection,
   getDocs,
   query,
   where
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBnbbB0J4wRvLqh7i6QlSsKh8k_GpKjD2M",
@@ -120,62 +227,138 @@ const title = document.getElementById("pageTitle");
 const subtitle = document.getElementById("pageSubtitle");
 const list = document.getElementById("workerList");
 
-function showMessage(message) {
+function showMessage(message){
   list.className = "message";
   list.textContent = message;
 }
 
-function addText(parent, tag, label, value) {
+function addText(parent, tag, label, value){
   const p = document.createElement(tag);
-  p.textContent = label + (value ?? "তথ্য দেওয়া হয়নি");
+  p.textContent = label + (value || "তথ্য দেওয়া হয়নি");
   parent.appendChild(p);
 }
 
-function showWorker(worker) {
+function showWorker(worker){
+
   const card = document.createElement("article");
   card.className = "worker";
 
+  // প্রোফাইলের উপরের অংশ
+  const top = document.createElement("div");
+  top.className = "profile-top";
+
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+
+  // পরে ছবি যুক্ত হলে দেখাবে; না থাকলে নামের প্রথম অক্ষর
+  const photoURL = worker.photoURL;
+
+  if(
+    typeof photoURL === "string" &&
+    /^https?:\/\//i.test(photoURL)
+  ){
+    const img = document.createElement("img");
+    img.src = photoURL;
+    img.alt = "শ্রমিকের প্রোফাইল ছবি";
+    img.onerror = () => {
+      avatar.textContent =
+        (worker.name || "শ").trim().charAt(0);
+    };
+    avatar.appendChild(img);
+  }else{
+    avatar.textContent =
+      (worker.name || "শ").trim().charAt(0);
+  }
+
+  top.appendChild(avatar);
+
   const name = document.createElement("h3");
   name.textContent = worker.name || "নাম দেওয়া হয়নি";
-  card.appendChild(name);
+  top.appendChild(name);
 
-  addText(card, "p", "জেলা: ", worker.district);
-  addText(card, "p", "উপজেলা: ", worker.upazila);
-  addText(card, "p", "এলাকা: ", worker.village);
+  const profession = document.createElement("div");
+  profession.className = "profession";
+  profession.textContent = categoryName;
+  top.appendChild(profession);
 
-  const skills = Array.isArray(worker.skills)
-    ? worker.skills.join(", ")
-    : (worker.skills || "তথ্য দেওয়া হয়নি");
+  const approved = document.createElement("span");
+  approved.className = "approved";
+  approved.textContent = "✓ অনুমোদিত শ্রমিক";
+  top.appendChild(approved);
 
-  addText(card, "p", "দক্ষতা: ", skills);
-  addText(card, "p", "মজুরি: ", worker.wage ? worker.wage + " টাকা" : "তথ্য দেওয়া হয়নি");
-  addText(card, "p", "কাজের প্রাপ্যতা: ", worker.availability);
+  card.appendChild(top);
 
-  if (worker.publicConsent === true &&
-      typeof worker.phone === "string" &&
-      /^01[3-9][0-9]{8}$/.test(worker.phone)) {
+  // ঠিকানা ও মজুরির সাদা অংশ
+  const info = document.createElement("div");
+  info.className = "worker-info";
+
+  const addressTitle = document.createElement("div");
+  addressTitle.className = "info-title";
+  addressTitle.textContent = "ঠিকানা";
+  info.appendChild(addressTitle);
+
+  const address = document.createElement("p");
+  address.className = "address";
+
+  const village = document.createElement("div");
+  village.textContent = "গ্রাম: " +
+    (worker.village || "তথ্য দেওয়া হয়নি");
+
+  const upazila = document.createElement("div");
+  upazila.textContent = "থানা: " +
+    (worker.upazila || "তথ্য দেওয়া হয়নি");
+
+  const district = document.createElement("div");
+  district.textContent = "জেলা: " +
+    (worker.district || "তথ্য দেওয়া হয়নি");
+
+  address.appendChild(village);
+  address.appendChild(upazila);
+  address.appendChild(district);
+
+  info.appendChild(address);
+
+  const divider = document.createElement("hr");
+  divider.className = "divider";
+  info.appendChild(divider);
+
+  const wage = document.createElement("div");
+  wage.className = "wage";
+  wage.textContent = "মজুরি: " +
+    (worker.wage ? worker.wage + " টাকা" : "আলোচনা সাপেক্ষে");
+
+  info.appendChild(wage);
+
+  if(
+    worker.publicConsent === true &&
+    typeof worker.phone === "string" &&
+    /^01[3-9][0-9]{8}$/.test(worker.phone)
+  ){
     const call = document.createElement("a");
     call.className = "call";
     call.href = "tel:" + worker.phone;
-    call.textContent = "ফোন করুন";
-    card.appendChild(call);
+    call.textContent = "☎ ফোন করুন";
+    info.appendChild(call);
   }
 
+  card.appendChild(info);
   list.appendChild(card);
 }
 
-async function loadWorkers() {
-  if (!categoryName) {
+async function loadWorkers(){
+
+  if(!categoryName){
     title.textContent = "বিভাগ পাওয়া যায়নি";
     subtitle.textContent = "সঠিক বিভাগ নির্বাচন করুন";
-    showMessage("এই বিভাগের ঠিকানা পাওয়া যায়নি। মূল পাতায় ফিরে যান।");
+    showMessage("মূল পাতায় ফিরে গিয়ে সঠিক বিভাগ নির্বাচন করুন।");
     return;
   }
 
   title.textContent = categoryName + " - অনুমোদিত শ্রমিক";
   subtitle.textContent = categoryName + " বিভাগের তালিকা";
 
-  try {
+  try{
+
     const workersQuery = query(
       collection(db, "publicWorkers"),
       where("publicConsent", "==", true)
@@ -189,28 +372,38 @@ async function loadWorkers() {
     let count = 0;
 
     snapshot.forEach((doc) => {
+
       const worker = doc.data();
 
-      if (
+      if(
         worker.category === category &&
         worker.publicConsent === true
-      ) {
+      ){
         showWorker(worker);
         count++;
       }
+
     });
 
-    if (count === 0) {
-      showMessage("এই বিভাগে এখনো কোনো অনুমোদিত শ্রমিকের তথ্য প্রকাশ করা হয়নি।");
+    if(count === 0){
+      showMessage(
+        "এই বিভাগে এখনো কোনো অনুমোদিত শ্রমিকের তথ্য প্রকাশ করা হয়নি।"
+      );
     }
 
-  } catch (error) {
+  }catch(error){
+
     console.error(error);
-    showMessage("তালিকা লোড করা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।");
+
+    showMessage(
+      "তালিকা লোড করা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।"
+    );
+
   }
 }
 
 loadWorkers();
+
 </script>
 
 </body>

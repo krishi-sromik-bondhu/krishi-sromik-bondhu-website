@@ -295,6 +295,7 @@ function toast(message){
  setTimeout(()=>{$("toast").style.display="none"},3000);
 }
 function showPage(id){
+  window.showPage = showPage;
  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
  $(id).classList.remove("hidden");
  window.scrollTo(0,0);

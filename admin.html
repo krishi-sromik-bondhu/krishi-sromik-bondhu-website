@@ -350,13 +350,35 @@ onAuthStateChanged(auth,async user=>{
  showPage("dashboardPage");
 });
 
-function buildCategoryCards(){
- $("categoryGrid").innerHTML=categories.map(c=>`
- <button class="menu" onclick="openCategory('${c.id}')">
-  <div class="ico">${c.icon}</div>
-  <strong>${safe(c.name)}</strong>
-  <span>শুধু এই পেশার আবেদন দেখুন →</span>
- </button>`).join("");
+async function buildCategoryCards(){
+ $("categoryGrid").innerHTML='<div class="empty">আবেদনের সংখ্যা গণনা হচ্ছে...</div>';
+
+ try{
+  const snap=await getDocs(collection(db,"workerRegistrations"));
+  const counts={};
+
+  categories.forEach(c=>counts[c.id]=0);
+
+  snap.forEach(d=>{
+   const category=d.data().category;
+   if(counts[category]!==undefined){
+    counts[category]++;
+   }
+  });
+
+  $("categoryGrid").innerHTML=categories.map(c=>`
+   <button class="menu" onclick="openCategory('${c.id}')">
+    <div class="ico">${c.icon}</div>
+    <strong>${safe(c.name)}</strong>
+    <span>মোট আবেদন: ${counts[c.id]} জন</span>
+    <span>আবেদন দেখতে প্রবেশ করুন →</span>
+   </button>
+  `).join("");
+
+ }catch(error){
+  $("categoryGrid").innerHTML=
+   '<div class="empty">আবেদনের সংখ্যা পাওয়া যায়নি: '+safe(error.message)+'</div>';
+ }
 }
 window.openCategory=async id=>{
  currentCategory=id;
@@ -398,8 +420,7 @@ window.openApplication=id=>{
  if(!currentApplication)return;
  const a=currentApplication;
  const fields=[
- ["নাম",a.name],["মোবাইল",a.phone],["জেলা",a.district],["উপজেলা",a.upazila],
- ["গ্রাম/এলাকা",a.village],["পেশা",categoryName(a.category)],["দক্ষতা",a.skills],
+ ["নাম",a.name],["মোবাইল",a.phone],["জেলা",a.district],["উপজেলা",a.upazila],["গ্রাম/এলাকা",a.village],["পেশা",categoryName(a.category)],["নির্বাচিত কাজের দক্ষতা",Array.isArray(a.skills)?a.skills.join("、 "):a.skills],
  ["মজুরি",a.wage],["কাজের প্রাপ্যতা",a.availability],["বিস্তারিত",a.details],
  ["ইলেকট্রিক কাজের স্তর",a.electricLevel],["ইলেকট্রিক অভিজ্ঞতা",a.electricExperience],
  ["মেকানিকের ধরন",a.mechanicType],["মেকানিক অভিজ্ঞতা",a.mechanicExperience],

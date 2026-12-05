@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087a45">
+<title>শ্রমিক তালিকা - কৃষি শ্রমিক বন্ধু</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  background:#f3f7f4;
+  color:#222;
+}
+header{
+  background:#087a45;
+  color:white;
+  text-align:center;
+  padding:22px 12px;
+}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0}
+.container{
+  max-width:850px;
+  margin:22px auto;
+  padding:0 14px;
+}
+.back{
+  display:inline-block;
+  background:#087a45;
+  color:white;
+  padding:11px 18px;
+  border-radius:7px;
+  text-decoration:none;
+  margin-bottom:18px;
+}
+.worker{
+  background:white;
+  padding:17px;
+  margin:14px 0;
+  border-radius:10px;
+  box-shadow:0 2px 9px #00000012;
+  border-left:4px solid #087a45;
+}
+.worker h3{margin:0 0 12px;color:#087a45}
+.worker p{margin:7px 0;line-height:1.6}
+.call{
+  display:inline-block;
+  background:#087a45;
+  color:white;
+  padding:10px 17px;
+  border-radius:6px;
+  text-decoration:none;
+  margin-top:10px;
+}
+.message{
+  background:white;
+  padding:20px;
+  border-radius:9px;
+  text-align:center;
+  line-height:1.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>কৃষি শ্রমিক বন্ধু</h1>
+  <p id="pageSubtitle">অনুমোদিত শ্রমিকদের তালিকা</p>
+</header>
+
+<main class="container">
+  <a class="back" href="index.html#services">← মূল পাতায় ফিরুন</a>
+  <h2 id="pageTitle">শ্রমিকদের তালিকা</h2>
+  <div id="workerList" class="message">তালিকা লোড হচ্ছে...</div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  query,
+  where
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBnbbB0J4wRvLqh7i6QlSsKh8k_GpKjD2M",
+  authDomain: "krishi-sromik-bondhu.firebaseapp.com",
+  projectId: "krishi-sromik-bondhu",
+  storageBucket: "krishi-sromik-bondhu.firebasestorage.app",
+  messagingSenderId: "241843009147",
+  appId: "1:241843009147:web:d6dbb70c02fe0ecdbb14de",
+  measurementId: "G-MFPJPVYM07"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const categories = {
+  agri: "কৃষিশ্রমিক",
+  electric: "ইলেকট্রিশিয়ান",
+  mechanic: "মোটর মেকানিক",
+  carpenter: "কাঠমিস্ত্রি",
+  mason: "রাজমিস্ত্রি",
+  plumber: "প্লাম্বার",
+  painter: "রংমিস্ত্রি"
+};
+
+const params = new URLSearchParams(window.location.search);
+const category = params.get("category");
+const categoryName = categories[category];
+
+const title = document.getElementById("pageTitle");
+const subtitle = document.getElementById("pageSubtitle");
+const list = document.getElementById("workerList");
+
+function showMessage(message) {
+  list.className = "message";
+  list.textContent = message;
+}
+
+function addText(parent, tag, label, value) {
+  const p = document.createElement(tag);
+  p.textContent = label + (value ?? "তথ্য দেওয়া হয়নি");
+  parent.appendChild(p);
+}
+
+function showWorker(worker) {
+  const card = document.createElement("article");
+  card.className = "worker";
+
+  const name = document.createElement("h3");
+  name.textContent = worker.name || "নাম দেওয়া হয়নি";
+  card.appendChild(name);
+
+  addText(card, "p", "জেলা: ", worker.district);
+  addText(card, "p", "উপজেলা: ", worker.upazila);
+  addText(card, "p", "এলাকা: ", worker.village);
+
+  const skills = Array.isArray(worker.skills)
+    ? worker.skills.join(", ")
+    : (worker.skills || "তথ্য দেওয়া হয়নি");
+
+  addText(card, "p", "দক্ষতা: ", skills);
+  addText(card, "p", "মজুরি: ", worker.wage ? worker.wage + " টাকা" : "তথ্য দেওয়া হয়নি");
+  addText(card, "p", "কাজের প্রাপ্যতা: ", worker.availability);
+
+  if (worker.publicConsent === true &&
+      typeof worker.phone === "string" &&
+      /^01[3-9][0-9]{8}$/.test(worker.phone)) {
+    const call = document.createElement("a");
+    call.className = "call";
+    call.href = "tel:" + worker.phone;
+    call.textContent = "ফোন করুন";
+    card.appendChild(call);
+  }
+
+  list.appendChild(card);
+}
+
+async function loadWorkers() {
+  if (!categoryName) {
+    title.textContent = "বিভাগ পাওয়া যায়নি";
+    subtitle.textContent = "সঠিক বিভাগ নির্বাচন করুন";
+    showMessage("এই বিভাগের ঠিকানা পাওয়া যায়নি। মূল পাতায় ফিরে যান।");
+    return;
+  }
+
+  title.textContent = categoryName + " - অনুমোদিত শ্রমিক";
+  subtitle.textContent = categoryName + " বিভাগের তালিকা";
+
+  try {
+    const workersQuery = query(
+      collection(db, "publicWorkers"),
+      where("publicConsent", "==", true)
+    );
+
+    const snapshot = await getDocs(workersQuery);
+
+    list.className = "";
+    list.replaceChildren();
+
+    let count = 0;
+
+    snapshot.forEach((doc) => {
+      const worker = doc.data();
+
+      if (
+        worker.category === category &&
+        worker.publicConsent === true
+      ) {
+        showWorker(worker);
+        count++;
+      }
+    });
+
+    if (count === 0) {
+      showMessage("এই বিভাগে এখনো কোনো অনুমোদিত শ্রমিকের তথ্য প্রকাশ করা হয়নি।");
+    }
+
+  } catch (error) {
+    console.error(error);
+    showMessage("তালিকা লোড করা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।");
+  }
+}
+
+loadWorkers();
+</script>
+
+</body>
+</html>

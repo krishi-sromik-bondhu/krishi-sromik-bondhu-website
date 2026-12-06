@@ -480,12 +480,20 @@ async function changeApplicationStatus(status){
   if(status==="approved"){
    const publicRef=doc(db,"publicWorkers",a.id);
    const publicData={
-    name:a.name||"",district:a.district||"",upazila:a.upazila||"",
-    category:a.category||"",skills:a.skills||"",wage:a.wage||"",
-    availability:a.availability||"",approvedAt:serverTimestamp(),
-    publicConsent:a.publicConsent===true,currentStatus:"available",
+    name:a.name||"",
+    phone:a.phone||"",
+    village:a.village||"",
+    district:a.district||"",
+    upazila:a.upazila||"",
+    category:a.category||"",
+    skills:a.skills||"",
+    wage:a.wage||"",
+    availability:a.availability||"",
+    approvedAt:serverTimestamp(),
+    publicConsent:a.publicConsent===true,
+    currentStatus:"available",
     nextAvailableDate:""
-   };
+};
    if(a.photoURL)publicData.photoURL=a.photoURL;
    batch.set(publicRef,publicData,{merge:true});
   }

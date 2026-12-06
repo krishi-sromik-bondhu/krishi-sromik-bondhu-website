@@ -26,31 +26,180 @@ header p{margin:7px 0 0}
 .location-field select{width:100%;min-width:0;padding:10px 4px;border:1px solid #d8e2da;border-radius:9px;background:#fff;font-size:13px;color:#333}
 .section-title{color:#087a45;font-size:19px;margin:20px 0 12px}
 
-.worker{background:white;padding:18px;margin:17px 0;border-radius:18px;box-shadow:0 4px 15px #00000012;color:#222;border:1px solid #e2ebe4}
-.profile-top{text-align:center;padding:10px 5px 19px}
-.avatar{width:105px;height:105px;margin:0 auto 12px;border-radius:50%;background:#e8f5ec;border:4px solid #e0eee4;display:flex;align-items:center;justify-content:center;color:#087a45;font-size:43px;font-weight:bold;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.worker h3{margin:5px 0;font-size:23px;color:#183c2b}
-.profession{font-size:17px;font-weight:bold;color:#087a45;margin:7px 0}
-.approved{display:inline-block;background:#e5f5e9;color:#087a45;padding:5px 13px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:7px}
-.worker-info{background:#f8faf8;color:#222;border-radius:13px;padding:15px;line-height:1.9}
-.info-title{color:#087a45;font-weight:bold;margin-bottom:7px}
-.divider{border:0;border-top:1px solid #e4e9e5;margin:12px 0}
-.wage{font-weight:bold;color:#087a45}
-.status-box{background:#f1f7f2;border:1px solid #d8e9dc;border-radius:11px;padding:12px;margin:12px 0}
-.status-heading{font-weight:bold;color:#087a45;margin-bottom:8px}
-.history-entry{background:white;border-radius:8px;padding:9px;margin:7px 0;font-size:13px;line-height:1.7;white-space:pre-line}
-.contact-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
-.contact-button{display:block;text-align:center;padding:12px 5px;border-radius:9px;text-decoration:none;font-weight:bold;font-size:14px;color:white}
-.call{background:#087a45}
-.whatsapp{background:#168b55}
-.message{background:white;padding:20px;border-radius:12px;text-align:center;line-height:1.7}
+..worker{
+ background:white;
+ margin:20px 0;
+ border-radius:22px;
+ overflow:hidden;
+ border:1px solid #cce8d7;
+ box-shadow:0 5px 20px #087a4518;
+ color:#222;
+}
+
+.profile-top{
+ display:grid;
+ grid-template-columns:100px 1fr;
+ grid-template-rows:auto auto auto;
+ align-items:center;
+ gap:5px 15px;
+ padding:22px 16px;
+ background:linear-gradient(125deg,#087a45,#12a85a,#55c95c);
+ color:white;
+}
+
+.avatar{
+ width:100px;
+ height:100px;
+ grid-row:1 / 4;
+ border-radius:16px;
+ background:#e8f5ec;
+ border:4px solid white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#087a45;
+ font-size:40px;
+ font-weight:bold;
+ overflow:hidden;
+}
+
+.avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.worker h3{
+ margin:0;
+ font-size:21px;
+ color:white;
+}
+
+.profession{
+ font-size:17px;
+ font-weight:bold;
+ color:#fff36b;
+ margin:4px 0;
+}
+
+.approved{
+ display:inline-block;
+ width:max-content;
+ background:#e5f5e9;
+ color:#087a45;
+ padding:6px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.worker-info{
+ background:white;
+ color:#222;
+ padding:17px;
+ line-height:1.9;
+}
+
+.info-title{
+ color:#087a45;
+ font-size:19px;
+ font-weight:bold;
+ margin-bottom:8px;
+}
+
+.divider{
+ border:0;
+ border-top:1px solid #e4e9e5;
+ margin:14px 0;
+}
+
+.wage{
+ background:#e8f7ed;
+ color:#087a45;
+ font-size:21px;
+ font-weight:bold;
+ padding:12px;
+ border-radius:12px;
+ margin:12px 0 18px;
+}
+
+.status-box{
+ background:#f0faf3;
+ border:1px solid #cce8d7;
+ border-radius:13px;
+ padding:13px;
+ margin:13px 0;
+}
+
+.status-heading{
+ font-weight:bold;
+ color:#087a45;
+ margin-bottom:9px;
+}
+
+.history-entry{
+ background:white;
+ border-radius:9px;
+ padding:10px;
+ margin:7px 0;
+ font-size:14px;
+ line-height:1.7;
+ white-space:pre-line;
+}
+
+.contact-buttons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:20px;
+}
+
+.contact-button{
+ display:block;
+ text-align:center;
+ padding:14px 5px;
+ border-radius:12px;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:15px;
+ color:white;
+}
+
+.call{
+ background:#087a45;
+}
+
+.whatsapp{
+ background:#16a45b;
+}
+
+.message{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ text-align:center;
+ line-height:1.7;
+}
 
 @media(max-width:370px){
- .location-grid{gap:5px}
- .location-field select{font-size:11px}
- .location-field label{font-size:12px}
- .contact-button{font-size:12px}
+ .profile-top{
+  grid-template-columns:80px 1fr;
+  gap:5px 10px;
+  padding:16px 10px;
+ }
+ .avatar{
+  width:80px;
+  height:80px;
+ }
+ .worker h3{
+  font-size:17px;
+ }
+ .profession{
+  font-size:14px;
+ }
+ .contact-button{
+  font-size:12px;
+ }
 }
 </style>
 </head>

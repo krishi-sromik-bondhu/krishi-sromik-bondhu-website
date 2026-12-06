@@ -489,11 +489,16 @@ async function changeApplicationStatus(status){
     skills:a.skills||"",
     wage:a.wage||"",
     availability:a.availability||"",
+    details:a.details||"",
+    electricLevel:a.electricLevel||"",
+    electricExperience:a.electricExperience||"",
+    mechanicType:a.mechanicType||"",
+    mechanicExperience:a.mechanicExperience||"",
     approvedAt:serverTimestamp(),
     publicConsent:a.publicConsent===true,
     currentStatus:"available",
     nextAvailableDate:""
-};
+};;
    if(a.photoURL)publicData.photoURL=a.photoURL;
    batch.set(publicRef,publicData,{merge:true});
   }

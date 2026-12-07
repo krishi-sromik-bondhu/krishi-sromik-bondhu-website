@@ -13,7 +13,20 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f4f8f5;color:#24352b;line-height:1.6}
 header{background:#087a45;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.logo{font-size:23px;font-weight:bold}
+..logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:23px;
+  font-weight:bold;
+}
+.logo img{
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  border-radius:50%;
+  background:white;
+  }
 nav{display:flex;gap:15px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-weight:bold}
 .hero{background:linear-gradient(135deg,#087a45,#19a568);color:white;text-align:center;padding:55px 18px}

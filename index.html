@@ -565,6 +565,12 @@ async function showWorkers(category) {
 }
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
+  const photoFile = document.getElementById("photo").files[0];
+
+if (!photoFile) {
+  alert("নিবন্ধন করতে হলে অবশ্যই প্রোফাইল ছবি দিতে হবে।");
+  return;
+  }
 
   const successMessage = document.getElementById("successMessage");
   const errorMessage = document.getElementById("errorMessage");

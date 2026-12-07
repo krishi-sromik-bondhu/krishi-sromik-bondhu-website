@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087a45">
+<title>কাজের অভিজ্ঞতা - কৃষি শ্রমিক বন্ধু</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#eaf3ec;
+ color:#183b29;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+}
+.page-wrapper{
+ max-width:1120px;
+ margin:auto;
+ background:#fff;
+ min-height:100vh;
+ box-shadow:0 0 20px #00000012;
+}
+.top-header{
+ background:linear-gradient(120deg,#087a45,#13a05d);
+ color:white;
+ padding:17px 22px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.brand-logo{
+ width:48px;height:48px;
+ border-radius:50%;
+ background:white;
+ color:#087a45;
+ display:grid;
+ place-items:center;
+ font-size:25px;
+ font-weight:bold;
+ flex-shrink:0;
+}
+.brand h2{margin:0;font-size:21px}
+.brand p{margin:4px 0 0;font-size:12px}
+.country{
+ border:1px solid #ffffff80;
+ border-radius:20px;
+ padding:7px 12px;
+ font-size:12px;
+ white-space:nowrap;
+}
+nav{
+ background:#e5f4e9;
+ padding:11px 15px;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:8px 22px;
+}
+nav a{
+ color:#17643c;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+}
+main{
+ padding:22px;
+ background:
+ radial-gradient(circle at top left,#e0f5e5,transparent 45%),
+ #f7fbf7;
+}
+.experience-banner{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ margin-bottom:17px;
+}
+.banner-title{
+ flex:1;
+ color:white;
+ background:linear-gradient(100deg,#087a45,#18a361);
+ border-radius:9px;
+ padding:11px 17px;
+}
+.banner-title h1{
+ margin:0;
+ font-size:21px;
+}
+.banner-title p{
+ margin:4px 0 0;
+ font-size:12px;
+ color:#e5ffed;
+}
+
+/* আড়াআড়ি আইডি কার্ড */
+.profile-card{
+ display:grid;
+ grid-template-columns:150px minmax(0,1fr) 155px;
+ align-items:center;
+ gap:17px;
+ background:white;
+ border:1px solid #d9eadf;
+ border-radius:14px;
+ padding:17px;
+ box-shadow:0 5px 17px #0b633018;
+ margin-bottom:18px;
+}
+.photo-area{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+.worker-photo{
+ width:130px;
+ height:130px;
+ border-radius:12px;
+ object-fit:cover;
+ border:4px solid #e3f4e8;
+ background:#e5f3e9;
+}
+.photo-placeholder{
+ width:130px;
+ height:130px;
+ border-radius:12px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(145deg,#d9f0df,#eff8f1);
+ color:#087a45;
+ font-size:48px;
+ font-weight:bold;
+ border:4px solid #e3f4e8;
+}
+.identity{
+ min-width:0;
+}
+.worker-name{
+ margin:0 0 7px;
+ color:#145d37;
+ font-size:23px;
+ overflow-wrap:anywhere;
+}
+.profession{
+ display:inline-block;
+ background:#e1f4e7;
+ color:#087a45;
+ padding:5px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+ margin-bottom:10px;
+}
+.info-line{
+ margin:6px 0;
+ font-size:13px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+.info-line strong{color:#17643c}
+.experience-total{
+ border-left:2px solid #dceee1;
+ padding:10px 5px 10px 15px;
+ text-align:center;
+}
+.experience-total .number{
+ display:block;
+ color:#087a45;
+ font-size:38px;
+ font-weight:bold;
+ line-height:1.2;
+}
+.experience-total .label{
+ font-size:12px;
+ color:#52715e;
+ line-height:1.6;
+}
+.approved{
+ display:inline-block;
+ margin-top:7px;
+ color:#087a45;
+ font-size:11px;
+ font-weight:bold;
+}
+
+/* ফোন ও WhatsApp বাটন */
+.contact-buttons{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ margin:0 0 18px;
+}
+.contact-buttons a{
+ flex:1;
+ max-width:250px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+ color:white;
+ text-decoration:none;
+ padding:12px 10px;
+ border-radius:9px;
+ font-size:14px;
+ font-weight:bold;
+ box-shadow:0 3px 9px #00000012;
+}
+.call-button{background:#087a45}
+.whatsapp-button{background:#20a85a}
+.contact-buttons a:active{opacity:.85}
+
+/* চারটি তথ্যের প্যানেল */
+.details-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+.panel{
+ background:white;
+ border:1px solid #dcebe0;
+ border-radius:10px;
+ overflow:hidden;
+ box-shadow:0 3px 10px #00000008;
+}
+.panel-heading{
+ background:linear-gradient(100deg,#087a45,#15965a);
+ color:white;
+ padding:11px 14px;
+ font-size:15px;
+ font-weight:bold;
+}
+.panel-body{
+ padding:13px 15px;
+ min-height:105px;
+ font-size:13px;
+ line-height:1.8;
+ white-space:pre-line;
+ overflow-wrap:anywhere;
+}
+.panel-body ul{
+ margin:0;
+ padding-left:19px;
+}
+.back-area{
+ text-align:center;
+ padding:22px 0 15px;
+}
+.back-button{
+ display:inline-block;
+ background:#087a45;
+ color:white;
+ text-decoration:none;
+ padding:11px 25px;
+ border-radius:25px;
+ font-size:13px;
+ font-weight:bold;
+}
+.grass-strip{
+ height:13px;
+ background:repeating-linear-gradient(
+  110deg,#168849 0 5px,#45a85c 5px 9px,#087a45 9px 13px
+ );
+}
+footer{
+ background:#086b3d;
+ color:white;
+ text-align:center;
+ padding:18px 12px;
+ font-size:12px;
+ line-height:1.8;
+}
+footer p{margin:3px 0}
+
+/* মোবাইলেও প্রোফাইল আড়াআড়ি থাকবে */
+@media(max-width:600px){
+ .top-header{padding:12px}
+ .brand-logo{width:40px;height:40px;font-size:21px}
+ .brand h2{font-size:16px}
+ .brand p{font-size:10px}
+ .country{font-size:10px;padding:6px 8px}
+ nav{gap:9px 13px;padding:10px 7px}
+ nav a{font-size:11px}
+ main{padding:12px 9px}
+ .banner-title{padding:9px 11px}
+ .banner-title h1{font-size:17px}
+ .banner-title p{font-size:10px}
+ .profile-card{
+  grid-template-columns:92px minmax(0,1fr) 83px;
+  gap:8px;
+  padding:10px 7px;
+  border-radius:11px;
+ }
+ .worker-photo,.photo-placeholder{
+  width:82px;height:90px;
+  border-radius:9px;
+ }
+ .photo-placeholder{font-size:34px}
+ .worker-name{font-size:16px;margin-bottom:5px}
+ .profession{font-size:10px;padding:4px 7px;margin-bottom:5px}
+ .info-line{font-size:10px;margin:4px 0;line-height:1.4}
+ .experience-total{padding:7px 2px 7px 6px}
+ .experience-total .number{font-size:27px}
+ .experience-total .label{font-size:9px}
+ .approved{font-size:9px}
+ .contact-buttons{gap:8px}
+ .contact-buttons a{
+  font-size:12px;
+  padding:11px 5px;
+ }
+ .details-grid{gap:8px}
+ .panel-heading{font-size:11px;padding:9px 8px}
+ .panel-body{font-size:10px;padding:9px 8px;min-height:100px}
+ .back-area{padding:17px 0 12px}
+}
+</style>
+</head>
+
+<body>
+<div class="page-wrapper">
+
+<header class="top-header">
+ <div class="brand">
+  <div class="brand-logo">কৃ</div>
+  <div>
+   <h2>কৃষি শ্রমিক বন্ধু</h2>
+   <p>দক্ষ শ্রমিকের পরিচয়, কাজের নতুন সুযোগ</p>
+  </div>
+ </div>
+ <div class="country">🇧🇩 বাংলাদেশ</div>
+</header>
+
+<nav>
+ <a href="index.html">মূল পাতা</a>
+ <a href="workers.html">শ্রমিক তালিকা</a>
+ <a href="index.html#register">নিবন্ধন</a>
+ <a href="index.html#about">আমাদের সম্পর্কে</a>
+ <a href="index.html#warning">সতর্কবার্তা</a>
+ <a href="index.html#contact">যোগাযোগ</a>
+</nav>
+
+<main>
+
+ <div class="experience-banner">
+  <div class="banner-title">
+   <h1>কাজের অভিজ্ঞতা</h1>
+   <p>শ্রমিকের দক্ষতা, পরিচয় ও পূর্বের কাজের বিবরণ</p>
+  </div>
+ </div>
+
+ <!-- আড়াআড়ি প্রোফাইল কার্ড -->
+ <section class="profile-card">
+
+  <div class="photo-area">
+   <div class="photo-placeholder" id="photoPlaceholder">শ</div>
+   <img class="worker-photo" id="workerPhoto"
+        src="" alt="শ্রমিকের ছবি" style="display:none">
+  </div>
+
+  <div class="identity">
+   <h2 class="worker-name" id="workerName">মোঃ আব্দুল করিম</h2>
+   <span class="profession" id="workerProfession">কৃষিশ্রমিক</span>
+   <p class="info-line"><strong>ফোন:</strong> <span id="workerPhone">01712-345678</span></p>
+   <p class="info-line"><strong>গ্রাম:</strong> <span id="workerVillage">গিয়াস আটলিয়া</span></p>
+   <p class="info-line"><strong>থানা:</strong> <span id="workerThana">তেরখাদা</span></p>
+   <p class="info-line"><strong>জেলা:</strong> <span id="workerDistrict">খুলনা</span></p>
+   <span class="approved">✓ শ্রমিক প্রোফাইল</span>
+  </div>
+
+  <div class="experience-total">
+   <span class="number" id="totalExperience">৫</span>
+   <span class="label">বছর মোট<br>কাজের অভিজ্ঞতা</span>
+  </div>
+
+ </section>
+
+ <!-- ফোন ও WhatsApp যোগাযোগ -->
+ <div class="contact-buttons">
+  <a class="call-button" id="callButton" href="tel:01712345678">
+   ☎ ফোন করুন
+  </a>
+
+  <a class="whatsapp-button" id="whatsappButton"
+     href="https://wa.me/8801712345678"
+     target="_blank" rel="noopener">
+   WhatsApp
+  </a>
+ </div>
+
+ <!-- চারটি তথ্যের প্যানেল -->
+ <section class="details-grid">
+
+  <div class="panel">
+   <div class="panel-heading">দক্ষতা ও বিশেষ পারদর্শিতা</div>
+   <div class="panel-body" id="workerSkills">ধান রোপণ
+ধান কাটা
+ধান মাড়াই
+জমি প্রস্তুত
+অন্যান্য কৃষিকাজ</div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-heading">পূর্বের কাজের বিবরণ</div>
+   <div class="panel-body" id="workHistory">২০১৯–২০২৪
+বিভিন্ন এলাকায় কৃষিকাজের অভিজ্ঞতা
+মৌসুমি ও দৈনিক ভিত্তিতে কাজ</div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-heading">কাজের অভিজ্ঞতার বিস্তারিত</div>
+   <div class="panel-body" id="experienceDetails">দীর্ঘদিন ধরে কৃষিকাজের সঙ্গে যুক্ত।
+নিয়মিত ও দায়িত্বশীলভাবে কাজ করেন।
+মজুরি: আলোচনা সাপেক্ষে</div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-heading">অতিরিক্ত যোগ্যতা</div>
+   <div class="panel-body" id="extraQualification">সময়মতো কাজে উপস্থিত থাকেন।
+দলগতভাবে কাজ করতে সক্ষম।
+নতুন কাজ শিখতে আগ্রহী।</div>
+  </div>
+
+ </section>
+
+ <div class="back-area">
+  <a class="back-button" href="workers.html">← শ্রমিক তালিকায় ফিরে যান</a>
+ </div>
+
+</main>
+
+<div class="grass-strip"></div>
+
+<footer>
+ <p><strong>কৃষি শ্রমিক বন্ধু</strong></p>
+ <p>দক্ষ শ্রমিকের পরিচয়, কাজের নতুন সুযোগ</p>
+ <p>© ২০২৬ কৃষি শ্রমিক বন্ধু | সর্বস্বত্ব সংরক্ষিত</p>
+</footer>
+
+</div>
+
+<script>
+// URL থেকে শ্রমিকের তথ্য নেওয়ার ব্যবস্থা
+const params = new URLSearchParams(window.location.search);
+
+function setText(id, key){
+ const value = params.get(key);
+ if(value){
+  document.getElementById(id).textContent = value;
+ }
+}
+
+setText("workerName","name");
+setText("workerProfession","profession");
+setText("workerPhone","phone");
+setText("workerVillage","village");
+setText("workerThana","thana");
+
+if(params.get("upazila")){
+ document.getElementById("workerThana").textContent =
+  params.get("upazila");
+}
+
+setText("workerDistrict","district");
+setText("totalExperience","years");
+setText("workerSkills","skills");
+setText("workHistory","history");
+setText("experienceDetails","details");
+setText("extraQualification","qualification");
+
+// শ্রমিকের ছবি
+const photoURL = params.get("photo");
+if(photoURL){
+ const photo = document.getElementById("workerPhoto");
+ photo.src = photoURL;
+ photo.onload = function(){
+  photo.style.display = "block";
+  document.getElementById("photoPlaceholder").style.display = "none";
+ };
+}
+
+// ফোন ও WhatsApp নম্বর
+const phone = params.get("phone") || "01712-345678";
+const cleanPhone = phone.replace(/\D/g, "");
+
+const whatsappNumber = cleanPhone.startsWith("880")
+ ? cleanPhone
+ : "88" + cleanPhone.replace(/^0/, "");
+
+document.getElementById("callButton").href =
+ "tel:" + cleanPhone;
+
+document.getElementById("whatsappButton").href =
+ "https://wa.me/" + whatsappNumber;
+</script>
+
+</body>
+</html>

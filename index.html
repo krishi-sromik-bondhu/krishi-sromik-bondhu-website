@@ -26,7 +26,7 @@ header{background:#087a45;color:white;padding:16px 5%;display:flex;justify-conte
   object-fit:contain;
   border-radius:50%;
   background:white;
-  }
+}
 nav{display:flex;gap:15px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-weight:bold}
 .hero{background:linear-gradient(135deg,#087a45,#19a568);color:white;text-align:center;padding:55px 18px}
@@ -64,7 +64,11 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
 .worker-card p{margin:5px 0;overflow-wrap:anywhere}
 .call-btn{display:inline-block;background:#087a45;color:white;padding:9px 18px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:10px}
 .directory-message{background:#fff;padding:15px;border-radius:8px;text-align:center;margin:12px 0}
-@media(max-width:600px){header{justify-content:center;text-align:center}.hero h1{font-size:25px}form{padding:15px}}
+@media(max-width:600px){
+  header{justify-content:center;text-align:center}
+  .hero h1{font-size:25px}
+  form{padding:15px}
+}
 </style>
 </head>
 
@@ -72,9 +76,9 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
 
 <header>
   <div class="logo">
-  <img src="file_00000000d1948211b44e3e60a7bb5acc.png" alt="কৃষি শ্রমিক বন্ধু লোগো">
-  কৃষি শ্রমিক বন্ধু
-</div>
+    <img src="file_00000000d1948211b44e3e60a7bb5acc.png" alt="কৃষি শ্রমিক বন্ধু লোগো">
+    কৃষি শ্রমিক বন্ধু
+  </div>
   <nav>
     <a href="#services">কাজের বিভাগ</a>
     <a href="#register">নিবন্ধন</a>
@@ -89,6 +93,7 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
 </section>
 
 <main>
+
 <section class="container" id="services">
   <h2 class="section-title">আমাদের কাজের বিভাগ</h2>
   <p class="note" style="text-align:center">শ্রমিকদের তালিকা দেখতে যেকোনো একটি বিভাগে চাপ দিন।</p>
@@ -118,15 +123,18 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
 
   <form id="workerForm">
     <h3>১. ব্যক্তিগত তথ্য</h3>
+
     <div class="form-grid">
       <div class="field">
         <label for="name">সম্পূর্ণ নাম *</label>
         <input id="name" type="text" required maxlength="80" placeholder="আপনার নাম">
       </div>
+
       <div class="field">
         <label for="phone">মোবাইল নম্বর *</label>
         <input id="phone" type="tel" required pattern="01[3-9][0-9]{8}" maxlength="11" placeholder="01XXXXXXXXX">
       </div>
+
       <div class="field">
         <label for="district">জেলা *</label>
         <select id="district" required>
@@ -141,10 +149,12 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
           <option>ময়মনসিংহ</option><option>জামালপুর</option><option>নেত্রকোনা</option><option>শেরপুর</option>
         </select>
       </div>
+
       <div class="field">
         <label for="upazila">উপজেলা *</label>
         <input id="upazila" type="text" required placeholder="আপনার উপজেলা">
       </div>
+
       <div class="field">
         <label for="village">গ্রাম / এলাকা *</label>
         <input id="village" type="text" required placeholder="আপনার গ্রাম বা এলাকা">
@@ -152,6 +162,7 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
     </div>
 
     <h3>২. কাজের তথ্য</h3>
+
     <div class="field">
       <label for="workType">কাজের বিভাগ নির্বাচন করুন *</label>
       <select id="workType" required>
@@ -196,6 +207,7 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
           <option value="শিক্ষানবিশ">শিক্ষানবিশ</option>
         </select>
       </div>
+
       <div class="field">
         <label for="electricExperience">কাজের অভিজ্ঞতা</label>
         <select id="electricExperience">
@@ -223,6 +235,7 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
           <option value="অন্যান্য">অন্যান্য</option>
         </select>
       </div>
+
       <div class="field">
         <label for="mechanicExperience">কাজের অভিজ্ঞতা</label>
         <select id="mechanicExperience">
@@ -280,11 +293,13 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
     </div>
 
     <h3>৩. মজুরি ও কাজের প্রাপ্যতা</h3>
+
     <div class="form-grid">
       <div class="field">
         <label for="wage">প্রত্যাশিত মজুরি (টাকা) *</label>
         <input id="wage" type="number" min="1" max="1000000" required placeholder="যেমন: ৭০০">
       </div>
+
       <div class="field">
         <label for="availability">কাজের প্রাপ্যতা *</label>
         <select id="availability" required>
@@ -302,7 +317,7 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
     </div>
 
     <div class="field">
-      <label for="photo">প্রোফাইল ছবি (ঐচ্ছিক)</label>
+      <label for="photo">প্রোফাইল ছবি (বাধ্যতামূলক) *</label>
       <input type="file" id="photo" accept="image/*" required>
       <p class="note">ছবি ৩ MB-এর মধ্যে রাখুন। ছবি নির্বাচন করলে অনলাইনে আপলোড হবে এবং অ্যাডমিন অনুমোদনের পর প্রোফাইলে দেখা যাবে।</p>
       <img id="photoPreview" class="photo-preview" alt="ছবির প্রিভিউ">
@@ -341,6 +356,7 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
     <p>প্রতিটি আবেদন যাচাইয়ের পর অ্যাডমিন অনুমোদন করবেন।</p>
   </div>
 </section>
+
 </main>
 
 <footer>
@@ -352,8 +368,8 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
- getFirestore, collection, addDoc, serverTimestamp,
- getDocs, query, where
+  getFirestore, collection, addDoc, serverTimestamp,
+  getDocs, query, where
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -400,7 +416,9 @@ function updateWorkPanel() {
   });
 
   const selected = workType.value;
-  if (panels[selected]) panels[selected].style.display = "block";
+  if (panels[selected]) {
+    panels[selected].style.display = "block";
+  }
 
   document.getElementById("electricLevel").required = selected === "electric";
   document.getElementById("mechanicType").required = selected === "mechanic";
@@ -429,6 +447,7 @@ function getSelectedSkills(category) {
 document.getElementById("photo").addEventListener("change", function() {
   const file = this.files[0];
   const preview = document.getElementById("photoPreview");
+
   preview.style.display = "none";
   preview.removeAttribute("src");
 
@@ -538,8 +557,10 @@ async function showWorkers(category) {
 }
 
 /* নতুন কর্মী নিবন্ধন */
-  async function uploadProfilePhoto(file) {
-  if (!file) return "";
+async function uploadProfilePhoto(file) {
+  if (!file) {
+    throw new Error("প্রোফাইল ছবি নির্বাচন করুন।");
+  }
 
   const uploadData = new FormData();
   uploadData.append("file", file);
@@ -563,13 +584,16 @@ async function showWorkers(category) {
 
   return result.secure_url;
 }
+
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
+
+  /* ছবি বাধ্যতামূলক */
   const photoFile = document.getElementById("photo").files[0];
 
-if (!photoFile) {
-  alert("নিবন্ধন করতে হলে অবশ্যই প্রোফাইল ছবি দিতে হবে।");
-  return;
+  if (!photoFile) {
+    alert("নিবন্ধন করতে হলে অবশ্যই প্রোফাইল ছবি দিতে হবে।");
+    return;
   }
 
   const successMessage = document.getElementById("successMessage");
@@ -607,8 +631,8 @@ if (!photoFile) {
     const userCredential = await signInAnonymously(auth);
     const user = userCredential.user;
 
-const photoFile = document.getElementById("photo").files[0];
-const photoURL = await uploadProfilePhoto(photoFile);
+    /* নির্বাচিত ছবি আপলোড */
+    const photoURL = await uploadProfilePhoto(photoFile);
 
     const workerData = {
       photoURL: photoURL,
@@ -648,7 +672,7 @@ const photoURL = await uploadProfilePhoto(photoFile);
   } catch (error) {
     console.error("Registration error:", error);
     errorMessage.textContent =
-      "আবেদন জমা হয়নি। ইন্টারনেট সংযোগ ও Firebase Rules পরীক্ষা করে আবার চেষ্টা করুন।";
+      "আবেদন জমা হয়নি। ছবি আপলোড, ইন্টারনেট সংযোগ ও Firebase Rules পরীক্ষা করে আবার চেষ্টা করুন।";
     errorMessage.style.display = "block";
   } finally {
     submitBtn.disabled = false;

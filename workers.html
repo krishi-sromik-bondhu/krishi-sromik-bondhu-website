@@ -13,7 +13,7 @@ body{
  margin:0;
  font-family:Arial,"Noto Sans Bengali",sans-serif;
  background:#f1f6f2;
- color:#222;
+ color:#183b29;
 }
 header{
  background:#087a45;
@@ -111,435 +111,177 @@ header p{margin:7px 0 0}
  font-size:19px;
  margin:20px 0 12px;
 }
-
-/* নতুন আড়াআড়ি শ্রমিক প্রোফাইল কার্ড */
-.worker{
+.message{
  background:white;
- margin:20px 0;
- border-radius:20px;
- overflow:hidden;
- border:1px solid #cce8d7;
- box-shadow:0 5px 20px #087a4518;
- color:#222;
-}
-.profile-top{
- display:grid;
- grid-template-columns:105px minmax(0,1fr) 105px;
- align-items:center;
- gap:12px;
- padding:16px;
- background:linear-gradient(125deg,#087a45,#12a85a,#55c95c);
- color:white;
-}
-.avatar{
- width:100px;
- height:100px;
- border-radius:15px;
- background:#e8f5ec;
- border:4px solid white;
- display:flex;
- align-items:center;
- justify-content:center;
- color:#087a45;
- font-size:40px;
- font-weight:bold;
- overflow:hidden;
-}
-.avatar img{
- width:100%;
- height:100%;
- object-fit:cover;
-}
-.identity{min-width:0}
-.worker h3{
- margin:0 0 5px;
- font-size:21px;
- color:white;
- overflow-wrap:anywhere;
-}
-.profession{
- font-size:16px;
- font-weight:bold;
- color:#fff36b;
- margin:4px 0 8px;
-}
-.approved{
- display:inline-block;
- background:#e5f5e9;
- color:#087a45;
- padding:6px 10px;
- border-radius:20px;
- font-size:12px;
- font-weight:bold;
-}
-.experience-total{
+ border:1px solid #dce9df;
+ border-radius:12px;
+ padding:18px;
+ margin:15px 0;
  text-align:center;
- border-left:1px solid #ffffff75;
- padding:8px 3px 8px 10px;
-}
-.experience-total strong{
- display:block;
- font-size:23px;
-}
-.experience-total span{
- display:block;
- font-size:12px;
- line-height:1.5;
-}
-.worker-info{
- background:white;
- color:#222;
- padding:16px;
  line-height:1.8;
+ color:#52675a;
 }
-.info-title{
- color:#087a45;
- font-size:18px;
- font-weight:bold;
- margin-bottom:7px;
-}
-.address-lines{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:8px;
-}
-.address-item{
- background:#f5faf6;
- border:1px solid #e1eee4;
- border-radius:9px;
- padding:8px;
- font-size:14px;
- overflow-wrap:anywhere;
-}
-.divider{
- border:0;
- border-top:1px solid #e4e9e5;
- margin:14px 0;
 
-/* experience.html-এর মূল প্রোফাইল ডিজাইন */
+/* ===== সম্পূর্ণ শ্রমিক প্রোফাইল ===== */
+
 .worker{
  background:white;
  border:1px solid #d9eadf;
  border-radius:14px;
- padding:17px;
+ padding:16px;
  box-shadow:0 5px 17px #0b633018;
- margin:20px 0;
+ margin:18px 0;
  color:#183b29;
 }
 
 .profile-top{
  display:grid;
- grid-template-columns:150px minmax(0,1fr) 155px;
+ grid-template-columns:130px minmax(0,1fr) 125px;
  align-items:center;
- gap:17px;
+ gap:15px;
  padding:0;
  background:white;
- color:#183b29;
 }
 
 .avatar{
- width:130px;
- height:130px;
+ width:120px;
+ height:125px;
  border-radius:12px;
  object-fit:cover;
- border:4px solid #e3f4e8;
+ border:3px solid #e3f4e8;
  background:#e5f3e9;
  display:flex;
  justify-content:center;
  align-items:center;
  color:#087a45;
- font-size:48px;
+ font-size:45px;
  font-weight:bold;
  overflow:hidden;
 }
-
 .avatar img{
  width:100%;
  height:100%;
  object-fit:cover;
 }
-
 .identity{min-width:0}
-
 .worker h3{
  margin:0 0 7px;
  color:#145d37;
- font-size:23px;
+ font-size:22px;
  overflow-wrap:anywhere;
 }
-
 .profession{
  display:inline-block;
  background:#e1f4e7;
  color:#087a45;
  padding:5px 12px;
  border-radius:20px;
- font-size:12px;
+ font-size:13px;
  font-weight:bold;
- margin:0 0 10px;
+ margin:0 0 8px;
 }
-
+.info-line{
+ display:block;
+ margin:4px 0;
+ color:#405b49;
+ font-size:13px;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
 .approved{
  display:inline-block;
  margin-top:7px;
  color:#087a45;
  font-size:11px;
  font-weight:bold;
- background:transparent;
- padding:0;
+ background:#e5f5e9;
+ padding:5px 9px;
+ border-radius:20px;
 }
-
 .experience-total{
  border-left:2px solid #dceee1;
- padding:10px 5px 10px 15px;
+ padding:10px 5px 10px 12px;
  text-align:center;
 }
-
 .experience-total strong{
  display:block;
  color:#087a45;
- font-size:38px;
+ font-size:34px;
  line-height:1.2;
+ overflow-wrap:anywhere;
 }
-
 .experience-total span{
  display:block;
  font-size:12px;
  color:#52715e;
  line-height:1.6;
+ margin-top:5px;
 }
 
 .worker-info{
  background:white;
  color:#183b29;
- padding:16px 0 0;
+ padding:14px 0 0;
  line-height:1.8;
 }
-
-.info-title{
+.address-title{
  color:#087a45;
- font-size:18px;
+ font-size:16px;
  font-weight:bold;
- margin-bottom:7px;
+ margin:0 0 8px;
 }
-
 .address-lines{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
  gap:8px;
 }
-
 .address-item{
  background:#f5faf6;
  border:1px solid #e1eee4;
  border-radius:9px;
  padding:8px;
- font-size:14px;
+ font-size:13px;
  overflow-wrap:anywhere;
 }
-
-/* ===== শ্রমিকের সম্পূর্ণ প্রোফাইল ডিজাইন ===== */
-
 .divider{
  border:0;
  border-top:1px solid #e4e9e5;
  margin:14px 0;
 }
-
-.worker{
- background:#fff;
- border:1px solid #dce9df;
- border-radius:14px;
- padding:16px;
- margin:16px 0;
- box-shadow:0 4px 14px rgba(0,0,0,.07);
- color:#183b29;
-}
-
-.profile-card{
- display:grid;
- grid-template-columns:150px minmax(0,1fr) 155px;
- align-items:center;
- gap:15px;
- background:#fff;
- border:1px solid #dce9df;
- border-radius:14px;
- padding:17px;
-}
-
-.photo-area{
- display:flex;
- align-items:center;
- justify-content:center;
-}
-
-.worker-photo,
-.photo-placeholder{
- width:130px;
- height:130px;
- border-radius:12px;
- object-fit:cover;
- border:2px solid #d8eadc;
- background:#edf5ef;
-}
-
-.photo-placeholder{
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:42px;
- color:#087a45;
- font-weight:bold;
-}
-
-.identity{
- min-width:0;
-}
-
-.worker-name{
- font-size:23px;
- font-weight:700;
- color:#145b35;
- margin:0 0 5px;
- overflow-wrap:anywhere;
-}
-
-.profession{
- display:inline-block;
- color:#087a45;
- font-size:14px;
- font-weight:700;
- margin-bottom:9px;
-}
-
-.info-line{
- display:flex;
- flex-wrap:wrap;
- gap:5px 12px;
- margin:5px 0;
- font-size:13px;
- color:#405b49;
- overflow-wrap:anywhere;
-}
-
-.approved{
- display:inline-block;
- margin-top:7px;
- padding:5px 10px;
- border-radius:20px;
- background:#e5f5e9;
- color:#087a45;
- font-size:12px;
- font-weight:700;
-}
-
-.experience-total{
- text-align:center;
- border-left:1px solid #e1e9e2;
- padding:10px 5px;
-}
-
-.experience-total .number{
- display:block;
- font-size:38px;
- font-weight:800;
- color:#087a45;
- line-height:1.2;
-}
-
-.experience-total .label{
- display:block;
- font-size:13px;
- color:#52675a;
- margin-top:5px;
-}
-
-.worker-info{
- margin-top:15px;
-}
-
-.info-title{
- font-size:16px;
- font-weight:700;
- color:#17643a;
- margin:12px 0 8px;
-}
-
-.address-lines{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:8px;
-}
-
-.address-item{
- background:#f5faf6;
- border:1px solid #e3eee5;
- border-radius:8px;
- padding:9px;
- font-size:13px;
- overflow-wrap:anywhere;
-}
-
 .wage{
- margin-top:10px;
- padding:10px;
- background:#f0f8f1;
- border-radius:8px;
- color:#17643a;
- font-weight:700;
-}
-
-.status-box{
- background:#f7fbf8;
- border:1px solid #e0ece2;
+ background:#e8f7ed;
+ color:#087a45;
+ font-size:17px;
+ font-weight:bold;
+ padding:10px 12px;
  border-radius:10px;
- padding:12px;
- margin-top:10px;
+ margin:12px 0;
 }
 
-.status-heading{
- font-size:15px;
- font-weight:700;
- color:#17643a;
- margin-bottom:8px;
-}
-
-.history-entry{
- padding:10px;
- margin:8px 0;
- background:#fff;
- border:1px solid #e1eae3;
- border-radius:8px;
- font-size:13px;
- line-height:1.7;
- overflow-wrap:anywhere;
-}
-
+/* চারটি তথ্য প্যানেল */
 .details-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
- gap:15px;
- margin-top:16px;
+ gap:13px;
+ margin-top:15px;
 }
-
 .panel{
- border:1px solid #dce9df;
+ border:1px solid #d9eadf;
  border-radius:10px;
  overflow:hidden;
  background:#fff;
  min-width:0;
 }
-
 .panel-heading{
- padding:11px 12px;
- background:linear-gradient(120deg,#087a45,#239653);
- color:#fff;
+ background:linear-gradient(100deg,#087a45,#15965a);
+ color:white;
+ padding:10px 12px;
  font-size:14px;
- font-weight:700;
+ font-weight:bold;
+ line-height:1.5;
 }
-
 .panel-body{
- padding:13px;
+ padding:12px;
  min-height:105px;
  color:#354d3d;
  font-size:13px;
@@ -547,58 +289,61 @@ header p{margin:7px 0 0}
  white-space:pre-line;
  overflow-wrap:anywhere;
 }
-
+.panel-body.empty{
+ color:#819087;
+}
+.history-entry{
+ background:#f7fbf8;
+ border:1px solid #e5eee7;
+ border-radius:8px;
+ padding:9px;
+ margin:7px 0;
+ font-size:12px;
+ line-height:1.8;
+ white-space:pre-line;
+ overflow-wrap:anywhere;
+}
 .contact-buttons{
  display:flex;
  flex-wrap:wrap;
- gap:10px;
- margin-top:16px;
-}
-
-.contact-button{
- display:inline-flex;
- align-items:center;
  justify-content:center;
+ gap:10px;
+ margin:16px 0 12px;
+}
+.contact-button{
  flex:1;
  min-width:120px;
- padding:11px 14px;
- border:0;
- border-radius:8px;
- color:#fff;
+ max-width:250px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:white;
  text-decoration:none;
+ padding:11px 10px;
+ border-radius:9px;
  font-size:14px;
- font-weight:700;
- text-align:center;
+ font-weight:bold;
 }
-
-.call{
- background:#087a45;
-}
-
-.whatsapp{
- background:#159b55;
-}
-
+.call{background:#087a45}
+.whatsapp{background:#20a85a}
 .details-button{
  display:block;
  width:100%;
  margin-top:12px;
- padding:11px;
+ padding:12px 8px;
  border:1px solid #087a45;
- border-radius:8px;
- background:#fff;
+ border-radius:9px;
+ background:#e5f5e9;
  color:#087a45;
+ font-size:14px;
+ font-weight:bold;
  text-align:center;
  text-decoration:none;
- font-size:14px;
- font-weight:700;
 }
-
 .back-area{
  margin-top:15px;
  text-align:center;
 }
-
 .back-button{
  display:inline-block;
  padding:10px 18px;
@@ -608,148 +353,101 @@ header p{margin:7px 0 0}
  text-decoration:none;
 }
 
-/* ===== মোবাইল স্ক্রিন ===== */
+/* ===== মোবাইল ডিজাইন ===== */
 
 @media(max-width:600px){
-
  .worker{
-  padding:9px;
-  margin:12px 0;
+  padding:10px 8px;
+  border-radius:11px;
+  margin:13px 0;
  }
-
- .profile-card{
-  grid-template-columns:82px minmax(0,1fr) 76px;
+ .profile-top{
+  grid-template-columns:82px minmax(0,1fr) 72px;
   gap:7px;
-  padding:9px;
  }
-
- .worker-photo,
- .photo-placeholder{
+ .avatar{
   width:78px;
   height:86px;
   border-radius:9px;
+  font-size:30px;
  }
-
- .photo-placeholder{
-  font-size:27px;
- }
-
- .worker-name{
+ .worker h3{
   font-size:16px;
-  margin-bottom:3px;
+  margin-bottom:4px;
  }
-
  .profession{
-  font-size:11px;
-  margin-bottom:5px;
+  font-size:10px;
+  padding:4px 7px;
+  margin-bottom:4px;
  }
-
  .info-line{
   font-size:10px;
-  gap:3px 6px;
   margin:3px 0;
  }
-
  .approved{
   font-size:9px;
   padding:4px 6px;
  }
-
  .experience-total{
-  padding:5px 2px;
+  padding:7px 2px 7px 6px;
  }
-
- .experience-total .number{
-  font-size:27px;
- }
-
- .experience-total .label{
-  font-size:10px;
- }
-
+ .experience-total strong{font-size:24px}
+ .experience-total span{font-size:9px}
+ .worker-info{padding-top:12px}
  .address-lines{
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:6px;
  }
-
  .address-item{
-  padding:7px;
-  font-size:11px;
+  font-size:10px;
+  padding:7px 5px;
  }
-
+ .address-title{font-size:14px}
+ .wage{font-size:14px}
  .details-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:8px;
   margin-top:10px;
  }
-
  .panel-heading{
-  padding:8px 7px;
   font-size:11px;
+  padding:8px 7px;
  }
-
  .panel-body{
+  font-size:10px;
   padding:8px;
   min-height:90px;
-  font-size:11px;
-  line-height:1.6;
+  line-height:1.7;
  }
-
- .contact-buttons{
-  gap:7px;
- }
-
- .contact-button{
-  min-width:100px;
-  padding:10px 7px;
-  font-size:12px;
- }
-
- .details-button{
-  padding:10px;
-  font-size:12px;
- }
-
- .info-title,
- .status-heading{
-  font-size:13px;
- }
-
  .history-entry{
-  padding:8px;
-  font-size:11px;
- }
-}
-
-@media(max-width:340px){
- .profile-card{
-  grid-template-columns:68px minmax(0,1fr) 62px;
-  gap:5px;
+  font-size:10px;
   padding:7px;
  }
-
- .worker-photo,
- .photo-placeholder{
-  width:64px;
-  height:72px;
+ .contact-buttons{gap:7px}
+ .contact-button{
+  min-width:100px;
+  font-size:11px;
+  padding:10px 5px;
  }
-
- .worker-name{
-  font-size:14px;
+ .details-button{
+  font-size:12px;
+  padding:10px;
  }
-
- .experience-total .number{
-  font-size:23px;
+}
+@media(max-width:340px){
+ .profile-top{
+  grid-template-columns:65px minmax(0,1fr) 58px;
+  gap:5px;
  }
-
- .experience-total .label{
-  font-size:9px;
+ .avatar{
+  width:62px;
+  height:68px;
  }
-
-
-
-
-
+ .worker h3{font-size:14px}
+ .experience-total strong{font-size:20px}
+ .experience-total span{font-size:8px}
+ .panel-heading{font-size:10px}
+ .panel-body{font-size:9px;padding:6px}
+}
 </style>
 </head>
 
@@ -948,8 +646,9 @@ function getSkillsText(worker){
  if(Array.isArray(worker.skills)){
   return worker.skills.join("、 ");
  }
- return worker.skills||"তথ্য দেওয়া হয়নি";
+ return worker.skills||"";
 }
+
 function getExperienceYears(worker){
  return worker.years ||
         worker.totalExperience ||
@@ -957,6 +656,45 @@ function getExperienceYears(worker){
         worker.mechanicExperience ||
         worker.electricExperience ||
         "উল্লেখ নেই";
+}
+
+function valueText(value){
+ if(Array.isArray(value)) return value.join("、 ");
+ if(value===null||value===undefined) return "";
+ if(typeof value==="object") return "";
+ return String(value);
+}
+
+function addPanel(parent,title,content){
+ const panel=document.createElement("section");
+ panel.className="panel";
+
+ addLine(panel,title,"panel-heading");
+
+ const body=document.createElement("div");
+ body.className="panel-body";
+
+ if(Array.isArray(content)){
+  content.forEach(item=>{
+   if(item && typeof item==="object"){
+    const entry=document.createElement("div");
+    entry.className="history-entry";
+    entry.textContent=item.text||"";
+    body.appendChild(entry);
+   }else if(item){
+    addLine(body,String(item),"history-entry");
+   }
+  });
+ }else if(content){
+  body.textContent=content;
+ }else{
+  body.classList.add("empty");
+  body.textContent="এই তথ্য এখনো দেওয়া হয়নি।";
+ }
+
+ panel.appendChild(body);
+ parent.appendChild(panel);
+ return panel;
 }
 
 function makeExperienceLink(worker){
@@ -974,11 +712,9 @@ function makeExperienceLink(worker){
   ].filter(Boolean).join("\n");
  }).filter(Boolean).join("\n\n");
 
- const profession=categories[worker.category]||"শ্রমিক";
-
  const experienceParams=new URLSearchParams({
   name:worker.name||"",
-  profession:profession,
+  profession:categories[worker.category]||"শ্রমিক",
   phone:worker.phone||"",
   village:worker.village||"",
   thana:worker.upazila||"",
@@ -998,7 +734,7 @@ function showWorker(worker){
  const card=document.createElement("article");
  card.className="worker";
 
- /* পরিচয় ও ছবি */
+ /* উপরের পরিচিতি অংশ */
  const top=document.createElement("div");
  top.className="profile-top";
 
@@ -1037,6 +773,22 @@ function showWorker(worker){
  profession.textContent=categories[worker.category]||"শ্রমিক";
  identity.appendChild(profession);
 
+ if(worker.phone){
+  addLine(identity,"ফোন: "+worker.phone,"info-line");
+ }
+
+ if(worker.village){
+  addLine(identity,"গ্রাম: "+worker.village,"info-line");
+ }
+
+ if(worker.upazila){
+  addLine(identity,"থানা: "+worker.upazila,"info-line");
+ }
+
+ if(worker.district){
+  addLine(identity,"জেলা: "+worker.district,"info-line");
+ }
+
  const approved=document.createElement("span");
  approved.className="approved";
  approved.textContent="✓ অনুমোদিত শ্রমিক";
@@ -1058,11 +810,11 @@ function showWorker(worker){
  top.appendChild(total);
  card.appendChild(top);
 
- /* বিস্তারিত তথ্য */
+ /* নিচের বিস্তারিত অংশ */
  const info=document.createElement("div");
  info.className="worker-info";
 
- addLine(info,"ঠিকানা","info-title");
+ addLine(info,"ঠিকানা","address-title");
 
  const address=document.createElement("div");
  address.className="address-lines";
@@ -1072,13 +824,11 @@ function showWorker(worker){
   "গ্রাম: "+(worker.village||"তথ্য দেওয়া হয়নি"),
   "address-item"
  );
-
  addLine(
   address,
   "থানা: "+(worker.upazila||"তথ্য দেওয়া হয়নি"),
   "address-item"
  );
-
  addLine(
   address,
   "জেলা: "+(worker.district||"তথ্য দেওয়া হয়নি"),
@@ -1097,105 +847,91 @@ function showWorker(worker){
   (worker.wage?worker.wage+" টাকা":"আলোচনা সাপেক্ষে");
  info.appendChild(wage);
 
- /* দক্ষতা ও অভিজ্ঞতা */
- const skillLines=[];
+ /* ১. দক্ষতা ও বিশেষ পারদর্শিতা */
+ const skills=[];
+ const skillText=getSkillsText(worker);
 
- if(worker.skills){
-  skillLines.push("নির্বাচিত কাজের দক্ষতা: "+getSkillsText(worker));
- }
+ if(skillText) skills.push("নির্বাচিত দক্ষতা: "+skillText);
+ if(worker.electricLevel) skills.push("ইলেকট্রিক কাজের স্তর: "+worker.electricLevel);
+ if(worker.mechanicType) skills.push("মেকানিকের ধরন: "+worker.mechanicType);
+ if(worker.specialSkills) skills.push("বিশেষ দক্ষতা: "+valueText(worker.specialSkills));
+ if(worker.otherSkills) skills.push("অন্যান্য দক্ষতা: "+valueText(worker.otherSkills));
 
- if(worker.details){
-  skillLines.push("কাজের বিস্তারিত: "+worker.details);
- }
-
- if(worker.availability){
-  skillLines.push("কাজের প্রাপ্যতা: "+worker.availability);
- }
-
- if(worker.electricLevel){
-  skillLines.push("ইলেকট্রিক কাজের স্তর: "+worker.electricLevel);
- }
-
- if(worker.electricExperience){
-  skillLines.push("ইলেকট্রিক অভিজ্ঞতা: "+worker.electricExperience);
- }
-
- if(worker.mechanicType){
-  skillLines.push("মেকানিকের ধরন: "+worker.mechanicType);
- }
-
- if(worker.mechanicExperience){
-  skillLines.push("মেকানিক অভিজ্ঞতা: "+worker.mechanicExperience);
- }
-
- if(skillLines.length){
-  const skillBox=document.createElement("section");
-  skillBox.className="status-box";
-
-  addLine(skillBox,"দক্ষতা ও কাজের অভিজ্ঞতা","status-heading");
-
-  skillLines.forEach(line=>{
-   addLine(skillBox,line,"history-entry");
-  });
-
-  info.appendChild(skillBox);
- }
-
- /* কাজের ইতিহাস */
+ /* ২. পূর্বের কাজের বিবরণ */
  const history=Array.isArray(worker.publicWorkHistory)
   ?worker.publicWorkHistory
   :[];
 
- const historyBox=document.createElement("section");
- historyBox.className="status-box";
+ const historyItems=history.slice().reverse().map(job=>{
+  const parts=[
+   job.jobDetails?"কাজের বিবরণ: "+job.jobDetails:"",
+   job.category?"কাজের ধরন: "+(categories[job.category]||job.category):"",
+   job.startDate?"শুরুর তারিখ: "+job.startDate:"",
+   job.completedDate?"শেষের তারিখ: "+job.completedDate:"",
+   job.wage?"মজুরি: "+job.wage+" টাকা":""
+  ].filter(Boolean);
 
- addLine(
-  historyBox,
-  "কাজ সম্পন্ন ও কাজের ইতিহাস",
-  "status-heading"
+  return {text:parts.join("\n")};
+ });
+
+ /* ৩. কাজের অভিজ্ঞতার বিস্তারিত */
+ const experienceDetails=[];
+
+ experienceDetails.push(
+  "মোট কাজের অভিজ্ঞতা: "+getExperienceYears(worker)
  );
 
- if(history.length){
-  history.slice().reverse().forEach(job=>{
-   const parts=[
-    "✓ কাজ সম্পন্ন",
-    job.jobDetails?"কাজ: "+job.jobDetails:"",
-    job.category?"পেশা: "+(categories[job.category]||job.category):"",
-    job.startDate?"শুরুর তারিখ: "+job.startDate:"",
-    job.completedDate?"সম্পন্নের তারিখ: "+job.completedDate:"",
-    job.wage?"মজুরি: "+job.wage+" টাকা":""
-   ].filter(Boolean);
+ if(worker.details) experienceDetails.push("কাজের বিস্তারিত: "+worker.details);
+ if(worker.availability) experienceDetails.push("কাজের প্রাপ্যতা: "+worker.availability);
+ if(worker.electricExperience) experienceDetails.push("ইলেকট্রিক অভিজ্ঞতা: "+worker.electricExperience);
+ if(worker.mechanicExperience) experienceDetails.push("মেকানিক অভিজ্ঞতা: "+worker.mechanicExperience);
+ if(worker.workExperience) experienceDetails.push("কাজের অভিজ্ঞতা: "+valueText(worker.workExperience));
 
-   addLine(historyBox,parts.join("\n"),"history-entry");
-  });
- }else{
-  addLine(
-   historyBox,
-   "এখনো কোনো কাজের ইতিহাস প্রকাশ করা হয়নি।",
-   "history-entry"
-  );
- }
+ /* ৪. অতিরিক্ত যোগ্যতা */
+ const extraQualifications=[];
+ const qualificationFields=[
+  ["যোগ্যতা",worker.qualification],
+  ["অতিরিক্ত যোগ্যতা",worker.extraQualification],
+  ["প্রশিক্ষণ",worker.training],
+  ["সনদ",worker.certificate],
+  ["অন্যান্য তথ্য",worker.additionalQualification]
+ ];
 
- info.appendChild(historyBox);
+ qualificationFields.forEach(([label,value])=>{
+  if(value) extraQualifications.push(label+": "+valueText(value));
+ });
 
- /* অতিরিক্ত যোগ্যতা */
- const qualification=worker.qualification||worker.extraQualification;
+ /* চারটি প্যানেল একসঙ্গে */
+ const grid=document.createElement("div");
+ grid.className="details-grid";
 
- if(qualification){
-  const qualificationBox=document.createElement("section");
-  qualificationBox.className="status-box";
+ addPanel(
+  grid,
+  "দক্ষতা ও বিশেষ পারদর্শিতা",
+  skills.join("\n") 
+ );
 
-  addLine(
-   qualificationBox,
-   "অতিরিক্ত যোগ্যতা",
-   "status-heading"
-  );
+ addPanel(
+  grid,
+  "পূর্বের কাজের বিবরণ",
+  historyItems
+ );
 
-  addLine(qualificationBox,qualification,"history-entry");
-  info.appendChild(qualificationBox);
- }
+ addPanel(
+  grid,
+  "কাজের অভিজ্ঞতার বিস্তারিত",
+  experienceDetails.join("\n")
+ );
 
- /* ফোন ও WhatsApp */
+ addPanel(
+  grid,
+  "অতিরিক্ত যোগ্যতা",
+  extraQualifications.join("\n")
+ );
+
+ info.appendChild(grid);
+
+ /* ফোন ও WhatsApp: শ্রমিকের সম্মতি থাকলেই দেখাবে */
  if(worker.publicConsent===true &&
     typeof worker.phone==="string" &&
     /^01[3-9][0-9]{8}$/.test(worker.phone)){
@@ -1223,7 +959,7 @@ function showWorker(worker){
   info.appendChild(buttons);
  }
 
- /* নতুন অভিজ্ঞতা পেজে যাওয়ার লিংক */
+ /* সম্পূর্ণ অভিজ্ঞতার পেজ */
  const detailsLink=document.createElement("a");
  detailsLink.className="details-button";
  detailsLink.href=makeExperienceLink(worker);

@@ -523,10 +523,7 @@ function getSkillsText(worker){
 }
 
 function getExperienceYears(worker){
- return worker.years||
-  worker.totalExperience||
-  worker.experienceYears||
-  "উল্লেখ নেই";
+ return worker.years || worker.totalExperience || worker.experienceYears || worker.mechanicExperience || worker.electricExperience || "উল্লেখ নেই"
 }
 
 function makeExperienceLink(worker){

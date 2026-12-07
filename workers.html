@@ -338,134 +338,415 @@ header p{margin:7px 0 0}
  overflow-wrap:anywhere;
 }
 
+/* ===== শ্রমিকের সম্পূর্ণ প্রোফাইল ডিজাইন ===== */
+
 .divider{
  border:0;
  border-top:1px solid #e4e9e5;
  margin:14px 0;
 }
 
-.wage{
- background:#e8f7ed;
- color:#087a45;
- font-size:19px;
- font-weight:bold;
- padding:10px 12px;
+.worker{
+ background:#fff;
+ border:1px solid #dce9df;
+ border-radius:14px;
+ padding:16px;
+ margin:16px 0;
+ box-shadow:0 4px 14px rgba(0,0,0,.07);
+ color:#183b29;
+}
+
+.profile-card{
+ display:grid;
+ grid-template-columns:150px minmax(0,1fr) 155px;
+ align-items:center;
+ gap:15px;
+ background:#fff;
+ border:1px solid #dce9df;
+ border-radius:14px;
+ padding:17px;
+}
+
+.photo-area{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.worker-photo,
+.photo-placeholder{
+ width:130px;
+ height:130px;
  border-radius:12px;
- margin:12px 0;
+ object-fit:cover;
+ border:2px solid #d8eadc;
+ background:#edf5ef;
+}
+
+.photo-placeholder{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:42px;
+ color:#087a45;
+ font-weight:bold;
+}
+
+.identity{
+ min-width:0;
+}
+
+.worker-name{
+ font-size:23px;
+ font-weight:700;
+ color:#145b35;
+ margin:0 0 5px;
+ overflow-wrap:anywhere;
+}
+
+.profession{
+ display:inline-block;
+ color:#087a45;
+ font-size:14px;
+ font-weight:700;
+ margin-bottom:9px;
+}
+
+.info-line{
+ display:flex;
+ flex-wrap:wrap;
+ gap:5px 12px;
+ margin:5px 0;
+ font-size:13px;
+ color:#405b49;
+ overflow-wrap:anywhere;
+}
+
+.approved{
+ display:inline-block;
+ margin-top:7px;
+ padding:5px 10px;
+ border-radius:20px;
+ background:#e5f5e9;
+ color:#087a45;
+ font-size:12px;
+ font-weight:700;
+}
+
+.experience-total{
+ text-align:center;
+ border-left:1px solid #e1e9e2;
+ padding:10px 5px;
+}
+
+.experience-total .number{
+ display:block;
+ font-size:38px;
+ font-weight:800;
+ color:#087a45;
+ line-height:1.2;
+}
+
+.experience-total .label{
+ display:block;
+ font-size:13px;
+ color:#52675a;
+ margin-top:5px;
+}
+
+.worker-info{
+ margin-top:15px;
+}
+
+.info-title{
+ font-size:16px;
+ font-weight:700;
+ color:#17643a;
+ margin:12px 0 8px;
+}
+
+.address-lines{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+}
+
+.address-item{
+ background:#f5faf6;
+ border:1px solid #e3eee5;
+ border-radius:8px;
+ padding:9px;
+ font-size:13px;
+ overflow-wrap:anywhere;
+}
+
+.wage{
+ margin-top:10px;
+ padding:10px;
+ background:#f0f8f1;
+ border-radius:8px;
+ color:#17643a;
+ font-weight:700;
 }
 
 .status-box{
- background:white;
- border:1px solid #dcebe0;
+ background:#f7fbf8;
+ border:1px solid #e0ece2;
  border-radius:10px;
- padding:0;
- margin:15px 0;
- box-shadow:0 3px 10px #00000008;
- overflow:hidden;
+ padding:12px;
+ margin-top:10px;
 }
 
 .status-heading{
- background:linear-gradient(100deg,#087a45,#15965a);
- color:white;
- padding:11px 14px;
  font-size:15px;
- font-weight:bold;
- margin:0;
+ font-weight:700;
+ color:#17643a;
+ margin-bottom:8px;
 }
 
 .history-entry{
- background:white;
- border-radius:0;
- padding:10px 14px;
- margin:0;
+ padding:10px;
+ margin:8px 0;
+ background:#fff;
+ border:1px solid #e1eae3;
+ border-radius:8px;
+ font-size:13px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+
+.details-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+ margin-top:16px;
+}
+
+.panel{
+ border:1px solid #dce9df;
+ border-radius:10px;
+ overflow:hidden;
+ background:#fff;
+ min-width:0;
+}
+
+.panel-heading{
+ padding:11px 12px;
+ background:linear-gradient(120deg,#087a45,#239653);
+ color:#fff;
+ font-size:14px;
+ font-weight:700;
+}
+
+.panel-body{
+ padding:13px;
+ min-height:105px;
+ color:#354d3d;
  font-size:13px;
  line-height:1.8;
  white-space:pre-line;
  overflow-wrap:anywhere;
- border-bottom:1px solid #edf3ee;
 }
 
 .contact-buttons{
  display:flex;
- justify-content:center;
- gap:12px;
- margin:15px 0 18px;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:16px;
 }
 
 .contact-button{
- flex:1;
- max-width:250px;
- display:flex;
- justify-content:center;
+ display:inline-flex;
  align-items:center;
- color:white;
+ justify-content:center;
+ flex:1;
+ min-width:120px;
+ padding:11px 14px;
+ border:0;
+ border-radius:8px;
+ color:#fff;
  text-decoration:none;
- padding:12px 10px;
- border-radius:9px;
  font-size:14px;
- font-weight:bold;
+ font-weight:700;
+ text-align:center;
 }
 
-.call{background:#087a45}
-.whatsapp{background:#20a85a}
+.call{
+ background:#087a45;
+}
+
+.whatsapp{
+ background:#159b55;
+}
 
 .details-button{
  display:block;
  width:100%;
- margin-top:13px;
- padding:13px 8px;
- border:0;
- border-radius:10px;
- background:#e5f5e9;
+ margin-top:12px;
+ padding:11px;
+ border:1px solid #087a45;
+ border-radius:8px;
+ background:#fff;
  color:#087a45;
- font-size:15px;
- font-weight:bold;
  text-align:center;
  text-decoration:none;
- cursor:pointer;
+ font-size:14px;
+ font-weight:700;
 }
 
+.back-area{
+ margin-top:15px;
+ text-align:center;
+}
+
+.back-button{
+ display:inline-block;
+ padding:10px 18px;
+ border-radius:8px;
+ background:#087a45;
+ color:#fff;
+ text-decoration:none;
+}
+
+/* ===== মোবাইল স্ক্রিন ===== */
+
 @media(max-width:600px){
- .worker{padding:10px 7px;border-radius:11px}
- .profile-top{
-  grid-template-columns:92px minmax(0,1fr) 83px;
-  gap:8px;
+
+ .worker{
+  padding:9px;
+  margin:12px 0;
  }
- .avatar{
-  width:82px;
-  height:90px;
+
+ .profile-card{
+  grid-template-columns:82px minmax(0,1fr) 76px;
+  gap:7px;
+  padding:9px;
+ }
+
+ .worker-photo,
+ .photo-placeholder{
+  width:78px;
+  height:86px;
   border-radius:9px;
-  font-size:34px;
  }
- .worker h3{font-size:16px;margin-bottom:5px}
- .profession{font-size:10px;padding:4px 7px;margin-bottom:5px}
- .approved{font-size:9px}
- .experience-total{padding:7px 2px 7px 6px}
- .experience-total strong{font-size:27px}
- .experience-total span{font-size:9px}
- .worker-info{padding-top:12px}
- .address-lines{gap:5px}
- .address-item{font-size:10px;padding:6px 4px}
- .info-title{font-size:15px}
- .wage{font-size:15px}
- .status-heading{font-size:11px;padding:9px 8px}
- .history-entry{font-size:10px;padding:9px 8px}
- .contact-buttons{gap:8px}
- .contact-button{font-size:12px;padding:11px 5px}
- .details-button{font-size:12px}
+
+ .photo-placeholder{
+  font-size:27px;
+ }
+
+ .worker-name{
+  font-size:16px;
+  margin-bottom:3px;
+ }
+
+ .profession{
+  font-size:11px;
+  margin-bottom:5px;
+ }
+
+ .info-line{
+  font-size:10px;
+  gap:3px 6px;
+  margin:3px 0;
+ }
+
+ .approved{
+  font-size:9px;
+  padding:4px 6px;
+ }
+
+ .experience-total{
+  padding:5px 2px;
+ }
+
+ .experience-total .number{
+  font-size:27px;
+ }
+
+ .experience-total .label{
+  font-size:10px;
+ }
+
+ .address-lines{
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+ }
+
+ .address-item{
+  padding:7px;
+  font-size:11px;
+ }
+
+ .details-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:10px;
+ }
+
+ .panel-heading{
+  padding:8px 7px;
+  font-size:11px;
+ }
+
+ .panel-body{
+  padding:8px;
+  min-height:90px;
+  font-size:11px;
+  line-height:1.6;
+ }
+
+ .contact-buttons{
+  gap:7px;
+ }
+
+ .contact-button{
+  min-width:100px;
+  padding:10px 7px;
+  font-size:12px;
+ }
+
+ .details-button{
+  padding:10px;
+  font-size:12px;
+ }
+
+ .info-title,
+ .status-heading{
+  font-size:13px;
+ }
+
+ .history-entry{
+  padding:8px;
+  font-size:11px;
+ }
 }
 
 @media(max-width:340px){
- .profile-top{
-  grid-template-columns:65px minmax(0,1fr) 60px;
-  gap:6px;
-  padding:0;
+ .profile-card{
+  grid-template-columns:68px minmax(0,1fr) 62px;
+  gap:5px;
+  padding:7px;
  }
- .avatar{width:64px;height:64px}
- .worker h3{font-size:15px}
- .profession{font-size:12px}
- .experience-total strong{font-size:16px}
-}
+
+ .worker-photo,
+ .photo-placeholder{
+  width:64px;
+  height:72px;
+ }
+
+ .worker-name{
+  font-size:14px;
+ }
+
+ .experience-total .number{
+  font-size:23px;
+ }
+
+ .experience-total .label{
+  font-size:9px;
+ }
+
+
 
 
 

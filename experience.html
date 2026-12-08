@@ -362,31 +362,30 @@ footer p{margin:3px 0}
   </div>
 
   <div class="identity">
-   <h2 class="worker-name" id="workerName">মোঃ আব্দুল করিম</h2>
-   <span class="profession" id="workerProfession">কৃষিশ্রমিক</span>
-   <p class="info-line"><strong>ফোন:</strong> <span id="workerPhone">01712-345678</span></p>
-   <p class="info-line"><strong>গ্রাম:</strong> <span id="workerVillage">গিয়াস আটলিয়া</span></p>
-   <p class="info-line"><strong>থানা:</strong> <span id="workerThana">তেরখাদা</span></p>
-   <p class="info-line"><strong>জেলা:</strong> <span id="workerDistrict">খুলনা</span></p>
+   <h2 class="worker-name" id="workerName">তথ্য পাওয়া যায়নি</h2>
+   <span class="profession" id="workerProfession">পেশার তথ্য নেই</span>
+   <p class="info-line"><strong>ফোন:</strong> <span id="workerPhone">তথ্য দেওয়া হয়নি</span></p>
+   <p class="info-line"><strong>গ্রাম:</strong> <span id="workerVillage">তথ্য দেওয়া হয়নি</span></p>
+   <p class="info-line"><strong>থানা:</strong> <span id="workerThana">তথ্য দেওয়া হয়নি</span></p>
+   <p class="info-line"><strong>জেলা:</strong> <span id="workerDistrict">তথ্য দেওয়া হয়নি</span></p>
    <span class="approved">✓ শ্রমিক প্রোফাইল</span>
   </div>
 
   <div class="experience-total">
-   <span class="number" id="totalExperience">৫</span>
+   <span class="number" id="totalExperience">উল্লেখ নেই</span>
    <span class="label">বছর মোট<br>কাজের অভিজ্ঞতা</span>
   </div>
 
  </section>
 
  <!-- ফোন ও WhatsApp যোগাযোগ -->
- <div class="contact-buttons">
-  <a class="call-button" id="callButton" href="tel:01712345678">
+ <div class="contact-buttons" id="contactButtons" style="display:none">
+  <a class="call-button" id="callButton" href="#">
    ☎ ফোন করুন
   </a>
 
   <a class="whatsapp-button" id="whatsappButton"
-     href="https://wa.me/8801712345678"
-     target="_blank" rel="noopener">
+     href="#" target="_blank" rel="noopener">
    WhatsApp
   </a>
  </div>
@@ -396,32 +395,22 @@ footer p{margin:3px 0}
 
   <div class="panel">
    <div class="panel-heading">দক্ষতা ও বিশেষ পারদর্শিতা</div>
-   <div class="panel-body" id="workerSkills">ধান রোপণ
-ধান কাটা
-ধান মাড়াই
-জমি প্রস্তুত
-অন্যান্য কৃষিকাজ</div>
+   <div class="panel-body" id="workerSkills">তথ্য দেওয়া হয়নি</div>
   </div>
 
   <div class="panel">
    <div class="panel-heading">পূর্বের কাজের বিবরণ</div>
-   <div class="panel-body" id="workHistory">২০১৯–২০২৪
-বিভিন্ন এলাকায় কৃষিকাজের অভিজ্ঞতা
-মৌসুমি ও দৈনিক ভিত্তিতে কাজ</div>
+   <div class="panel-body" id="workHistory">তথ্য দেওয়া হয়নি</div>
   </div>
 
   <div class="panel">
    <div class="panel-heading">কাজের অভিজ্ঞতার বিস্তারিত</div>
-   <div class="panel-body" id="experienceDetails">দীর্ঘদিন ধরে কৃষিকাজের সঙ্গে যুক্ত।
-নিয়মিত ও দায়িত্বশীলভাবে কাজ করেন।
-মজুরি: আলোচনা সাপেক্ষে</div>
+   <div class="panel-body" id="experienceDetails">তথ্য দেওয়া হয়নি</div>
   </div>
 
   <div class="panel">
    <div class="panel-heading">অতিরিক্ত যোগ্যতা</div>
-   <div class="panel-body" id="extraQualification">সময়মতো কাজে উপস্থিত থাকেন।
-দলগতভাবে কাজ করতে সক্ষম।
-নতুন কাজ শিখতে আগ্রহী।</div>
+   <div class="panel-body" id="extraQualification">তথ্য দেওয়া হয়নি</div>
   </div>
 
  </section>
@@ -443,28 +432,33 @@ footer p{margin:3px 0}
 </div>
 
 <script>
-// URL থেকে শ্রমিকের তথ্য নেওয়ার ব্যবস্থা
+// URL থেকে শ্রমিকের তথ্য নেওয়া
 const params = new URLSearchParams(window.location.search);
 
 function setText(id, key){
  const value = params.get(key);
- if(value){
-  document.getElementById(id).textContent = value;
+ const element = document.getElementById(id);
+
+ if(value && value.trim() !== ""){
+  element.textContent = value;
  }
 }
 
+// শ্রমিকের পরিচয়
 setText("workerName","name");
 setText("workerProfession","profession");
 setText("workerPhone","phone");
 setText("workerVillage","village");
-setText("workerThana","thana");
+setText("workerDistrict","district");
 
-if(params.get("upazila")){
- document.getElementById("workerThana").textContent =
-  params.get("upazila");
+// থানা অথবা উপজেলা
+const thana = params.get("upazila") || params.get("thana");
+
+if(thana && thana.trim() !== ""){
+ document.getElementById("workerThana").textContent = thana;
 }
 
-setText("workerDistrict","district");
+// অভিজ্ঞতা ও অন্যান্য তথ্য
 setText("totalExperience","years");
 setText("workerSkills","skills");
 setText("workHistory","history");
@@ -473,28 +467,49 @@ setText("extraQualification","qualification");
 
 // শ্রমিকের ছবি
 const photoURL = params.get("photo");
+
 if(photoURL){
  const photo = document.getElementById("workerPhoto");
- photo.src = photoURL;
+ const placeholder = document.getElementById("photoPlaceholder");
+
  photo.onload = function(){
   photo.style.display = "block";
-  document.getElementById("photoPlaceholder").style.display = "none";
+  placeholder.style.display = "none";
  };
+
+ photo.onerror = function(){
+  photo.style.display = "none";
+  placeholder.style.display = "grid";
+ };
+
+ photo.src = photoURL;
 }
 
-// ফোন ও WhatsApp নম্বর
-const phone = params.get("phone") || "01712-345678";
+// ফোন নম্বর থেকে কল ও WhatsApp লিংক তৈরি
+const phone = params.get("phone") || "";
 const cleanPhone = phone.replace(/\D/g, "");
 
-const whatsappNumber = cleanPhone.startsWith("880")
- ? cleanPhone
- : "88" + cleanPhone.replace(/^0/, "");
+let whatsappNumber = "";
 
-document.getElementById("callButton").href =
- "tel:" + cleanPhone;
+if(cleanPhone.startsWith("8801") && cleanPhone.length === 13){
+ whatsappNumber = cleanPhone;
+}
+else if(cleanPhone.startsWith("01") && cleanPhone.length === 11){
+ whatsappNumber = "88" + cleanPhone;
+}
+else if(cleanPhone.startsWith("1") && cleanPhone.length === 10){
+ whatsappNumber = "880" + cleanPhone;
+}
 
-document.getElementById("whatsappButton").href =
- "https://wa.me/" + whatsappNumber;
+if(whatsappNumber){
+ document.getElementById("contactButtons").style.display = "flex";
+
+ document.getElementById("callButton").href =
+  "tel:+" + whatsappNumber;
+
+ document.getElementById("whatsappButton").href =
+  "https://wa.me/" + whatsappNumber;
+}
 </script>
 
 </body>

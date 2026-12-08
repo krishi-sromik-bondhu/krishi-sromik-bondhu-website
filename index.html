@@ -13,20 +13,8 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f4f8f5;color:#24352b;line-height:1.6}
 header{background:#087a45;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.logo{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:23px;
-  font-weight:bold;
-}
-.logo img{
-  width:48px;
-  height:48px;
-  object-fit:contain;
-  border-radius:50%;
-  background:white;
-}
+.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:bold}
+.logo img{width:48px;height:48px;object-fit:contain;border-radius:50%;background:white}
 nav{display:flex;gap:15px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-weight:bold}
 .hero{background:linear-gradient(135deg,#087a45,#19a568);color:white;text-align:center;padding:55px 18px}
@@ -48,9 +36,10 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ccd8cf;border-ra
 textarea{min-height:90px;resize:vertical}
 .panel{display:none;background:#f1f8f3;border:1px solid #d5e8da;padding:15px;border-radius:9px;margin:12px 0}
 .panel h3{margin-top:0;color:#087a45}
+.skill-heading{color:#087a45;font-size:16px;margin:16px 0 8px}
 .check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
 .check-item{display:flex;align-items:center;gap:8px;background:white;padding:8px;border-radius:6px}
-.check-item input{width:auto}
+.check-item input{width:auto;flex-shrink:0}
 .check-item label{margin:0;font-weight:normal}
 .note{font-size:14px;color:#59665d}
 .warning{background:#fff6dc;border-left:4px solid #e5ad22;padding:13px;border-radius:6px;margin:15px 0}
@@ -196,10 +185,10 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
     </div>
 
     <div class="panel" id="electricPanel">
-      <h3>ইলেকট্রিশিয়ানের দক্ষতার স্তর *</h3>
+      <h3>ইলেকট্রিশিয়ানের দক্ষতা নির্বাচন করুন *</h3>
       <div class="field">
-        <label for="electricLevel">দক্ষতার স্তর</label>
-        <select id="electricLevel">
+        <label for="electricLevel">দক্ষতার স্তর *</label>
+        <select id="electricLevel" required>
           <option value="">নির্বাচন করুন</option>
           <option value="প্রশিক্ষিত">প্রশিক্ষিত</option>
           <option value="অভিজ্ঞ">অভিজ্ঞ</option>
@@ -219,13 +208,31 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
           <option value="৫ বছরের বেশি">৫ বছরের বেশি</option>
         </select>
       </div>
+
+      <h4 class="skill-heading">বৈদ্যুতিক কাজের দক্ষতা বাছাই করুন *</h4>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" name="skill" value="বাড়ির বৈদ্যুতিক ওয়্যারিং"><label>বাড়ির বৈদ্যুতিক ওয়্যারিং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="কনসিলড পাইপ ওয়্যারিং"><label>কনসিলড পাইপ ওয়্যারিং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="সারফেস কনডুইট পাইপ ওয়্যারিং"><label>সারফেস কনডুইট পাইপ ওয়্যারিং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ছাদে বৈদ্যুতিক পাইপ বসানো"><label>ছাদে বৈদ্যুতিক পাইপ বসানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="দেয়ালের ভেতরে বৈদ্যুতিক পাইপ বসানো"><label>দেয়ালের ভেতরে বৈদ্যুতিক পাইপ বসানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="PVC পাইপ ও ফিটিংস স্থাপন"><label>PVC পাইপ ও ফিটিংস স্থাপন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="বৈদ্যুতিক তার টানা"><label>বৈদ্যুতিক তার টানা</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="সুইচ ও সকেট বোর্ড স্থাপন"><label>সুইচ ও সকেট বোর্ড স্থাপন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="জংশন বক্স স্থাপন"><label>জংশন বক্স স্থাপন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="লাইট ও ফ্যান সংযোগ"><label>লাইট ও ফ্যান সংযোগ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="MCB ও DB বোর্ড স্থাপন"><label>MCB ও DB বোর্ড স্থাপন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="বৈদ্যুতিক লাইন পরীক্ষা ও রক্ষণাবেক্ষণ"><label>বৈদ্যুতিক লাইন পরীক্ষা ও রক্ষণাবেক্ষণ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="অন্যান্য বৈদ্যুতিক কাজ"><label>অন্যান্য বৈদ্যুতিক কাজ</label></div>
+      </div>
+      <p class="note">নিরাপত্তার জন্য বৈদ্যুতিক কাজ প্রশিক্ষিত ও যোগ্য ব্যক্তির মাধ্যমে করাতে হবে।</p>
     </div>
 
     <div class="panel" id="mechanicPanel">
-      <h3>মেকানিকের কাজের ধরন *</h3>
+      <h3>মোটর মেকানিকের কাজের ধরন *</h3>
       <div class="field">
-        <label for="mechanicType">কোন কাজ করেন?</label>
-        <select id="mechanicType">
+        <label for="mechanicType">কোন ধরনের কাজ করেন? *</label>
+        <select id="mechanicType" required>
           <option value="">নির্বাচন করুন</option>
           <option value="মোটরসাইকেল">মোটরসাইকেল</option>
           <option value="গাড়ি">গাড়ি</option>
@@ -247,47 +254,159 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
           <option value="৫ বছরের বেশি">৫ বছরের বেশি</option>
         </select>
       </div>
+
+      <h4 class="skill-heading">মেরামত ও সার্ভিসিংয়ের দক্ষতা বাছাই করুন *</h4>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" name="skill" value="ইঞ্জিন মেরামত"><label>ইঞ্জিন মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ব্রেক মেরামত"><label>ব্রেক মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="বৈদ্যুতিক সমস্যা সমাধান"><label>বৈদ্যুতিক সমস্যা সমাধান</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পাম্প ও মোটর মেরামত"><label>পাম্প ও মোটর মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="সার্ভিসিং"><label>সার্ভিসিং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="জ্বালানি সরবরাহ ব্যবস্থার কাজ"><label>জ্বালানি সরবরাহ ব্যবস্থার কাজ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ক্লাচ মেরামত"><label>ক্লাচ মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="গিয়ার ও ট্রান্সমিশনের কাজ"><label>গিয়ার ও ট্রান্সমিশনের কাজ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="কুলিং সিস্টেমের কাজ"><label>কুলিং সিস্টেমের কাজ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ইঞ্জিন অয়েল ও লুব্রিকেশন সার্ভিস"><label>ইঞ্জিন অয়েল ও লুব্রিকেশন সার্ভিস</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="স্টিয়ারিং ও সাসপেনশন মেরামত"><label>স্টিয়ারিং ও সাসপেনশন মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ব্যাটারি সার্ভিসিং"><label>ব্যাটারি সার্ভিসিং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="স্টার্টার ও ডায়নামোর কাজ"><label>স্টার্টার ও ডায়নামোর কাজ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="লাইট ও ড্যাশবোর্ডের বৈদ্যুতিক কাজ"><label>লাইট ও ড্যাশবোর্ডের বৈদ্যুতিক কাজ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="টায়ার পরিবর্তন ও রক্ষণাবেক্ষণ"><label>টায়ার পরিবর্তন ও রক্ষণাবেক্ষণ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="নিয়মিত যানবাহন সার্ভিসিং"><label>নিয়মিত যানবাহন সার্ভিসিং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পানির পাম্প ও মোটর স্থাপন"><label>পানির পাম্প ও মোটর স্থাপন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পানির পাম্প ও মোটর সার্ভিসিং"><label>পানির পাম্প ও মোটর সার্ভিসিং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="অন্যান্য মেরামতের কাজ"><label>অন্যান্য মেরামতের কাজ</label></div>
+      </div>
     </div>
 
     <div class="panel" id="carpenterPanel">
       <h3>কাঠমিস্ত্রির দক্ষতা নির্বাচন করুন *</h3>
       <div class="check-grid">
         <div class="check-item"><input type="checkbox" name="skill" value="দরজা-জানালা তৈরি"><label>দরজা-জানালা তৈরি</label></div>
-        <div class="check-item"><input type="checkbox" name="skill" value="আসবাবপত্র তৈরি"><label>আসবাবপত্র তৈরি</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="দরজা-জানালা লাগানো"><label>দরজা-জানালা লাগানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="দরজা-জানালা মেরামত"><label>দরজা-জানালা মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="খাট তৈরি"><label>খাট তৈরি</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="টেবিল ও চেয়ার তৈরি"><label>টেবিল ও চেয়ার তৈরি</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="আলমারি তৈরি"><label>আলমারি তৈরি</label></div>
         <div class="check-item"><input type="checkbox" name="skill" value="আসবাবপত্র মেরামত"><label>আসবাবপত্র মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="কাঠের জোড়া তৈরি"><label>কাঠের জোড়া তৈরি</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="দরজার ও জানালার ফ্রেম তৈরি"><label>দরজার ও জানালার ফ্রেম তৈরি</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ক্যাবিনেট ও তাক তৈরি"><label>ক্যাবিনেট ও তাক তৈরি</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="কাঠের সিঁড়ির রেলিং তৈরি"><label>কাঠের সিঁড়ির রেলিং তৈরি</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="কাঠে নকশা ও ফিনিশিং"><label>কাঠে নকশা ও ফিনিশিং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="কাঠে বার্নিশ ও পলিশ"><label>কাঠে বার্নিশ ও পলিশ</label></div>
         <div class="check-item"><input type="checkbox" name="skill" value="অন্যান্য কাঠের কাজ"><label>অন্যান্য কাঠের কাজ</label></div>
       </div>
     </div>
 
     <div class="panel" id="masonPanel">
       <h3>রাজমিস্ত্রির দক্ষতা নির্বাচন করুন *</h3>
+
+      <h4 class="skill-heading">সাধারণ নির্মাণকাজ</h4>
       <div class="check-grid">
         <div class="check-item"><input type="checkbox" name="skill" value="ইটের গাঁথুনি"><label>ইটের গাঁথুনি</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ব্লক দিয়ে দেয়াল তৈরি"><label>ব্লক দিয়ে দেয়াল তৈরি</label></div>
         <div class="check-item"><input type="checkbox" name="skill" value="প্লাস্টার"><label>প্লাস্টার</label></div>
-        <div class="check-item"><input type="checkbox" name="skill" value="টাইলস লাগানো"><label>টাইলস লাগানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="সিমেন্ট-বালুর মিশ্রণ তৈরি"><label>সিমেন্ট-বালুর মিশ্রণ তৈরি</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="মেঝে ঢালাই"><label>মেঝে ঢালাই</label></div>
         <div class="check-item"><input type="checkbox" name="skill" value="ছাদ ঢালাইয়ের কাজ"><label>ছাদ ঢালাইয়ের কাজ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="সিঁড়ি নির্মাণ"><label>সিঁড়ি নির্মাণ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="দেয়ালের ফাটল মেরামত"><label>দেয়ালের ফাটল মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পাকা রাস্তা ও উঠান নির্মাণ"><label>পাকা রাস্তা ও উঠান নির্মাণ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পাথরের নির্মাণকাজ"><label>পাথরের নির্মাণকাজ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ওয়াটারপ্রুফিং"><label>ওয়াটারপ্রুফিং</label></div>
         <div class="check-item"><input type="checkbox" name="skill" value="অন্যান্য নির্মাণকাজ"><label>অন্যান্য নির্মাণকাজ</label></div>
+      </div>
+
+      <h4 class="skill-heading">টাইলস ও মার্বেলের কাজ</h4>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" name="skill" value="মেঝেতে টাইলস লাগানো"><label>মেঝেতে টাইলস লাগানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="দেয়ালে টাইলস লাগানো"><label>দেয়ালে টাইলস লাগানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="বাথরুমে টাইলস লাগানো"><label>বাথরুমে টাইলস লাগানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="রান্নাঘরে টাইলস লাগানো"><label>রান্নাঘরে টাইলস লাগানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="টাইলস কাটা ও মাপ অনুযায়ী বসানো"><label>টাইলস কাটা ও মাপ অনুযায়ী বসানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="টাইলসের ফাঁকে গ্রাউটিং"><label>টাইলসের ফাঁকে গ্রাউটিং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="টাইলসের ডিজাইন ও প্যাটার্ন"><label>টাইলসের ডিজাইন ও প্যাটার্ন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="মার্বেল বসানো"><label>মার্বেল বসানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="টাইলস ও মার্বেল মেরামত"><label>টাইলস ও মার্বেল মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="সিঁড়িতে টাইলস লাগানো"><label>সিঁড়িতে টাইলস লাগানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="অন্যান্য টাইলসের কাজ"><label>অন্যান্য টাইলসের কাজ</label></div>
       </div>
     </div>
 
     <div class="panel" id="plumberPanel">
       <h3>প্লাম্বারের দক্ষতা নির্বাচন করুন *</h3>
+
+      <h4 class="skill-heading">পাইপ ও পানির লাইন</h4>
       <div class="check-grid">
-        <div class="check-item"><input type="checkbox" name="skill" value="পানির পাইপ লাইন"><label>পানির পাইপ লাইন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পানির সরবরাহের পাইপ স্থাপন"><label>পানির সরবরাহের পাইপ স্থাপন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ড্রেন ও বর্জ্য পানির পাইপ স্থাপন"><label>ড্রেন ও বর্জ্য পানির পাইপ স্থাপন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পাইপ মাপা ও প্রস্তুত করা"><label>পাইপ মাপা ও প্রস্তুত করা</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পাইপ কাটা ও ফিটিং"><label>পাইপ কাটা ও ফিটিং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পাইপের জোড়া ও সংযোগ তৈরি"><label>পাইপের জোড়া ও সংযোগ তৈরি</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="গরম ও ঠান্ডা পানির লাইন স্থাপন"><label>গরম ও ঠান্ডা পানির লাইন স্থাপন</label></div>
+      </div>
+
+      <h4 class="skill-heading">বাথরুম ও রান্নাঘরের কাজ</h4>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" name="skill" value="পানির কল লাগানো"><label>পানির কল লাগানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="বেসিন স্থাপন"><label>বেসিন স্থাপন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="সিংক স্থাপন"><label>সিংক স্থাপন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="কমোড স্থাপন"><label>কমোড স্থাপন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="শাওয়ার স্থাপন"><label>শাওয়ার স্থাপন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="বাথরুমের পানির লাইন স্থাপন"><label>বাথরুমের পানির লাইন স্থাপন</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="রান্নাঘরের পানির লাইন স্থাপন"><label>রান্নাঘরের পানির লাইন স্থাপন</label></div>
+      </div>
+
+      <h4 class="skill-heading">মেরামত ও রক্ষণাবেক্ষণ</h4>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" name="skill" value="পানির পাইপের লিকেজ মেরামত"><label>পানির পাইপের লিকেজ মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ড্রেনের সমস্যা সমাধান"><label>ড্রেনের সমস্যা সমাধান</label></div>
         <div class="check-item"><input type="checkbox" name="skill" value="পানির কল মেরামত"><label>পানির কল মেরামত</label></div>
-        <div class="check-item"><input type="checkbox" name="skill" value="বাথরুমের কাজ"><label>বাথরুমের কাজ</label></div>
-        <div class="check-item"><input type="checkbox" name="skill" value="স্যানিটারি কাজ"><label>স্যানিটারি কাজ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="বেসিন ও কমোড মেরামত"><label>বেসিন ও কমোড মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পাইপের সংযোগ মেরামত"><label>পাইপের সংযোগ মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পানির লাইন পরীক্ষা"><label>পানির লাইন পরীক্ষা</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="বহুতল ভবনের প্লাম্বিং"><label>বহুতল ভবনের প্লাম্বিং</label></div>
         <div class="check-item"><input type="checkbox" name="skill" value="অন্যান্য প্লাম্বিং কাজ"><label>অন্যান্য প্লাম্বিং কাজ</label></div>
       </div>
     </div>
 
     <div class="panel" id="painterPanel">
       <h3>রংমিস্ত্রির দক্ষতা নির্বাচন করুন *</h3>
+
+      <h4 class="skill-heading">দেয়াল ও ঘরের কাজ</h4>
       <div class="check-grid">
         <div class="check-item"><input type="checkbox" name="skill" value="বাড়ির ভেতরে রং"><label>বাড়ির ভেতরে রং</label></div>
         <div class="check-item"><input type="checkbox" name="skill" value="বাড়ির বাইরে রং"><label>বাড়ির বাইরে রং</label></div>
         <div class="check-item"><input type="checkbox" name="skill" value="পুটি ও ঘষামাজা"><label>পুটি ও ঘষামাজা</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="দেয়ালে প্রাইমার লাগানো"><label>দেয়ালে প্রাইমার লাগানো</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="দেয়ালের ফাটল মেরামত"><label>দেয়ালের ফাটল মেরামত</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="পুরোনো রং তুলে নতুন রং"><label>পুরোনো রং তুলে নতুন রং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ছাদে রং"><label>ছাদে রং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="টেক্সচার ও ডিজাইন রং"><label>টেক্সচার ও ডিজাইন রং</label></div>
+      </div>
+
+      <h4 class="skill-heading">রং করার পদ্ধতি ও উপকরণ</h4>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" name="skill" value="ব্রাশ দিয়ে রং"><label>ব্রাশ দিয়ে রং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="রোলার দিয়ে রং"><label>রোলার দিয়ে রং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="স্প্রে মেশিন দিয়ে রং"><label>স্প্রে মেশিন দিয়ে রং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="এনামেল রং"><label>এনামেল রং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="ওয়েদার কোট"><label>ওয়েদার কোট</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="রঙের মিশ্রণ ও শেড তৈরি"><label>রঙের মিশ্রণ ও শেড তৈরি</label></div>
+      </div>
+
+      <h4 class="skill-heading">কাঠ ও ধাতুর কাজ</h4>
+      <div class="check-grid">
         <div class="check-item"><input type="checkbox" name="skill" value="কাঠে রং"><label>কাঠে রং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="দরজা-জানালায় রং"><label>দরজা-জানালায় রং</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="কাঠে বার্নিশ ও পলিশ"><label>কাঠে বার্নিশ ও পলিশ</label></div>
+        <div class="check-item"><input type="checkbox" name="skill" value="লোহার গেট ও গ্রিলে রং"><label>লোহার গেট ও গ্রিলে রং</label></div>
+      </div>
+
+      <h4 class="skill-heading">অন্যান্য কাজ</h4>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" name="skill" value="রংয়ের কাজের মাপ ও খরচের হিসাব"><label>রংয়ের কাজের মাপ ও খরচের হিসাব</label></div>
         <div class="check-item"><input type="checkbox" name="skill" value="অন্যান্য রংয়ের কাজ"><label>অন্যান্য রংয়ের কাজ</label></div>
       </div>
     </div>
@@ -427,21 +546,24 @@ function updateWorkPanel() {
 workType.addEventListener("change", updateWorkPanel);
 
 function getSelectedSkills(category) {
-  if (category === "electric") {
-    const value = document.getElementById("electricLevel").value;
-    return value ? [value] : [];
-  }
-
-  if (category === "mechanic") {
-    const value = document.getElementById("mechanicType").value;
-    return value ? [value] : [];
-  }
-
   const panel = panels[category];
   if (!panel) return [];
 
-  return Array.from(panel.querySelectorAll('input[name="skill"]:checked'))
-    .map(input => input.value);
+  const selectedCheckboxes = Array.from(
+    panel.querySelectorAll('input[name="skill"]:checked')
+  ).map(input => input.value);
+
+  if (category === "electric") {
+    const level = document.getElementById("electricLevel").value;
+    return level ? [level, ...selectedCheckboxes] : selectedCheckboxes;
+  }
+
+  if (category === "mechanic") {
+    const type = document.getElementById("mechanicType").value;
+    return type ? [type, ...selectedCheckboxes] : selectedCheckboxes;
+  }
+
+  return selectedCheckboxes;
 }
 
 document.getElementById("photo").addEventListener("change", function() {
@@ -588,7 +710,6 @@ async function uploadProfilePhoto(file) {
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  /* ছবি বাধ্যতামূলক */
   const photoFile = document.getElementById("photo").files[0];
 
   if (!photoFile) {
@@ -631,7 +752,6 @@ form.addEventListener("submit", async function(event) {
     const userCredential = await signInAnonymously(auth);
     const user = userCredential.user;
 
-    /* নির্বাচিত ছবি আপলোড */
     const photoURL = await uploadProfilePhoto(photoFile);
 
     const workerData = {

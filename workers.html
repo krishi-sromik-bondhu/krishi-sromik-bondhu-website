@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -549,7 +550,7 @@ header p{margin:7px 0 0}
   <input
    type="search"
    id="searchInput"
-   placeholder="নাম লিখুন, কাজের ধরন লিখুন"
+   placeholder="নাম, পেশা বা দক্ষতা লিখুন"
    autocomplete="off"
   >
   <button
@@ -751,23 +752,45 @@ function updateVillageOptions(){
 }
 
 
-function findCategoryFromSearch(text){
+/* বাংলা ও ইংরেজি অক্ষর ছোট হাতের করে সার্চ */
 
- const value=text.toLowerCase().trim();
+function normalizeSearch(value){
 
- if(!value) return null;
+ return String(value||"")
+  .toLowerCase()
+  .trim()
+  .replace(/\s+/g," ");
+}
 
- for(const [key,name] of Object.entries(categories)){
 
-  if(
-   name.toLowerCase().includes(value)||
-   value.includes(name.toLowerCase())
-  ){
-   return key;
-  }
- }
+/* নাম, পেশা, দক্ষতা ও অন্যান্য তথ্য একসঙ্গে খোঁজা */
 
- return null;
+function getWorkerSearchText(worker){
+
+ const values=[
+
+  worker.name,
+  categories[worker.category],
+  worker.category,
+  worker.district,
+  worker.upazila,
+  worker.village,
+  getSkillsText(worker),
+  worker.electricLevel,
+  worker.mechanicType,
+  worker.specialSkills,
+  worker.otherSkills,
+  worker.details,
+  worker.qualification,
+  worker.extraQualification,
+  worker.training,
+  worker.certificate
+
+ ];
+
+ return normalizeSearch(
+  values.map(valueText).join(" ")
+ );
 }
 
 
@@ -962,8 +985,6 @@ function showWorker(worker){
  identity.className="identity";
 
 
-/* প্রথমে পেশার নাম */
-
  const profession=document.createElement("div");
  profession.className="profession";
  profession.textContent=categories[worker.category]||"শ্রমিক";
@@ -971,15 +992,11 @@ function showWorker(worker){
  identity.appendChild(profession);
 
 
-/* এরপর শ্রমিকের নাম */
-
  const name=document.createElement("h3");
  name.textContent=worker.name||"নাম দেওয়া হয়নি";
 
  identity.appendChild(name);
 
-
-/* এরপর মোবাইল নম্বর */
 
  if(worker.phone){
 
@@ -1003,8 +1020,6 @@ function showWorker(worker){
  const summary=document.createElement("div");
  summary.className="address-summary";
 
-
-/* বাম পাশে ঠিকানা */
 
  const addressBox=document.createElement("div");
  addressBox.className="address-box";
@@ -1040,8 +1055,6 @@ function showWorker(worker){
  summary.appendChild(addressBox);
 
 
-/* ডান পাশে অনুমোদন ও অভিজ্ঞতা */
-
  const side=document.createElement("div");
  side.className="address-side";
 
@@ -1071,7 +1084,7 @@ function showWorker(worker){
  info.appendChild(summary);
 
 
-/* পুরো প্রস্থে মজুরি */
+/* মজুরি */
 
  const wage=document.createElement("div");
  wage.className="wage";
@@ -1183,7 +1196,7 @@ function showWorker(worker){
  });
 
 
-/* চারটি প্যানেল একসঙ্গে */
+/* চারটি প্যানেল */
 
  const grid=document.createElement("div");
  grid.className="details-grid";
@@ -1276,11 +1289,11 @@ function showWorker(worker){
 
 function filterWorkers(){
 
- const typedCategory=findCategoryFromSearch(searchText);
-
  const district=districtSelect.value;
  const upazila=upazilaSelect.value;
  const village=villageSelect.value;
+
+ const normalizedText=normalizeSearch(searchText);
 
  const results=allWorkers.filter(worker=>{
 
@@ -1288,25 +1301,19 @@ function filterWorkers(){
    return false;
   }
 
-  if(typedCategory){
+  /* বর্তমান বিভাগের শ্রমিক দেখাবে।
+     সার্চে অন্য পেশার নাম লিখলে সেই পেশার শ্রমিকও খুঁজবে। */
 
-   if(worker.category!==typedCategory){
-    return false;
-   }
-
-  }else if(searchText){
-
-   const name=(worker.name||"").toLowerCase();
-
-   if(!name.includes(searchText.toLowerCase())){
-    return false;
-   }
-
-  }else if(worker.category!==currentCategory){
-
+  if(!normalizedText && worker.category!==currentCategory){
    return false;
   }
 
+  if(
+   normalizedText &&
+   !getWorkerSearchText(worker).includes(normalizedText)
+  ){
+   return false;
+  }
 
   if(district && worker.district!==district){
    return false;
@@ -1328,7 +1335,7 @@ function filterWorkers(){
  list.className="";
  list.replaceChildren();
 
- listTitle.textContent=searchText
+ listTitle.textContent=normalizedText
   ?"সার্চের ফলাফল"
   :(currentCategoryName||"শ্রমিক")+" শ্রমিকদের তালিকা";
 

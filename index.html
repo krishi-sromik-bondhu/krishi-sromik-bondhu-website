@@ -411,24 +411,39 @@ footer{background:#075b35;color:white;text-align:center;padding:22px;margin-top:
       </div>
     </div>
 
-    <h3>৩. মজুরি ও কাজের প্রাপ্যতা</h3>
+<h3>৩. কাজের অভিজ্ঞতা</h3>
 
-    <div class="form-grid">
-      <div class="field">
-        <label for="wage">প্রত্যাশিত মজুরি (টাকা) *</label>
-        <input id="wage" type="number" min="1" max="1000000" required placeholder="যেমন: ৭০০">
-      </div>
+<div class="field">
+  <label for="experience">আপনার মোট কাজের অভিজ্ঞতা *</label>
+  <select id="experience" required>
+    <option value="">অভিজ্ঞতা নির্বাচন করুন</option>
+    <option value="নতুন">নতুন</option>
+    <option value="১ বছরের কম">১ বছরের কম</option>
+    <option value="১-৩ বছর">১-৩ বছর</option>
+    <option value="৩-৫ বছর">৩-৫ বছর</option>
+    <option value="৫ বছরের বেশি">৫ বছরের বেশি</option>
+  </select>
+</div>
 
-      <div class="field">
-        <label for="availability">কাজের প্রাপ্যতা *</label>
-        <select id="availability" required>
-          <option value="">নির্বাচন করুন</option>
-          <option value="এখন কাজের জন্য প্রস্তুত">এখন কাজের জন্য প্রস্তুত</option>
-          <option value="কিছুদিন পর">কিছুদিন পর</option>
-          <option value="আলোচনা সাপেক্ষে">আলোচনা সাপেক্ষে</option>
-        </select>
-      </div>
-    </div>
+<h3>৪. মজুরি ও কাজের প্রাপ্যতা</h3>
+
+<div class="form-grid">
+  <div class="field">
+    <label for="wage">প্রত্যাশিত মজুরি (টাকা) *</label>
+    <input id="wage" type="number" min="1" max="1000000" required placeholder="যেমন: ৭০০">
+  </div>
+
+  <div class="field">
+    <label for="availability">কাজের প্রাপ্যতা *</label>
+    <select id="availability" required>
+      <option value="">নির্বাচন করুন</option>
+      <option value="এখন কাজের জন্য প্রস্তুত">এখন কাজের জন্য প্রস্তুত</option>
+      <option value="কিছুদিন পর">কিছুদিন পর</option>
+      <option value="আলোচনা সাপেক্ষে">আলোচনা সাপেক্ষে</option>
+    </select>
+  </div>
+</div>
+
 
     <div class="field">
       <label for="details">অতিরিক্ত তথ্য (ঐচ্ছিক)</label>

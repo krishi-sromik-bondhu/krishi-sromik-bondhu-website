@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://krishi-sromik-bondhu.github.io/krishi-sromik-bondhu-website/sitemap.xml

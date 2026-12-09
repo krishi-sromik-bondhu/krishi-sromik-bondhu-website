@@ -1093,6 +1093,12 @@ function showWorker(worker){
   (worker.wage?worker.wage+" টাকা":"আলোচনা সাপেক্ষে");
 
  info.appendChild(wage);
+ const experience=document.createElement("div");
+experience.className="experience";
+experience.textContent="মোট কাজের অভিজ্ঞতা: "+
+ (worker.experience||"তথ্য দেওয়া হয়নি");
+
+info.appendChild(experience);
 
 
 /* ১. দক্ষতা ও বিশেষ পারদর্শিতা */

@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পণ্য ও বিজ্ঞাপন | কৃষি শ্রমিক বন্ধু</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f8f4;color:#26352b}
+header{background:#087a45;color:white;text-align:center;padding:25px 12px}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;font-size:14px}
+.container{max-width:760px;margin:22px auto;padding:0 12px}
+.card{background:white;padding:20px;border-radius:13px;box-shadow:0 2px 12px #00000012;margin-bottom:18px}
+h2{color:#087a45;font-size:21px;margin-top:0}
+label{display:block;font-weight:bold;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd8ce;border-radius:8px;font-size:15px;background:white}
+textarea{min-height:100px;resize:vertical}
+button{width:100%;padding:14px;border:0;border-radius:8px;background:#087a45;color:white;font-size:17px;font-weight:bold;margin-top:18px}
+button:disabled{opacity:.6}
+.note{font-size:13px;color:#647368;line-height:1.6}
+footer{text-align:center;padding:22px;color:#647368;font-size:13px}
+#message{padding:12px;border-radius:8px;margin-top:12px;display:none;line-height:1.6}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>কৃষি শ্রমিক বন্ধু</h1>
+<p>পণ্য পরিচিতি, বিজ্ঞাপন ও ব্যবসায়িক যোগাযোগ</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>বিজ্ঞাপন জমা দিন</h2>
+
+<p class="note">
+আপনার পণ্য বা সেবার বিজ্ঞাপন জমা দিন।
+যাচাই ও অনুমোদনের পর বিজ্ঞাপন প্রকাশ করা হবে।
+</p>
+
+<form id="adForm">
+
+<label>বিজ্ঞাপনের ধরন *</label>
+<select id="adType" required>
+<option value="">নির্বাচন করুন</option>
+<option value="text">লিখিত বিজ্ঞাপন</option>
+<option value="image">ছবি বিজ্ঞাপন</option>
+<option value="video">ভিডিও বিজ্ঞাপন</option>
+<option value="youtube">YouTube ভিডিও</option>
+<option value="face_video">নিজের মুখে বলা বিজ্ঞাপন</option>
+<option value="mixed">ছবি ও লেখা একসঙ্গে</option>
+</select>
+
+<label>পণ্য বা সেবার নাম *</label>
+<input id="productName" required maxlength="100" placeholder="যেমন: ধানের বীজ">
+
+<label>কোম্পানি বা দোকানের নাম</label>
+<input id="businessName" maxlength="100" placeholder="প্রতিষ্ঠানের নাম">
+
+<label>বিজ্ঞাপনের বিস্তারিত বিবরণ *</label>
+<textarea id="description" required maxlength="2000" placeholder="পণ্য বা সেবার বিবরণ লিখুন"></textarea>
+
+<label>দাম (ঐচ্ছিক)</label>
+<input id="price" maxlength="60" placeholder="যেমন: ৫০০ টাকা">
+
+<label>পণ্যের ছবি বা ভিডিও (ঐচ্ছিক)</label>
+<input id="mediaFile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime">
+
+<p class="note">
+ছবি সর্বোচ্চ ১০ MB এবং ভিডিও সর্বোচ্চ ২৫ MB।
+ভিডিও আপলোড Cloudinary-এর ভিডিও অনুমতির ওপর নির্ভর করবে।
+</p>
+
+<label>YouTube ভিডিও লিংক (ঐচ্ছিক)</label>
+<input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+
+<label>বিজ্ঞাপনদাতার নাম *</label>
+<input id="advertiserName" required maxlength="100" placeholder="আপনার নাম">
+
+<label>মোবাইল নম্বর *</label>
+<input id="phone" required inputmode="tel" pattern="01[3-9][0-9]{8}" maxlength="11" placeholder="01XXXXXXXXX">
+
+<label>জেলা</label>
+<input id="district" maxlength="60" placeholder="আপনার জেলার নাম">
+
+<label style="font-weight:normal">
+<input type="checkbox" id="permission" required style="width:auto">
+আমি নিশ্চিত করছি, বিজ্ঞাপনের ছবি, ভিডিও ও তথ্য ব্যবহারের অনুমতি আমার আছে এবং দেওয়া তথ্য সঠিক।
+</label>
+
+<button type="submit" id="submitBtn">বিজ্ঞাপন জমা দিন</button>
+
+<div id="message"></div>
+
+</form>
+</div>
+
+<div class="card">
+<h2>বিজ্ঞাপন প্রকাশের নিয়ম</h2>
+<p class="note">
+১. বিজ্ঞাপন জমা দেওয়ার পর Admin যাচাই করবেন।<br>
+২. অনুমোদনের আগে বিজ্ঞাপন প্রকাশ হবে না।<br>
+৩. ভুল, বিভ্রান্তিকর বা অনুমতিহীন বিজ্ঞাপন গ্রহণ করা হবে না।<br>
+৪. বিজ্ঞাপন জমা দিলেই কাজ, বিক্রি বা আয়ের নিশ্চয়তা তৈরি হয় না।
+</p>
+</div>
+
+</div>
+
+<footer>
+কৃষি শ্রমিক বন্ধু<br>
+দক্ষ শ্রমিকের পরিচয়, কাজের নতুন প্রত্যয়
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+  getAuth,
+  signInAnonymously
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* Firebase Configuration */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBnbfB0J4wRvLqh7i6QlSsKh8k_GpKjD2M",
+  authDomain: "krishi-sromik-bondhu.firebaseapp.com",
+  projectId: "krishi-sromik-bondhu",
+  storageBucket: "krishi-sromik-bondhu.firebasestorage.app",
+  messagingSenderId: "241843009147",
+  appId: "1:241843009147:web:d6dbb70c02fe0ecdbb14de",
+  measurementId: "G-MFPJPVYM07"
+};
+
+/* Cloudinary Configuration */
+
+const CLOUD_NAME = "xjexasqq";
+const UPLOAD_PRESET = "worker_profile_upload";
+
+/* আলাদা Firebase App */
+
+const app = initializeApp(firebaseConfig, "KSBAdSubmission");
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const form = document.getElementById("adForm");
+const button = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+
+function showMessage(text, success = false) {
+  message.style.display = "block";
+  message.style.background = success ? "#e4f6e9" : "#fff0ed";
+  message.style.color = success ? "#087a45" : "#b42318";
+  message.textContent = text;
+}
+
+/* Anonymous Authentication */
+
+async function ensureAnonymousUser() {
+
+  if (auth.currentUser) {
+    const isAnonymous = auth.currentUser.isAnonymous;
+
+    if (isAnonymous) {
+      return;
+    }
+
+    throw new Error(
+      "বিজ্ঞাপন জমা দেওয়ার জন্য আলাদা Anonymous সেশন তৈরি করা যায়নি। পরে আবার চেষ্টা করুন।"
+    );
+  }
+
+  await signInAnonymously(auth);
+
+  if (!auth.currentUser || !auth.currentUser.isAnonymous) {
+    throw new Error("Anonymous Authentication চালু হয়নি।");
+  }
+}
+
+/* বিজ্ঞাপন জমা */
+
+form.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  button.disabled = true;
+  button.textContent = "জমা হচ্ছে...";
+
+  try {
+
+    /* আগে Anonymous Login */
+
+    await ensureAnonymousUser();
+
+    const file = document.getElementById("mediaFile").files[0];
+
+    let mediaUrl = "";
+    let mediaType = "";
+
+    /* ছবি বা ভিডিও আপলোড */
+
+    if (file) {
+
+      const isImage = file.type.startsWith("image/");
+      const isVideo = file.type.startsWith("video/");
+
+      if (!isImage && !isVideo) {
+        throw new Error("শুধু ছবি অথবা ভিডিও নির্বাচন করুন।");
+      }
+
+      const maxSize = isImage ? 10 : 25;
+
+      if (file.size > maxSize * 1024 * 1024) {
+        throw new Error(
+          "ফাইলের আকার " + maxSize + " MB-এর বেশি হতে পারবে না।"
+        );
+      }
+
+      const data = new FormData();
+
+      data.append("file", file);
+      data.append("upload_preset", UPLOAD_PRESET);
+
+      const uploadResponse = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`,
+        {
+          method: "POST",
+          body: data
+        }
+      );
+
+      const uploadData = await uploadResponse.json();
+
+      if (!uploadResponse.ok || !uploadData.secure_url) {
+        throw new Error(
+          "ফাইল আপলোড হয়নি। Cloudinary-এর Upload Preset ও ভিডিও অনুমতি পরীক্ষা করতে হবে।"
+        );
+      }
+
+      mediaUrl = uploadData.secure_url;
+      mediaType = isImage ? "image" : "video";
+    }
+
+    /* YouTube লিংক যাচাই */
+
+    const youtubeUrl = document
+      .getElementById("youtubeUrl")
+      .value.trim();
+
+    if (youtubeUrl) {
+
+      if (!/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(youtubeUrl)) {
+        throw new Error("সঠিক YouTube লিংক দিন।");
+      }
+    }
+
+    /* বিজ্ঞাপনের তথ্য */
+
+    const adData = {
+
+      adType: document.getElementById("adType").value,
+
+      productName: document
+        .getElementById("productName").value.trim(),
+
+      businessName: document
+        .getElementById("businessName").value.trim(),
+
+      description: document
+        .getElementById("description").value.trim(),
+
+      price: document
+        .getElementById("price").value.trim(),
+
+      mediaUrl: mediaUrl,
+
+      mediaType: mediaType,
+
+      youtubeUrl: youtubeUrl,
+
+      advertiserName: document
+        .getElementById("advertiserName").value.trim(),
+
+      phone: document
+        .getElementById("phone").value.trim(),
+
+      district: document
+        .getElementById("district").value.trim(),
+
+      status: "pending",
+
+      createdAt: serverTimestamp()
+    };
+
+    /* Firestore-এ জমা */
+
+    await addDoc(
+      collection(db, "advertisementRequests"),
+      adData
+    );
+
+    form.reset();
+
+    showMessage(
+      "আপনার বিজ্ঞাপন সফলভাবে জমা হয়েছে। Admin যাচাই করার পর অনুমোদনের সিদ্ধান্ত নেবেন।",
+      true
+    );
+
+  } catch (error) {
+
+    console.error("Advertisement submission error:", error);
+
+    showMessage(
+      "সমস্যা হয়েছে: " + (error.message || "আবার চেষ্টা করুন।")
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "বিজ্ঞাপন জমা দিন";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>

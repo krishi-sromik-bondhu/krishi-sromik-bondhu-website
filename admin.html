@@ -178,6 +178,28 @@ hr{border:0;border-top:1px solid #edf1ed;margin:15px 0}
   <div id="complaintList"></div>
  </div>
 </section>
+ 
+<section id="advertisementsPage" class="page hidden">
+ <div class="panel">
+  <button class="back" onclick="showPage('dashboardPage')">
+   ← ড্যাশবোর্ডে ফিরে যান
+  </button>
+
+  <h3>📣 বিজ্ঞাপন ব্যবস্থাপনা</h3>
+
+  <p>জমা দেওয়া বিজ্ঞাপনের আবেদন যাচাই ও পরিচালনা করুন।</p>
+
+  <button class="btn secondary"
+   onclick="loadAdvertisements()">
+   রিফ্রেশ
+  </button>
+
+  <div id="advertisementList">
+   <div class="empty">বিজ্ঞাপনের আবেদন লোড হবে...</div>
+  </div>
+ </div>
+</section>
+ 
 
 <section id="complaintDetailPage" class="page hidden">
  <div class="panel">

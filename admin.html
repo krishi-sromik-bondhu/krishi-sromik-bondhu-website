@@ -726,6 +726,45 @@ window.setWorkerAvailability=async status=>{
  }catch(error){toast("অবস্থা পরিবর্তন করা যায়নি: "+error.message);}
 };
 
+/* বিজ্ঞাপন ব্যবস্থাপনা */
+window.loadAdvertisements = async () => {
+ const box = $("advertisementList");
+ box.innerHTML = '<div class="empty">বিজ্ঞাপন লোড হচ্ছে...</div>';
+
+ try {
+  const snap = await getDocs(collection(db, "advertisementRequests"));
+  const rows = snap.docs.map(d => ({id:d.id, ...d.data()}));
+
+  rows.sort((a,b) =>
+   (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)
+  );
+
+  if (!rows.length) {
+   box.innerHTML = '<div class="empty">এখনো কোনো বিজ্ঞাপনের আবেদন নেই।</div>';
+   return;
+  }
+
+  box.innerHTML = rows.map(ad => `
+   <div class="item">
+    <h4>${safe(ad.productName || "নাম দেওয়া হয়নি")}</h4>
+    <p>প্রতিষ্ঠান: ${safe(ad.businessName || "উল্লেখ নেই")}</p>
+    <p>ধরন: ${safe(ad.adType || "")}</p>
+    <p>বিবরণ: ${safe(ad.description || "নেই")}</p>
+    <p>যোগাযোগ: ${safe(ad.advertiserName || "")} - ${safe(ad.phone || "")}</p>
+    <p>জেলা: ${safe(ad.district || "")}</p>
+    <p>অবস্থা: ${safe(ad.status || "pending")}</p>
+    <p class="muted">${dateText(ad.createdAt)}</p>
+    ${ad.mediaUrl ? `<p><a href="${safe(ad.mediaUrl)}" target="_blank" rel="noopener">মিডিয়া দেখুন</a></p>` : ""}
+    ${ad.youtubeUrl ? `<p><a href="${safe(ad.youtubeUrl)}" target="_blank" rel="noopener">ভিডিও লিংক দেখুন</a></p>` : ""}
+   </div>
+  `).join("");
+
+ } catch(error) {
+  box.innerHTML = '<div class="empty">বিজ্ঞাপন লোড করা যায়নি: ' + safe(error.message) + '</div>';
+ }
+};
+ 
+ 
 /* অভিযোগ কেন্দ্র */
 window.openComplaints=async()=>{showPage("complaintsPage");await loadComplaints();};
 window.loadComplaints=async()=>{

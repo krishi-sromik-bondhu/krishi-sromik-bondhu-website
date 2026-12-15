@@ -726,6 +726,7 @@ window.setWorkerAvailability=async status=>{
  }catch(error){toast("অবস্থা পরিবর্তন করা যায়নি: "+error.message);}
 };
 
+
 /* বিজ্ঞাপন ব্যবস্থাপনা */
 window.loadAdvertisements = async () => {
  const box = $("advertisementList");
@@ -750,12 +751,41 @@ window.loadAdvertisements = async () => {
     <p>প্রতিষ্ঠান: ${safe(ad.businessName || "উল্লেখ নেই")}</p>
     <p>ধরন: ${safe(ad.adType || "")}</p>
     <p>বিবরণ: ${safe(ad.description || "নেই")}</p>
+    <p>মূল্য: ${safe(ad.price || "উল্লেখ নেই")}</p>
     <p>যোগাযোগ: ${safe(ad.advertiserName || "")} - ${safe(ad.phone || "")}</p>
     <p>জেলা: ${safe(ad.district || "")}</p>
     <p>অবস্থা: ${safe(ad.status || "pending")}</p>
     <p class="muted">${dateText(ad.createdAt)}</p>
-    ${ad.mediaUrl ? `<p><a href="${safe(ad.mediaUrl)}" target="_blank" rel="noopener">মিডিয়া দেখুন</a></p>` : ""}
-    ${ad.youtubeUrl ? `<p><a href="${safe(ad.youtubeUrl)}" target="_blank" rel="noopener">ভিডিও লিংক দেখুন</a></p>` : ""}
+
+    ${ad.mediaUrl && /^https:\/\//i.test(ad.mediaUrl)
+     ? `<p><a href="${safe(ad.mediaUrl)}" target="_blank" rel="noopener">মিডিয়া দেখুন</a></p>` : ""}
+
+    ${ad.youtubeUrl && /^https:\/\//i.test(ad.youtubeUrl)
+     ? `<p><a href="${safe(ad.youtubeUrl)}" target="_blank" rel="noopener">ভিডিও লিংক দেখুন</a></p>` : ""}
+
+    <div id="adDetails_${safe(ad.id)}" hidden>
+     <hr>
+     <p>মিডিয়ার ধরন: ${safe(ad.mediaType || "উল্লেখ নেই")}</p>
+     <p>ভিডিও লিংক: ${safe(ad.youtubeUrl || "নেই")}</p>
+     <p>বিজ্ঞাপনদাতা: ${safe(ad.advertiserName || "নেই")}</p>
+     <p>ফোন: ${safe(ad.phone || "নেই")}</p>
+    </div>
+
+    <button class="btn secondary"
+     onclick="toggleAdDetails('${safe(ad.id)}')">
+     বিস্তারিত দেখুন
+    </button>
+
+    ${ad.status === "pending" ? `
+     <button class="btn"
+      onclick="approveAdvertisement('${safe(ad.id)}')">
+      অনুমোদন করুন
+     </button>
+     <button class="btn secondary"
+      onclick="rejectAdvertisement('${safe(ad.id)}')">
+      বাতিল করুন
+     </button>
+    ` : ""}
    </div>
   `).join("");
 
@@ -763,6 +793,47 @@ window.loadAdvertisements = async () => {
   box.innerHTML = '<div class="empty">বিজ্ঞাপন লোড করা যায়নি: ' + safe(error.message) + '</div>';
  }
 };
+
+/* বিস্তারিত দেখানো */
+window.toggleAdDetails = (id) => {
+ const el = $("adDetails_" + id);
+ if (el) el.hidden = !el.hidden;
+};
+
+/* অনুমোদন */
+window.approveAdvertisement = async (id) => {
+ if (!confirm("এই বিজ্ঞাপন অনুমোদন করতে চান?")) return;
+
+ try {
+  await updateDoc(doc(db, "advertisementRequests", id), {
+   status: "approved",
+   reviewedAt: serverTimestamp()
+  });
+  logActivity("বিজ্ঞাপন অনুমোদন", id);
+  toast("বিজ্ঞাপন অনুমোদিত হয়েছে।");
+  await loadAdvertisements();
+ } catch(error) {
+  toast("অনুমোদন করা যায়নি: " + error.message);
+ }
+};
+
+/* বাতিল */
+window.rejectAdvertisement = async (id) => {
+ if (!confirm("এই বিজ্ঞাপন বাতিল করতে চান?")) return;
+
+ try {
+  await updateDoc(doc(db, "advertisementRequests", id), {
+   status: "rejected",
+   reviewedAt: serverTimestamp()
+  });
+  logActivity("বিজ্ঞাপন বাতিল", id);
+  toast("বিজ্ঞাপন বাতিল হয়েছে।");
+  await loadAdvertisements();
+ } catch(error) {
+  toast("বাতিল করা যায়নি: " + error.message);
+ }
+};
+
  
  
 /* অভিযোগ কেন্দ্র */

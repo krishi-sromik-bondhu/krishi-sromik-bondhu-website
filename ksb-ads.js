@@ -309,16 +309,13 @@ function setupWorkerAds() {
   });
 }
 
-
 async function loadKsbAds() {
   try {
     const now = new Date();
 
     const adQuery = query(
       collection(db, "publicAds"),
-      where("status", "==", "published"),
-      where("startAt", "<=", now),
-      where("expiresAt", ">", now)
+      where("status", "==", "published")
     );
 
     const snapshot = await getDocs(adQuery);
@@ -326,9 +323,15 @@ async function loadKsbAds() {
     ads = snapshot.docs.map(item => ({
       id: item.id,
       ...item.data()
-    }));
+    })).filter(ad => {
+      const start = ad.startAt?.toDate();
+      const end = ad.expiresAt?.toDate();
 
-    alert("Firebase থেকে বিজ্ঞাপন পাওয়া গেছে: " + snapshot.size);
+      return start && end &&
+        start <= now && end > now;
+    });
+
+    alert("Firebase থেকে সক্রিয় বিজ্ঞাপন পাওয়া গেছে: " + ads.length);
 
     showTopAd();
     showSuccessAd();
@@ -339,7 +342,6 @@ async function loadKsbAds() {
     console.error("KSB advertisement error:", error);
   }
 }
-
 
 setupSuccessObserver();
 loadKsbAds();

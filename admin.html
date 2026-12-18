@@ -726,8 +726,10 @@ window.setWorkerAvailability=async status=>{
  }catch(error){toast("অবস্থা পরিবর্তন করা যায়নি: "+error.message);}
 };
 
+/* ==========================================
+   বিজ্ঞাপন ব্যবস্থাপনা - সম্পূর্ণ নতুন ব্যবস্থা
+   ========================================== */
 
-/* বিজ্ঞাপন ব্যবস্থাপনা */
 window.loadAdvertisements = async () => {
  const box = $("advertisementList");
  box.innerHTML = '<div class="empty">বিজ্ঞাপন লোড হচ্ছে...</div>';
@@ -745,38 +747,37 @@ window.loadAdvertisements = async () => {
    return;
   }
 
-  box.innerHTML = rows.map(ad => `
-   <div class="item">
-    <h4>${safe(ad.productName || "নাম দেওয়া হয়নি")}</h4>
-    <p>প্রতিষ্ঠান: ${safe(ad.businessName || "উল্লেখ নেই")}</p>
-    <p>ধরন: ${safe(ad.adType || "")}</p>
-    <p>বিবরণ: ${safe(ad.description || "নেই")}</p>
-    <p>মূল্য: ${safe(ad.price || "উল্লেখ নেই")}</p>
-    <p>যোগাযোগ: ${safe(ad.advertiserName || "")} - ${safe(ad.phone || "")}</p>
-    <p>জেলা: ${safe(ad.district || "")}</p>
-    <p>অবস্থা: ${safe(ad.status || "pending")}</p>
-    <p class="muted">${dateText(ad.createdAt)}</p>
+  const cards = await Promise.all(rows.map(async ad => {
+   const publicSnap = await getDoc(doc(db, "publicAds", ad.id));
+   const pub = publicSnap.exists() ? publicSnap.data() : null;
 
-    ${ad.mediaUrl && /^https:\/\//i.test(ad.mediaUrl)
-     ? `<p><a href="${safe(ad.mediaUrl)}" target="_blank" rel="noopener">মিডিয়া দেখুন</a></p>` : ""}
+   let publicStatus = pub?.status || "";
+   let expiry = pub?.expiresAt?.toMillis
+    ? pub.expiresAt.toMillis()
+    : pub?.expiresAt instanceof Date
+     ? pub.expiresAt.getTime() : 0;
 
-    ${ad.youtubeUrl && /^https:\/\//i.test(ad.youtubeUrl)
-     ? `<p><a href="${safe(ad.youtubeUrl)}" target="_blank" rel="noopener">ভিডিও লিংক দেখুন</a></p>` : ""}
+   if (publicStatus === "published" && expiry && expiry <= Date.now()) {
+    publicStatus = "expired";
+   }
 
-    <div id="adDetails_${safe(ad.id)}" hidden>
-     <hr>
-     <p>মিডিয়ার ধরন: ${safe(ad.mediaType || "উল্লেখ নেই")}</p>
-     <p>ভিডিও লিংক: ${safe(ad.youtubeUrl || "নেই")}</p>
-     <p>বিজ্ঞাপনদাতা: ${safe(ad.advertiserName || "নেই")}</p>
-     <p>ফোন: ${safe(ad.phone || "নেই")}</p>
-    </div>
+   let statusText = {
+    pending: "অপেক্ষমাণ",
+    approved: "অনুমোদিত",
+    rejected: "বাতিল",
+    published: "প্রকাশিত",
+    paused: "সাময়িক বন্ধ",
+    expired: "মেয়াদ শেষ"
+   }[publicStatus] || {
+    pending: "অপেক্ষমাণ",
+    approved: "অনুমোদিত",
+    rejected: "বাতিল"
+   }[ad.status] || ad.status;
 
-    <button class="btn secondary"
-     onclick="toggleAdDetails('${safe(ad.id)}')">
-     বিস্তারিত দেখুন
-    </button>
+   let actions = "";
 
-    ${ad.status === "pending" ? `
+   if (ad.status === "pending") {
+    actions = `
      <button class="btn"
       onclick="approveAdvertisement('${safe(ad.id)}')">
       অনুমোদন করুন
@@ -784,23 +785,88 @@ window.loadAdvertisements = async () => {
      <button class="btn secondary"
       onclick="rejectAdvertisement('${safe(ad.id)}')">
       বাতিল করুন
+     </button>`;
+   }
+
+   if (ad.status === "approved" && !pub) {
+    actions = `
+     <button class="btn"
+      onclick="publishAdvertisement('${safe(ad.id)}')">
+      📢 Publish করুন
+     </button>`;
+   }
+
+   if (publicStatus === "published") {
+    actions = `
+     <button class="btn secondary"
+      onclick="pauseAdvertisement('${safe(ad.id)}')">
+      Pause করুন
+     </button>`;
+   }
+
+   if (publicStatus === "paused") {
+    actions = `
+     <button class="btn"
+      onclick="resumeAdvertisement('${safe(ad.id)}')">
+      Resume করুন
+     </button>`;
+   }
+
+   if (publicStatus === "expired") {
+    actions = `
+     <button class="btn"
+      onclick="publishAdvertisement('${safe(ad.id)}')">
+      নতুন করে Publish করুন
+     </button>`;
+   }
+
+   return `
+    <div class="item">
+     <h4>${safe(ad.productName || "নাম দেওয়া হয়নি")}</h4>
+     <p>প্রতিষ্ঠান: ${safe(ad.businessName || "উল্লেখ নেই")}</p>
+     <p>ধরন: ${safe(ad.adType || "")}</p>
+     <p>বিবরণ: ${safe(ad.description || "নেই")}</p>
+     <p>মূল্য: ${safe(ad.price || "উল্লেখ নেই")}</p>
+     <p>যোগাযোগ: ${safe(ad.advertiserName || "")} - ${safe(ad.phone || "")}</p>
+     <p>জেলা: ${safe(ad.district || "")}</p>
+     <p>আবেদনের অবস্থা: ${safe(ad.status || "pending")}</p>
+     <p>প্রকাশের অবস্থা: ${safe(statusText)}</p>
+     ${pub?.expiresAt ? `<p>মেয়াদ শেষ: ${dateText(pub.expiresAt)}</p>` : ""}
+     <p class="muted">${dateText(ad.createdAt)}</p>
+
+     ${ad.mediaUrl && /^https:\/\//i.test(ad.mediaUrl)
+      ? `<p><a href="${safe(ad.mediaUrl)}" target="_blank" rel="noopener">মিডিয়া দেখুন</a></p>` : ""}
+
+     ${ad.youtubeUrl && /^https:\/\//i.test(ad.youtubeUrl)
+      ? `<p><a href="${safe(ad.youtubeUrl)}" target="_blank" rel="noopener">ভিডিও লিংক দেখুন</a></p>` : ""}
+
+     <div id="adDetails_${safe(ad.id)}" hidden>
+      <hr>
+      <p>মিডিয়ার ধরন: ${safe(ad.mediaType || "উল্লেখ নেই")}</p>
+      <p>ভিডিও লিংক: ${safe(ad.youtubeUrl || "নেই")}</p>
+      <p>বিজ্ঞাপনদাতা: ${safe(ad.advertiserName || "নেই")}</p>
+      <p>ফোন: ${safe(ad.phone || "নেই")}</p>
+     </div>
+
+     <button class="btn secondary"
+      onclick="toggleAdDetails('${safe(ad.id)}')">
+      বিস্তারিত দেখুন
      </button>
-    ` : ""}
-   </div>
-  `).join("");
+     ${actions}
+    </div>`;
+  }));
+
+  box.innerHTML = cards.join("");
 
  } catch(error) {
-  box.innerHTML = '<div class="empty">বিজ্ঞাপন লোড করা যায়নি: ' + safe(error.message) + '</div>';
+  box.innerHTML =
+   '<div class="empty">বিজ্ঞাপন লোড করা যায়নি: ' +
+   safe(error.message) + '</div>';
  }
 };
 
-/* বিস্তারিত দেখানো */
-window.toggleAdDetails = (id) => {
- const el = $("adDetails_" + id);
- if (el) el.hidden = !el.hidden;
-};
 
-/* অনুমোদন */
+/* বিজ্ঞাপন অনুমোদন */
 window.approveAdvertisement = async (id) => {
  if (!confirm("এই বিজ্ঞাপন অনুমোদন করতে চান?")) return;
 
@@ -809,15 +875,18 @@ window.approveAdvertisement = async (id) => {
    status: "approved",
    reviewedAt: serverTimestamp()
   });
+
   logActivity("বিজ্ঞাপন অনুমোদন", id);
-  toast("বিজ্ঞাপন অনুমোদিত হয়েছে।");
+  toast("বিজ্ঞাপন অনুমোদিত হয়েছে। এখন Publish করতে পারবেন।");
   await loadAdvertisements();
+
  } catch(error) {
   toast("অনুমোদন করা যায়নি: " + error.message);
  }
 };
 
-/* বাতিল */
+
+/* বিজ্ঞাপন বাতিল */
 window.rejectAdvertisement = async (id) => {
  if (!confirm("এই বিজ্ঞাপন বাতিল করতে চান?")) return;
 
@@ -826,13 +895,169 @@ window.rejectAdvertisement = async (id) => {
    status: "rejected",
    reviewedAt: serverTimestamp()
   });
+
   logActivity("বিজ্ঞাপন বাতিল", id);
   toast("বিজ্ঞাপন বাতিল হয়েছে।");
   await loadAdvertisements();
+
  } catch(error) {
   toast("বাতিল করা যায়নি: " + error.message);
  }
 };
+
+
+/* বিজ্ঞাপন Publish */
+window.publishAdvertisement = async (id) => {
+ try {
+  const requestSnap = await getDoc(
+   doc(db, "advertisementRequests", id)
+  );
+
+  if (!requestSnap.exists()) {
+   toast("বিজ্ঞাপনের আবেদন পাওয়া যায়নি।");
+   return;
+  }
+
+  const ad = requestSnap.data();
+
+  if (ad.status !== "approved") {
+   toast("প্রথমে বিজ্ঞাপন অনুমোদন করতে হবে।");
+   return;
+  }
+
+  const duration = prompt(
+   "বিজ্ঞাপনের মেয়াদ নির্বাচন করুন:\n\n" +
+   "3 = ৩ দিন\n" +
+   "7 = ১ সপ্তাহ\n" +
+   "30 = ১ মাস\n" +
+   "180 = ৬ মাস\n" +
+   "365 = ১ বছর\n\n" +
+   "দিনের সংখ্যা লিখুন:"
+  );
+
+  if (duration === null) return;
+
+  const days = Number(duration);
+
+  if (![3,7,30,180,365].includes(days)) {
+   toast("সঠিক মেয়াদ নির্বাচন করুন।");
+   return;
+  }
+
+  if (!confirm(days + " দিনের জন্য বিজ্ঞাপন Publish করবেন?")) {
+   return;
+  }
+
+  const now = Date.now();
+  const durationMs = days * 24 * 60 * 60 * 1000;
+
+  await setDoc(doc(db, "publicAds", id), {
+   productName: ad.productName || "",
+   businessName: ad.businessName || "",
+   description: ad.description || "",
+   price: ad.price || "",
+   mediaUrl: ad.mediaUrl || "",
+   mediaType: ad.mediaType || "",
+   youtubeUrl: ad.youtubeUrl || "",
+   adType: ad.adType || "",
+   advertiserName: ad.advertiserName || "",
+   phone: ad.phone || "",
+   district: ad.district || "",
+
+   status: "published",
+   placements: ["top", "afterRegistration", "betweenWorkers"],
+
+   startAt: new Date(now),
+   expiresAt: new Date(now + durationMs),
+   remainingMs: durationMs,
+   publishedAt: serverTimestamp()
+  });
+
+  logActivity("বিজ্ঞাপন Publish", id);
+  toast("বিজ্ঞাপন Publish হয়েছে।");
+  await loadAdvertisements();
+
+ } catch(error) {
+  toast("Publish করা যায়নি: " + error.message);
+ }
+};
+
+
+/* বিজ্ঞাপন Pause */
+window.pauseAdvertisement = async (id) => {
+ if (!confirm("বিজ্ঞাপন সাময়িক বন্ধ করতে চান?")) return;
+
+ try {
+  const ref = doc(db, "publicAds", id);
+  const snap = await getDoc(ref);
+
+  if (!snap.exists()) {
+   toast("প্রকাশিত বিজ্ঞাপন পাওয়া যায়নি।");
+   return;
+  }
+
+  const ad = snap.data();
+  const expiry = ad.expiresAt?.toMillis
+   ? ad.expiresAt.toMillis()
+   : new Date(ad.expiresAt).getTime();
+
+  const remaining = Math.max(0, expiry - Date.now());
+
+  await updateDoc(ref, {
+   status: "paused",
+   remainingMs: remaining,
+   pausedAt: serverTimestamp()
+  });
+
+  logActivity("বিজ্ঞাপন Pause", id);
+  toast("বিজ্ঞাপন সাময়িক বন্ধ হয়েছে।");
+  await loadAdvertisements();
+
+ } catch(error) {
+  toast("Pause করা যায়নি: " + error.message);
+ }
+};
+
+
+/* বিজ্ঞাপন Resume */
+window.resumeAdvertisement = async (id) => {
+ if (!confirm("বিজ্ঞাপন আবার চালু করতে চান?")) return;
+
+ try {
+  const ref = doc(db, "publicAds", id);
+  const snap = await getDoc(ref);
+
+  if (!snap.exists()) {
+   toast("বিজ্ঞাপন পাওয়া যায়নি।");
+   return;
+  }
+
+  const ad = snap.data();
+  const remaining = Number(ad.remainingMs || 0);
+
+  if (remaining <= 0) {
+   toast("বিজ্ঞাপনের মেয়াদ শেষ। নতুন করে Publish করুন।");
+   return;
+  }
+
+  const now = Date.now();
+
+  await updateDoc(ref, {
+   status: "published",
+   startAt: new Date(now),
+   expiresAt: new Date(now + remaining),
+   resumedAt: serverTimestamp()
+  });
+
+  logActivity("বিজ্ঞাপন Resume", id);
+  toast("বিজ্ঞাপন আবার চালু হয়েছে।");
+  await loadAdvertisements();
+
+ } catch(error) {
+  toast("Resume করা যায়নি: " + error.message);
+ }
+};
+
 
  
  

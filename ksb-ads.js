@@ -309,6 +309,7 @@ function setupWorkerAds() {
   });
 }
 
+
 async function loadKsbAds() {
   try {
     const now = new Date();
@@ -327,15 +328,18 @@ async function loadKsbAds() {
       ...item.data()
     }));
 
+    alert("Firebase থেকে বিজ্ঞাপন পাওয়া গেছে: " + snapshot.size);
+
     showTopAd();
     showSuccessAd();
-
     setupWorkerAds();
 
   } catch (error) {
+    alert("বিজ্ঞাপন লোডে সমস্যা: " + error.message);
     console.error("KSB advertisement error:", error);
   }
 }
+
 
 setupSuccessObserver();
 loadKsbAds();

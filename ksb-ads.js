@@ -277,7 +277,7 @@ function setupWorkerAds() {
     ).forEach(box => box.remove());
 
     const cards = Array.from(
-      list.querySelectorAll(".worker")
+      list.querySelectorAll(".worker, .worker-card")
     );
 
     const adList = getAds("betweenWorkers");

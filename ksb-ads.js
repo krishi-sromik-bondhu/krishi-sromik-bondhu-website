@@ -1,4 +1,3 @@
-
 import { initializeApp, getApps } from
 "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 

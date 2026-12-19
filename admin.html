@@ -62,6 +62,12 @@ h4{margin:0 0 8px}
 .worker-info{min-width:0;flex:1}
 .worker-info p{font-size:13px;margin:5px 0;overflow-wrap:anywhere}
 .small-input{max-width:220px}
+.ad-preview{width:100%;max-width:560px;aspect-ratio:16/9;display:block;object-fit:cover;border-radius:10px;background:#edf3ef;margin:10px 0}
+.ad-settings{background:#f5faf6;border:1px solid #dce9df;border-radius:10px;padding:12px;margin-top:12px}
+.ad-settings .field{margin:8px 0}
+.ad-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ad-checks label{display:flex;gap:7px;align-items:center;font-size:13px}
+.ad-checks input{width:auto}
 hr{border:0;border-top:1px solid #edf1ed;margin:15px 0}
 @media(min-width:700px){
  .app{padding:22px}
@@ -194,7 +200,7 @@ hr{border:0;border-top:1px solid #edf1ed;margin:15px 0}
 
   <h3>📣 বিজ্ঞাপন ব্যবস্থাপনা</h3>
 
-  <p>জমা দেওয়া বিজ্ঞাপনের আবেদন যাচাই ও পরিচালনা করুন।</p>
+  <p class="muted">বিজ্ঞাপন যাচাই, মিডিয়া প্রিভিউ, পেশা ও প্রদর্শনের জায়গা নির্ধারণ, মেয়াদ এবং প্রকাশ নিয়ন্ত্রণ করুন।</p>
 
   <button class="btn secondary"
    onclick="loadAdvertisements()">
@@ -369,7 +375,7 @@ const statusName=status=>({
  active:"চলমান",working:"কাজ করছেন",scheduled:"নির্ধারিত",
  completed:"সম্পন্ন",cancelled:"বাতিল",in_review:"পর্যালোচনায়",
  answered:"উত্তর দেওয়া হয়েছে",resolved:"সমাধান হয়েছে",
- inactive:"নিষ্ক্রিয়"
+ inactive:"নিষ্ক্রিয়",available:"কাজের জন্য উপলব্ধ"
 })[status]||"উল্লেখ নেই";
 function statusClass(status){
  if(["approved","completed","answered","resolved"].includes(status))return "approved";
@@ -730,141 +736,102 @@ window.setWorkerAvailability=async status=>{
    বিজ্ঞাপন ব্যবস্থাপনা - সম্পূর্ণ নতুন ব্যবস্থা
    ========================================== */
 
-window.loadAdvertisements = async () => {
- const box = $("advertisementList");
- box.innerHTML = '<div class="empty">বিজ্ঞাপন লোড হচ্ছে...</div>';
-
- try {
-  const snap = await getDocs(collection(db, "advertisementRequests"));
-  const rows = snap.docs.map(d => ({id:d.id, ...d.data()}));
-
-  rows.sort((a,b) =>
-   (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)
-  );
-
-  if (!rows.length) {
-   box.innerHTML = '<div class="empty">এখনো কোনো বিজ্ঞাপনের আবেদন নেই।</div>';
-   return;
-  }
-
-  const cards = await Promise.all(rows.map(async ad => {
-   const publicSnap = await getDoc(doc(db, "publicAds", ad.id));
-   const pub = publicSnap.exists() ? publicSnap.data() : null;
-
-   let publicStatus = pub?.status || "";
-   let expiry = pub?.expiresAt?.toMillis
-    ? pub.expiresAt.toMillis()
-    : pub?.expiresAt instanceof Date
-     ? pub.expiresAt.getTime() : 0;
-
-   if (publicStatus === "published" && expiry && expiry <= Date.now()) {
-    publicStatus = "expired";
-   }
-
-   let statusText = {
-    pending: "অপেক্ষমাণ",
-    approved: "অনুমোদিত",
-    rejected: "বাতিল",
-    published: "প্রকাশিত",
-    paused: "সাময়িক বন্ধ",
-    expired: "মেয়াদ শেষ"
-   }[publicStatus] || {
-    pending: "অপেক্ষমাণ",
-    approved: "অনুমোদিত",
-    rejected: "বাতিল"
-   }[ad.status] || ad.status;
-
-   let actions = "";
-
-   if (ad.status === "pending") {
-    actions = `
-     <button class="btn"
-      onclick="approveAdvertisement('${safe(ad.id)}')">
-      অনুমোদন করুন
-     </button>
-     <button class="btn secondary"
-      onclick="rejectAdvertisement('${safe(ad.id)}')">
-      বাতিল করুন
-     </button>`;
-   }
-
-   if (ad.status === "approved" && !pub) {
-    actions = `
-     <button class="btn"
-      onclick="publishAdvertisement('${safe(ad.id)}')">
-      📢 Publish করুন
-     </button>`;
-   }
-
-   if (publicStatus === "published") {
-    actions = `
-     <button class="btn secondary"
-      onclick="pauseAdvertisement('${safe(ad.id)}')">
-      Pause করুন
-     </button>`;
-   }
-
-   if (publicStatus === "paused") {
-    actions = `
-     <button class="btn"
-      onclick="resumeAdvertisement('${safe(ad.id)}')">
-      Resume করুন
-     </button>`;
-   }
-
-   if (publicStatus === "expired") {
-    actions = `
-     <button class="btn"
-      onclick="publishAdvertisement('${safe(ad.id)}')">
-      নতুন করে Publish করুন
-     </button>`;
-   }
-
-   return `
-    <div class="item">
-     <h4>${safe(ad.productName || "নাম দেওয়া হয়নি")}</h4>
-     <p>প্রতিষ্ঠান: ${safe(ad.businessName || "উল্লেখ নেই")}</p>
-     <p>ধরন: ${safe(ad.adType || "")}</p>
-     <p>বিবরণ: ${safe(ad.description || "নেই")}</p>
-     <p>মূল্য: ${safe(ad.price || "উল্লেখ নেই")}</p>
-     <p>যোগাযোগ: ${safe(ad.advertiserName || "")} - ${safe(ad.phone || "")}</p>
-     <p>জেলা: ${safe(ad.district || "")}</p>
-     <p>আবেদনের অবস্থা: ${safe(ad.status || "pending")}</p>
-     <p>প্রকাশের অবস্থা: ${safe(statusText)}</p>
-     ${pub?.expiresAt ? `<p>মেয়াদ শেষ: ${dateText(pub.expiresAt)}</p>` : ""}
-     <p class="muted">${dateText(ad.createdAt)}</p>
-
-     ${ad.mediaUrl && /^https:\/\//i.test(ad.mediaUrl)
-      ? `<p><a href="${safe(ad.mediaUrl)}" target="_blank" rel="noopener">মিডিয়া দেখুন</a></p>` : ""}
-
-     ${ad.youtubeUrl && /^https:\/\//i.test(ad.youtubeUrl)
-      ? `<p><a href="${safe(ad.youtubeUrl)}" target="_blank" rel="noopener">ভিডিও লিংক দেখুন</a></p>` : ""}
-
-     <div id="adDetails_${safe(ad.id)}" hidden>
-      <hr>
-      <p>মিডিয়ার ধরন: ${safe(ad.mediaType || "উল্লেখ নেই")}</p>
-      <p>ভিডিও লিংক: ${safe(ad.youtubeUrl || "নেই")}</p>
-      <p>বিজ্ঞাপনদাতা: ${safe(ad.advertiserName || "নেই")}</p>
-      <p>ফোন: ${safe(ad.phone || "নেই")}</p>
-     </div>
-
-     <button class="btn secondary"
-      onclick="toggleAdDetails('${safe(ad.id)}')">
-      বিস্তারিত দেখুন
-     </button>
-     ${actions}
-    </div>`;
-  }));
-
-  box.innerHTML = cards.join("");
-
- } catch(error) {
-  box.innerHTML =
-   '<div class="empty">বিজ্ঞাপন লোড করা যায়নি: ' +
-   safe(error.message) + '</div>';
- }
+function youtubeEmbedUrl(value){
+ try{
+  const u=new URL(value);
+  if(!/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(u.hostname))return "";
+  let id="";
+  if(u.hostname.includes("youtu.be"))id=u.pathname.split("/").filter(Boolean)[0]||"";
+  else if(u.pathname==="/watch")id=u.searchParams.get("v")||"";
+  else if(/^\/(embed|shorts)\//.test(u.pathname))id=u.pathname.split("/")[2]||"";
+  return /^[A-Za-z0-9_-]{6,20}$/.test(id)?"https://www.youtube-nocookie.com/embed/"+id:"";
+ }catch(_){return "";}
+}
+window.toggleAdDetails = id => {
+ const el=$("adDetails_"+id);
+ if(el)el.hidden=!el.hidden;
 };
-
+window.loadAdvertisements = async () => {
+ const box=$("advertisementList");
+ box.innerHTML='<div class="empty">বিজ্ঞাপন লোড হচ্ছে...</div>';
+ try{
+  const snap=await getDocs(collection(db,"advertisementRequests"));
+  const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+  rows.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  if(!rows.length){box.innerHTML='<div class="empty">এখনো কোনো বিজ্ঞাপনের আবেদন নেই।</div>';return;}
+  const cards=await Promise.all(rows.map(async ad=>{
+   const publicSnap=await getDoc(doc(db,"publicAds",ad.id));
+   const pub=publicSnap.exists()?publicSnap.data():null;
+   let publicStatus=pub?.status||"";
+   const expiry=pub?.expiresAt?.toMillis?pub.expiresAt.toMillis():pub?.expiresAt instanceof Date?pub.expiresAt.getTime():0;
+   if(publicStatus==="published"&&expiry&&expiry<=Date.now())publicStatus="expired";
+   const statusText={pending:"অপেক্ষমাণ",approved:"অনুমোদিত",rejected:"বাতিল",published:"প্রকাশিত",paused:"সাময়িক বন্ধ",expired:"মেয়াদ শেষ"}[publicStatus]||{pending:"অপেক্ষমাণ",approved:"অনুমোদিত",rejected:"বাতিল"}[ad.status]||ad.status||"উল্লেখ নেই";
+   let actions="";
+   if(ad.status==="pending")actions=`<button class="btn" onclick="approveAdvertisement('${safe(ad.id)}')">অনুমোদন করুন</button><button class="btn secondary" onclick="rejectAdvertisement('${safe(ad.id)}')">বাতিল করুন</button>`;
+   if(ad.status==="approved"&&(!pub||publicStatus==="expired"))actions=`<button class="btn" onclick="publishAdvertisement('${safe(ad.id)}')">📢 Publish করুন</button>`;
+   if(publicStatus==="published")actions=`<button class="btn secondary" onclick="pauseAdvertisement('${safe(ad.id)}')">Pause করুন</button>`;
+   if(publicStatus==="paused")actions=`<button class="btn" onclick="resumeAdvertisement('${safe(ad.id)}')">Resume করুন</button>`;
+   const media=ad.mediaUrl&&/^https:\/\//i.test(ad.mediaUrl)?(String(ad.mediaType).toLowerCase()==="video"?`<video class="ad-preview" controls playsinline preload="metadata" src="${safe(ad.mediaUrl)}"></video>`:`<img class="ad-preview" src="${safe(ad.mediaUrl)}" alt="বিজ্ঞাপনের ছবি" loading="lazy">`):"";
+   const embed=youtubeEmbedUrl(ad.youtubeUrl||"");
+   const yt=embed?`<iframe class="ad-preview" src="${safe(embed)}" title="YouTube বিজ্ঞাপন প্রিভিউ" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`:"";
+   const selectedCats=Array.isArray(pub?.categories)?pub.categories:(pub?.category?[pub.category]:Array.isArray(ad.categories)?ad.categories:(ad.category?[ad.category]:[]));
+   const allCats=selectedCats.length===7||selectedCats.includes("all");
+   const categoryOptions=categories.map(c=>`<option value="${c.id}" ${selectedCats.includes(c.id)?"selected":""}>${c.name}</option>`).join("");
+   const placements=Array.isArray(pub?.placements)?pub.placements:[];
+   const check=(key,label)=>`<label><input type="checkbox" id="ad_${safe(ad.id)}_${key}" ${placements.includes(key)?"checked":""}> ${label}</label>`;
+   return `<div class="item" id="adCard_${safe(ad.id)}">
+    <div class="between"><h4>${safe(ad.productName||"নাম দেওয়া হয়নি")}</h4><span class="tag ${statusClass(ad.status)}">${safe(statusText)}</span></div>
+    ${media}${yt}
+    <p><b>প্রতিষ্ঠান:</b> ${safe(ad.businessName||"উল্লেখ নেই")}</p>
+    <p><b>ধরন:</b> ${safe(ad.adType||"উল্লেখ নেই")}</p>
+    <p><b>বিবরণ:</b> ${safe(ad.description||"নেই")}</p>
+    <p><b>মূল্য:</b> ${safe(ad.price||"উল্লেখ নেই")}</p>
+    <p><b>যোগাযোগ:</b> ${safe(ad.advertiserName||"")} - ${safe(ad.phone||"")}</p>
+    <p><b>জেলা:</b> ${safe(ad.district||"")}</p>
+    <p><b>আবেদনের অবস্থা:</b> ${safe(ad.status||"pending")} · <b>প্রকাশ:</b> ${safe(statusText)}</p>
+    ${pub?.expiresAt?`<p>মেয়াদ শেষ: ${dateText(pub.expiresAt)}</p>`:""}
+    <p class="muted">আবেদনের তারিখ: ${dateText(ad.createdAt)}</p>
+    <div id="adDetails_${safe(ad.id)}" hidden><hr><p>মিডিয়ার ধরন: ${safe(ad.mediaType||"উল্লেখ নেই")}</p><p>মিডিয়া URL: ${safe(ad.mediaUrl||"নেই")}</p><p>YouTube URL: ${safe(ad.youtubeUrl||"নেই")}</p><p>বিজ্ঞাপনদাতা: ${safe(ad.advertiserName||"নেই")}</p><p>ফোন: ${safe(ad.phone||"নেই")}</p></div>
+    <button class="btn secondary" onclick="toggleAdDetails('${safe(ad.id)}')">বিস্তারিত দেখুন</button>
+    <div class="ad-settings">
+     <h4>প্রদর্শনের সেটিংস</h4>
+     <div class="field"><label>কোন পেশার পাতায় দেখাবে</label><select id="ad_${safe(ad.id)}_category" multiple size="4">${categoryOptions}</select><small class="muted">একাধিক পেশা বাছতে একাধিক নির্বাচন করুন। সব পেশায় দেখাতে নিচের “সব পেশা” টিক দিন।</small></div>
+     <label><input type="checkbox" id="ad_${safe(ad.id)}_all" ${allCats?"checked":""}> সব ৭টি পেশায় দেখান</label>
+     <div class="field"><label>বিজ্ঞাপন কোথায় দেখাবে</label><div class="ad-checks">
+      ${check("homePromotion","হোমপেজের প্রিমিয়াম জায়গা")}
+      ${check("categoryTop","পেশার পাতার উপরে")}
+      ${check("betweenWorkers","শ্রমিক তালিকার মাঝে")}
+      ${check("afterRegistration","আবেদনের পরে")}
+     </div></div>
+     <div class="field"><label>প্রতি কতজন শ্রমিকের পর বিজ্ঞাপন দেখাবে?</label><select id="ad_${safe(ad.id)}_interval"><option value="3" ${(pub?.insertEvery||4)===3?"selected":""}>৩ জন পর</option><option value="4" ${(pub?.insertEvery||4)===4?"selected":""}>৪ জন পর</option><option value="5" ${(pub?.insertEvery||4)===5?"selected":""}>৫ জন পর</option></select></div>
+     <div class="field"><label>হোমপেজ প্রিমিয়াম অগ্রাধিকার (বেশি সংখ্যা = আগে)</label><input id="ad_${safe(ad.id)}_priority" type="number" min="0" max="100000" value="${Number(pub?.priority??ad.priority??0)}"></div>
+     <button class="btn secondary" onclick="saveAdvertisementSettings('${safe(ad.id)}')">সেটিংস সংরক্ষণ</button>
+    </div>
+    <div class="actions">${actions}</div>
+   </div>`;
+  }));
+  box.innerHTML=cards.join("");
+ }catch(error){box.innerHTML='<div class="empty">বিজ্ঞাপন লোড করা যায়নি: '+safe(error.message)+'</div>';}
+};
+window.saveAdvertisementSettings=async id=>{
+ try{
+  const catSelect=$("ad_"+id+"_category");
+  const all=$("ad_"+id+"_all").checked;
+  const selected=all?categories.map(c=>c.id):Array.from(catSelect.selectedOptions).map(o=>o.value);
+  if(!selected.length){toast("কমপক্ষে একটি পেশা নির্বাচন করুন অথবা সব পেশায় টিক দিন।");return;}
+  const placements=["homePromotion","categoryTop","betweenWorkers","afterRegistration"].filter(k=>$("ad_"+id+"_"+k).checked);
+  if(!placements.length){toast("কমপক্ষে একটি বিজ্ঞাপন প্রদর্শনের জায়গা নির্বাচন করুন।");return;}
+  const priority=Math.max(0,Math.min(100000,Number($("ad_"+id+"_priority").value)||0));
+  const insertEvery=[3,4,5].includes(Number($("ad_"+id+"_interval").value))?Number($("ad_"+id+"_interval").value):4;
+  const ref=doc(db,"publicAds",id);
+  const existing=await getDoc(ref);
+  if(!existing.exists()){toast("আগে বিজ্ঞাপন Publish করুন, তারপর সেটিংস সংরক্ষণ করুন।");return;}
+  await updateDoc(ref,{categories:selected,placements,insertEvery,priority,settingsUpdatedAt:serverTimestamp()});
+  logActivity("বিজ্ঞাপনের প্রদর্শন সেটিংস পরিবর্তন",id);
+  toast("বিজ্ঞাপনের সেটিংস সংরক্ষণ হয়েছে।");
+  await loadAdvertisements();
+ }catch(error){toast("সেটিংস সংরক্ষণ করা যায়নি: "+error.message);}
+};
 
 /* বিজ্ঞাপন অনুমোদন */
 window.approveAdvertisement = async (id) => {
@@ -908,78 +875,36 @@ window.rejectAdvertisement = async (id) => {
 
 /* বিজ্ঞাপন Publish */
 window.publishAdvertisement = async (id) => {
- try {
-  const requestSnap = await getDoc(
-   doc(db, "advertisementRequests", id)
-  );
-
-  if (!requestSnap.exists()) {
-   toast("বিজ্ঞাপনের আবেদন পাওয়া যায়নি।");
-   return;
-  }
-
-  const ad = requestSnap.data();
-
-  if (ad.status !== "approved") {
-   toast("প্রথমে বিজ্ঞাপন অনুমোদন করতে হবে।");
-   return;
-  }
-
-  const duration = prompt(
-   "বিজ্ঞাপনের মেয়াদ নির্বাচন করুন:\n\n" +
-   "3 = ৩ দিন\n" +
-   "7 = ১ সপ্তাহ\n" +
-   "30 = ১ মাস\n" +
-   "180 = ৬ মাস\n" +
-   "365 = ১ বছর\n\n" +
-   "দিনের সংখ্যা লিখুন:"
-  );
-
-  if (duration === null) return;
-
-  const days = Number(duration);
-
-  if (![3,7,30,180,365].includes(days)) {
-   toast("সঠিক মেয়াদ নির্বাচন করুন।");
-   return;
-  }
-
-  if (!confirm(days + " দিনের জন্য বিজ্ঞাপন Publish করবেন?")) {
-   return;
-  }
-
-  const now = Date.now();
-  const durationMs = days * 24 * 60 * 60 * 1000;
-
-  await setDoc(doc(db, "publicAds", id), {
-   productName: ad.productName || "",
-   businessName: ad.businessName || "",
-   description: ad.description || "",
-   price: ad.price || "",
-   mediaUrl: ad.mediaUrl || "",
-   mediaType: ad.mediaType || "",
-   youtubeUrl: ad.youtubeUrl || "",
-   adType: ad.adType || "",
-   advertiserName: ad.advertiserName || "",
-   phone: ad.phone || "",
-   district: ad.district || "",
-
-   status: "published",
-   placements: ["top", "afterRegistration", "betweenWorkers"],
-
-   startAt: new Date(now),
-   expiresAt: new Date(now + durationMs),
-   remainingMs: durationMs,
-   publishedAt: serverTimestamp()
-  });
-
-  logActivity("বিজ্ঞাপন Publish", id);
+ try{
+  const requestSnap=await getDoc(doc(db,"advertisementRequests",id));
+  if(!requestSnap.exists()){toast("বিজ্ঞাপনের আবেদন পাওয়া যায়নি।");return;}
+  const ad=requestSnap.data();
+  if(ad.status!=="approved"){toast("প্রথমে বিজ্ঞাপন অনুমোদন করতে হবে।");return;}
+  const catSelect=$("ad_"+id+"_category");
+  const all=$("ad_"+id+"_all")?.checked||false;
+  const selected=all?categories.map(c=>c.id):(catSelect?Array.from(catSelect.selectedOptions).map(o=>o.value):(Array.isArray(ad.categories)?ad.categories:(ad.category?[ad.category]:categories.map(c=>c.id))));
+  const placements=["homePromotion","categoryTop","betweenWorkers","afterRegistration"].filter(k=>$("ad_"+id+"_"+k)?.checked);
+  const finalPlacements=placements.length?placements:["categoryTop","betweenWorkers"];
+  const insertEvery=Number($("ad_"+id+"_interval")?.value||4);
+  const priority=Math.max(0,Math.min(100000,Number($("ad_"+id+"_priority")?.value??ad.priority??0)||0));
+  const duration=prompt("বিজ্ঞাপনের মেয়াদ নির্বাচন করুন:\n\n3 = ৩ দিন\n7 = ১ সপ্তাহ\n30 = ১ মাস\n180 = ৬ মাস\n365 = ১ বছর\n\nদিনের সংখ্যা লিখুন:");
+  if(duration===null)return;
+  const days=Number(duration);
+  if(![3,7,30,180,365].includes(days)){toast("সঠিক মেয়াদ নির্বাচন করুন।");return;}
+  if(!confirm(days+" দিনের জন্য বিজ্ঞাপন Publish করবেন?"))return;
+  const now=Date.now(),durationMs=days*24*60*60*1000;
+  await setDoc(doc(db,"publicAds",id),{
+   productName:ad.productName||"",businessName:ad.businessName||"",description:ad.description||"",price:ad.price||"",
+   mediaUrl:ad.mediaUrl||"",mediaType:ad.mediaType||"",youtubeUrl:ad.youtubeUrl||"",adType:ad.adType||"",
+   advertiserName:ad.advertiserName||"",phone:ad.phone||"",district:ad.district||"",whatsapp:ad.whatsapp||ad.phone||"",
+   categories:selected.length?selected:categories.map(c=>c.id),placements:finalPlacements,
+   insertEvery:[3,4,5].includes(insertEvery)?insertEvery:4,priority,
+   status:"published",startAt:new Date(now),expiresAt:new Date(now+durationMs),remainingMs:durationMs,publishedAt:serverTimestamp()
+  },{merge:true});
+  logActivity("বিজ্ঞাপন Publish",id);
   toast("বিজ্ঞাপন Publish হয়েছে।");
   await loadAdvertisements();
-
- } catch(error) {
-  toast("Publish করা যায়নি: " + error.message);
- }
+ }catch(error){toast("Publish করা যায়নি: "+error.message);}
 };
 
 
